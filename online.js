@@ -29,6 +29,9 @@ const Web = {
   link() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + this.code; },
   share() { const t = 'Play Favela with me. Lobby number ' + this.code, u = this.link(); const f = () => { try { if (navigator.share) navigator.share({ title: 'Favela', text: t, url: u }).catch(() => { }); else navigator.clipboard.writeText(u).then(() => UI.toast('Invite link copied'), () => UI.toast(u)); } catch (e) { UI.toast(u); } }; if (In.mode === 'touch') In.fs = f; else f(); },
 };
+// a dropped line can't cost anyone the game: nothing hurts you until you are connected again. And the friend's own screen counts down to the next round.
+{ const hurt = G.hurt, tick = G.tick; G.hurt = function (...a) { if (Net.on && Web.st === 'lost') return; return hurt.apply(this, a); };
+  G.tick = function (dt) { if (Net.on && !this.host) { if (this.zs.length || this.left > 0) { this.wait = 0; this.fought = this.round; } else if (this.fought === this.round && this.round) { this.fought = -1; this.wait = this.round % 5 ? 10 : 40; } else if (this.wait > 0) this.wait = Math.max(this.round ? .01 : 0, this.wait - dt); } return tick.call(this, dt); }; }
 { const push = Net.push, leave = Net.leave, others = Net.others, hud = UI.hud;
   Object.assign(Room, { host() { Web.hostGo(); }, go() { if (this.num.length === 5 && Web.st !== 'try') Web.start(this.num); }, cancel() { this.busy = false; Web.end(); }, extra: { t: 'Send an invite link', f: () => Web.share() }, how: 'One of you hosts and reads out the number. The other opens this same page and types it in. No sign-in. You share the zombies. Points, guns and gum are your own.' });
   Object.assign(Net, {
