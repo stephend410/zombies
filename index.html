@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search)</script>
+<meta charset="utf-8">
+<title>Favela</title>
+<meta name="description" content="Favela is an original first-person zombie survival game for iPad and desktop, played with a controller, touch or keyboard, solo or co-op. You survive rounds on a Brazilian hillside at night: a street, a football court, a corner store and a home you can walk through, a moto garage, mosaic steps and a rooftop party. Pick a class and fit sights and parts, spin a moving mystery box, build a shield and a wonder weapon from parts, draw a bow, and upgrade your guns.">
+<meta property="og:title" content="Favela">
+<meta property="og:description" content="An original co-op zombies game. Host a lobby, send your friend the number, and play.">
+<meta property="og:image" content="icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Favela">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Big+Shoulders+Display:wght@800&display=swap">
+<style>
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#07090b;color:#e9e4d8;font:600 18px/1.45 "Barlow Condensed","Arial Narrow",Arial,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+#load,#fail{position:fixed;inset:0;display:grid;place-content:center;gap:18px;padding:32px;background:#07090b}[hidden]{display:none!important}
+#load h1{font:800 clamp(56px,13vw,140px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;color:#e9e4d8}#track{height:4px;background:#1a1f22;overflow:hidden}#bar{height:100%;width:0;background:#b3201a;transition:width .2s}#what{margin:0;color:#9aa3a6;font-size:22px}
+#fail pre{white-space:pre-wrap;max-width:70ch;font:14px/1.5 ui-monospace,monospace;-webkit-user-select:text;user-select:text}#fail h2{margin:0;font-size:28px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="ui" aria-label="Favela, a first-person game"></canvas>
+<div id="load"><h1>Favela</h1><div id="track"><div id="bar"></div></div><p id="what">Climbing the hill</p></div>
+<div id="fail" hidden><h2>The game stopped</h2><p>Reload the page to try again. What went wrong:</p><pre id="why"></pre></div>
+<script src="math.js"></script><script src="mesh.js"></script><script src="textures.js"></script><script src="engine.js"></script><script src="data.js"></script><script src="map.js"></script><script src="yard.js"></script><script src="models.js"></script><script src="guns.js"></script><script src="pack.js"></script><script src="fx.js"></script><script src="audio.js"></script><script src="music.js"></script><script src="input.js"></script><script src="game.js"></script><script src="more.js"></script><script src="quest.js"></script><script src="challenge.js"></script><script src="view.js"></script><script src="net.js"></script><script src="ui.js"></script><script src="lobby.js"></script><script src="config.js"></script><script src="online.js"></script><script src="main.js"></script>
+<script>Main.boot();</script>
+</body>
+</html>
