@@ -11,7 +11,7 @@ const G = {
   has(id) { return (this.P.gum[id] || 0) > this.t; }, wfx(id) { return (this.fx[id] || 0) > this.t; },
   setFx(id, s) { this.fx[id] = Math.max(this.fx[id] || 0, this.t + s); },
   start() {
-    World.reset(); this.P = this.newPlayer(); this.place(); this.zs = []; this.dead = []; this.parts = []; this.proj = []; this.drops = []; this.balls = []; this.fx = {}; this.t = 0; this.round = 0; this.left = 0; this.wait = 4.5; this.spawnT = 0; this.kevin = null; this.setup(); this.over = 0; this.pops = []; this.msg = null; this.lunch = 0; this.stats = { kills: 0, heads: 0, downs: 0, gums: 0, shots: 0, hits: 0 }; this.kick = [0, 0, 0, 0]; this.mode = 'play'; this.flows.clear(); this.dropsRound = 0; this.meet = 0; this.gulls = {}; this.splats = []; this.fires = []; View.setCrew(this.P.crew); UI.menu = null;
+    this.timers = []; this.flood = this.poor = 0; this.gumMsg = null; this.shake = 0; /* the clock goes back to 0, so nothing timed by the last game may stay: an old white-out would cover the screen */ World.reset(); this.P = this.newPlayer(); this.place(); this.zs = []; this.dead = []; this.parts = []; this.proj = []; this.drops = []; this.balls = []; this.fx = {}; this.t = 0; this.round = 0; this.left = 0; this.wait = 4.5; this.spawnT = 0; this.kevin = null; this.setup(); this.over = 0; this.pops = []; this.msg = null; this.lunch = 0; this.stats = { kills: 0, heads: 0, downs: 0, gums: 0, shots: 0, hits: 0 }; this.kick = [0, 0, 0, 0]; this.mode = 'play'; this.flows.clear(); this.dropsRound = 0; this.meet = 0; this.gulls = {}; this.splats = []; this.fires = []; View.setCrew(this.P.crew); UI.menu = null;
   },
   // two players never start on the same spot, or one looks out from inside the other's body
   place() { const P = this.P; if (!Net.on) return; const ids = [Net.hostId, ...[Net.me, ...Net.inLobby().map(q => q.id)].filter(i => i !== Net.hostId).sort()], i = Math.max(0, ids.indexOf(Net.me)) % 4; P.x = i % 2 ? -7.2 : -9.5; P.z = i > 1 ? 36.4 : 38.5; },
@@ -29,11 +29,12 @@ const G = {
     if (this.over) { this.zTick(dt); return; } const n = 1 + Net.count();
     if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.beginRound(this.round + 1); }
     else if (this.left > 0) { this.spawnT -= dt; const max = 24, alive = this.zs.length; if (this.spawnT <= 0 && alive < max && !this.wfx('disco')) { if (this.spawn()) { this.left--; this.spawnT = this.gapFor(this.round); } else this.spawnT = .2; } }
-    else if (!this.zs.length) { this.wait = (this.round % 5 === 0 ? 40 : 10) + this.lunch; this.lunch = 0; Snd.play('clear'); Net.ev('clear'); this.onClear(); }
+    else if (!this.zs.length) { this.wait = this.gapAfter(this.round) + this.lunch; this.lunch = 0; Snd.play('clear'); Net.ev('clear'); this.onClear(); }
     this.zTick(dt); if (Net.on) Net.checkOver();
   },
+  gapAfter(r) { return r % 5 === 0 ? 40 : 7; }, // the round ending song, then straight into the next one
   onClear() { this.msg = { a: 'Round survived', b: 'Reload and get moving', t: 3 }; this.openOut(); },
-  beginRound(r) { this.round = r; const n = 1 + Net.count(); this.left = this.countFor(r, n); if (r % 6 === 0) this.brutes = 1 + (r / 10 | 0); this.closeOut(); this.dropsRound = 0; this.spawnT = 1; Net.ev('round', r); this.onRound(r); },
+  beginRound(r) { this.round = r; const n = 1 + Net.count(); this.left = this.countFor(r, n); if (r % 6 === 0) this.brutes = 1 + (r / 10 | 0); this.closeOut(); this.dropsRound = 0; this.spawnT = .3; Net.ev('round', r); this.onRound(r); },
   onRound(r) { this.round = r; this.closeOut(); this.P.bdN = 0; this.msg = { a: 'Round ' + r, b: r % 6 === 0 ? 'You can smell gas' : '', t: 3.6 }; Snd.play('round'); const P = this.P; P.nades = Math.min(4, P.nades + 2); if (P.dead) this.respawn(); },
   // the pace of a round: a set number of dead, let in one at a time, a little faster every round, never more than 24 at once
   countFor(r, n) { const T = [[6, 8, 13, 18, 24, 27, 28, 28, 29], [7, 9, 15, 21, 27, 31, 32, 33, 34], [9, 10, 18, 25, 32, 38, 40, 43, 45], [10, 12, 21, 29, 37, 45, 49, 52, 56]]; return r < 10 ? T[Math.min(n, 4) - 1][r - 1] : 24 + Math.floor((n < 2 ? .09 : (n - 1) * .18) * r * r); },
