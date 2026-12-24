@@ -23,7 +23,7 @@ const GUNS = {
   volt: { name: 'Power Line Bow', up: 'Blackout', cls: 'bow', bow: 1, box: 1, mag: 12, res: 60, dmg: 820, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
   pipa: { name: 'Kite Bow', up: 'Razor Line', cls: 'bow', bow: 1, box: 1, mag: 10, res: 60, dmg: 900, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
   rojao: { name: 'Firework Bow', up: 'Grand Finale', cls: 'bow', bow: 1, box: 1, mag: 10, res: 50, dmg: 1100, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
-  berim: { name: 'Berimbau Bow', up: 'Last Song', cls: 'bow', bow: 1, box: 1, mag: 10, res: 50, dmg: 1000, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
+  berim: { name: 'Strangler Bow', up: 'Garden of Hands', cls: 'bow', bow: 1, box: 1, mag: 10, res: 50, dmg: 1000, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
   macaw: { name: 'The Macaw', up: 'Scarlet Macaw', up2: 'Storm Macaw', cls: 'wonder', box: 1, wonder: 1, mag: 5, res: 25, dmg: 9999, rpm: 80, auto: 0, sp: .5, rec: 3.2, rl: 2.1, zoom: .85, mv: .98, proj: 'bird', s: [90, .5, 1] },
 };
 // what the Gunsmith can bolt on. Each part changes how the gun looks and how it handles
@@ -69,8 +69,8 @@ const GUMS = [
 ];
 const DROPS = { ammo: { name: 'Full Load', c: [.35, .9, 1], s: 'AMMO' }, glass: { name: 'One Shot', c: [1, .25, .2], t: 30, s: 'ONE SHOT' }, tide: { name: 'Clean Sweep', c: [.3, .6, 1], s: 'SWEEP' }, pay: { name: 'Double Pay', c: [1, .75, .2], t: 30, s: 'X2' }, fire: { name: 'Half Price', c: [.4, 1, .5], t: 20, s: 'HALF' } };
 const CREW = [
-  { id: 'mags', name: 'Rafa', full: 'Rafa Moura', job: 'Moto-taxi rider', css: '#35c4b5', bio: 'Knows every alley on the hill, and which ones to skip.' },
-  { id: 'desmond', name: 'T\u00e9o', full: 'T\u00e9o Barros', job: 'Electrician', css: '#e6b04a', bio: 'Keeps the lights on for half the hill. Mostly legally.' },
-  { id: 'ottoline', name: 'Lu', full: 'Lu Santana', job: 'Clinic nurse', css: '#ef5b47', bio: 'Steady hands and no patience for the dead.' },
-  { id: 'tavi', name: 'Bia', full: 'Bia Nunes', job: 'Kite maker', css: '#b06bf0', bio: 'Flies them from the rooftops. Sharp lines, sharper eyes.' },
+  { id: 'mags', name: 'Chase', full: '', job: '', css: '#35c4b5', bio: '' },
+  { id: 'desmond', name: 'Dex', full: '', job: '', css: '#e6b04a', bio: '' },
+  { id: 'ottoline', name: 'Kayla', full: '', job: '', css: '#ef5b47', bio: '' },
+  { id: 'tavi', name: 'Elliot', full: '', job: '', css: '#b06bf0', bio: '' },
 ];
