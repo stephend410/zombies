@@ -63,7 +63,7 @@ const crateTree = s => { const f = FACE[s.f]; return [s.x + Math.sin(f) * .72, s
 function buildTree(W, at, R) {
   if (at.tree) return; at.tree = 1; // once a pass, whoever calls it
   const [X, Z] = BTREE, r = seeded(1225), low = Mesh.low; TREEL.length = 0;
-  const m = new Mesh(), on = firTree(m, X, Z, { y0: 3.42, y1: 7.72, r: 2.0, tiers: low ? 11 : 15, n: 14, tw: 11, stem: 1.95 }, r); at(X, Z, LO).add(m);
+  const m = new Mesh(), on = firTree(m, X, Z, { y0: 2.18, y1: 7.72, r: 1.95, tiers: low ? 13 : 19, n: 15, tw: 11, stem: .96 }, r); at(X, Z, LO).add(m);
   { const q = at.fine(2)(X, Z, 5), q1 = at.fine(1)(X, Z, 5); let i = 0; // lights along a wire that winds up the tree, tinsel the other way round, baubles in between
     for (let k = 0; k < 112; k++) { const t = Math.pow(k / 112, 1.12) * .95 + .01, a = k * .55 + .13 * Math.sin(k * 1.7), p = on(t, a), c = BULB[k % 5]; p[1] += .02; if (!low) bead(q, p, .030, c, .95); else if (k % 3 === 0) bead(at(X, Z, LO), p, .045, c, .95); if (k % 4 === 1) TREEL.push([...p, c, k]); }
     let o = null; const S = low ? 56 : 112; for (let k = 0; k <= S; k++) { const u = k / S, t = .02 + u * .92, a = -u * TAU * 5.2, p = on(t, a), g = .10 * Math.sin(u * 150); p[1] += .10 + g * (1 - u); const e = 1.04; p[0] = X + (p[0] - X) * e; p[2] = Z + (p[2] - Z) * e; if (o) (low ? at(X, Z, LO) : q).rod(o, p, .020 * (1 - u * .5), k % 2 ? [.60, .42, .12] : [.42, .28, .08], MAT.metal, 4); o = p; }

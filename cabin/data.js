@@ -1,23 +1,27 @@
 // Everything you can shoot, bolt on, drink or chew.
 const GUNS = {
-  rivet: { name: 'Harrow 9', up: 'Harrowing Nine', cls: 'pistol', mag: 12, res: 96, dmg: 52, rpm: 440, auto: 0, sp: 1.2, rec: 1.3, rl: 1.2, zoom: .84, mv: 1, s: [900, .10, .55] },
-  longshore: { name: 'Longshore', up: 'Dead Reckoner', cls: 'rifle', cost: 500, mag: 12, res: 96, dmg: 120, rpm: 320, auto: 0, sp: 1.4, rec: 2.1, rl: 1.8, zoom: .70, mv: .96, pierce: 2, s: [420, .16, .85] },
-  gaff: { name: 'Breaker 12', up: 'Hullbreaker', cls: 'shotgun', cost: 750, mag: 6, res: 54, dmg: 46, pel: 9, rpm: 95, auto: 0, sp: 4.2, rec: 4, rl: 2.1, zoom: .84, mv: .95, range: 16, s: [190, .26, 1], pump: 1 },
-  stitcher: { name: 'Stitcher', up: 'Bone Stitcher', cls: 'smg', cost: 1200, mag: 36, res: 252, dmg: 44, rpm: 900, auto: 1, sp: 2.4, rec: .72, rl: 1.5, zoom: .80, mv: 1.03, s: [700, .07, .55] },
-  switchback: { name: 'Switchback', up: 'Cold Front', cls: 'rifle', cost: 1500, mag: 30, res: 240, dmg: 72, rpm: 690, auto: 1, sp: 1.8, rec: .95, rl: 1.75, zoom: .70, mv: .98, pierce: 1, s: [480, .10, .75] },
-  barnacle: { name: 'Bulwark 12', up: 'Tidewall', cls: 'shotgun', cost: 1600, mag: 10, res: 80, dmg: 42, pel: 7, rpm: 230, auto: 1, sp: 4.8, rec: 2.5, rl: 2.2, zoom: .84, mv: .94, range: 14, s: [230, .2, .95] },
-  kettle: { name: 'Anvil 90', up: 'Hammer and Anvil', cls: 'lmg', cost: 2000, mag: 90, res: 360, dmg: 84, rpm: 600, auto: 1, sp: 2.8, rec: 1, rl: 3.2, zoom: .74, mv: .89, pierce: 2, s: [330, .12, .9] },
-  needle: { name: 'Widowlight', up: 'Last Light', cls: 'sniper', box: 1, mag: 6, res: 42, dmg: 1050, rpm: 64, auto: 0, sp: 3.5, rec: 5, rl: 2.5, zoom: .34, mv: .93, pierce: 9, s: [260, .34, 1.1] },
+  rivet: { name: 'Hustler', up: 'Hustle and Bustle', up2: 'High Rollers', up3: 'Kings of the Street', cls: 'pistol', mag: 14, res: 112, dmg: 62, rpm: 450, auto: 0, sp: 1.1, rec: 1.25, rl: 1.15, zoom: .84, mv: 1, s: [900, .10, .55] },
+  longshore: { name: 'Executioner', up: 'Last Rites', up2: 'The Headsman', up3: 'Kingdom Come', cls: 'rifle', cost: 500, mag: 12, res: 108, dmg: 150, rpm: 300, auto: 0, sp: 1.2, rec: 2.3, rl: 1.8, zoom: .66, mv: .96, pierce: 3, s: [420, .16, .85] },
+  gaff: { name: 'Loudmouth', up: 'Bigmouth', up2: 'Foul Mouth', up3: 'Famous Last Words', cls: 'shotgun', cost: 750, mag: 6, res: 60, dmg: 52, pel: 9, rpm: 92, auto: 0, sp: 4.0, rec: 4, rl: 2.1, zoom: .84, mv: .95, range: 18, s: [190, .26, 1], pump: 1 },
+  stitcher: { name: 'Stitcher', up: 'Bone Stitcher', cls: 'smg', cost: 1200, mag: 36, res: 288, dmg: 52, rpm: 850, auto: 1, sp: 2.2, rec: .68, rl: 1.5, zoom: .80, mv: 1.03, s: [700, .07, .55] },
+  switchback: { name: 'Jaguar', up: 'Black Jaguar', up2: 'Apex Hunter', up3: 'Jungle King', cls: 'rifle', cost: 1500, mag: 30, res: 270, dmg: 80, rpm: 700, auto: 1, sp: 1.7, rec: .95, rl: 1.75, zoom: .70, mv: .98, pierce: 1, s: [480, .10, .75] },
+  barnacle: { name: 'Thunderclap', up: 'Thunderhead', up2: 'Storm Front', up3: 'Wrath of Heaven', cls: 'shotgun', cost: 1600, mag: 8, res: 80, dmg: 64, pel: 9, rpm: 128, auto: 1, sp: 4.2, rec: 4.2, rl: 2.2, zoom: .84, mv: .94, range: 19, pierce: 1, s: [230, .2, .95] },
+  backhand: { name: 'Backhand', up: 'Double Slap', up2: 'Knockout', up3: 'Lights Out', cls: 'shotgun', cost: 900, mag: 2, res: 48, dmg: 78, pel: 12, rpm: 300, auto: 0, sp: 6.6, rec: 5, rl: 1.35, zoom: .90, mv: 1.05, range: 13, pierce: 1, s: [200, .24, 1] },
+  hail: { name: 'Hailstorm', up: 'Ice Storm', up2: 'Blizzard', up3: 'Whiteout', cls: 'shotgun', box: 1, mag: 24, res: 144, dmg: 31, pel: 8, rpm: 330, auto: 1, sp: 5.4, rec: 1.7, rl: 2.9, zoom: .84, mv: .91, range: 15, s: [240, .16, .9] },
+  kettle: { name: 'Sledgehammer', up: 'Wrecking Ball', up2: 'Demolition Day', up3: 'Earthbreaker', cls: 'lmg', box: 1, mag: 80, res: 320, dmg: 152, rpm: 460, auto: 1, sp: 2.4, rec: 1.45, rl: 3.2, zoom: .74, mv: .87, pierce: 3, s: [330, .12, .9] },
+  needle: { name: 'Widowlight', up: 'Last Light', cls: 'sniper', box: 1, mag: 6, res: 48, dmg: 1400, rpm: 64, auto: 0, sp: 3.5, rec: 5, rl: 2.5, zoom: .34, mv: .93, pierce: 9, s: [260, .34, 1.1] },
   popper: { name: 'Mortar 6', up: 'Six Feet Under', cls: 'launcher', box: 1, mag: 6, res: 30, dmg: 680, rpm: 110, auto: 0, sp: 1, rec: 3, rl: 2.5, zoom: .82, mv: .93, proj: 'cork', s: [140, .16, .8] },
   foghorn: { name: 'Foghorn', up: 'Doom Sounder', cls: 'horn', box: 1, mag: 4, res: 28, dmg: 1700, rpm: 60, auto: 0, sp: 1, rec: 5, rl: 2.3, zoom: .9, mv: .92, cone: 11, s: [70, .8, 1.2] },
-  twins: { name: 'Twin Vipers', up: 'Venom and Bite', cls: 'dual', box: 1, mag: 40, res: 280, dmg: 50, rpm: 980, auto: 1, sp: 3.4, rec: .75, rl: 1.9, zoom: .95, mv: 1.04, s: [820, .07, .55] },
-  skimmer: { name: 'Skipshot', up: 'Seventh Skip', cls: 'rifle', box: 1, mag: 27, res: 216, dmg: 90, rpm: 920, burst: 3, auto: 0, sp: 1.7, rec: 1, rl: 1.8, zoom: .7, mv: .98, skip: 3, s: [560, .09, .7] },
-  wasp: { name: 'Wasp', up: 'Yellow Jacket', cls: 'smg', box: 1, mag: 32, res: 256, dmg: 36, rpm: 1180, auto: 1, sp: 2.9, rec: .62, rl: 1.25, zoom: .84, mv: 1.07, s: [820, .06, .5] },
-  drumline: { name: 'Drumline', up: 'Drum Solo', cls: 'smg', box: 1, mag: 64, res: 320, dmg: 58, rpm: 640, auto: 1, sp: 2.6, rec: .95, rl: 2.3, zoom: .82, mv: .98, s: [520, .08, .65] },
-  hush: { name: 'Hush 45', up: 'Dead Silent', cls: 'smg', box: 1, mag: 28, res: 224, dmg: 78, rpm: 720, auto: 1, sp: 1.3, rec: .55, rl: 1.45, zoom: .74, mv: 1.02, quiet: 1, pierce: 1, s: [600, .07, .4] },
-  rattler: { name: 'Rattler', up: 'Snakebite', cls: 'rifle', box: 1, mag: 30, res: 210, dmg: 118, rpm: 560, auto: 1, sp: 2.2, rec: 1.55, rl: 1.95, zoom: .72, mv: .95, pierce: 2, s: [380, .12, .85] },
-  kingfisher: { name: 'Kingfisher', up: 'Deep Diver', cls: 'rifle', box: 1, mag: 36, res: 252, dmg: 70, rpm: 880, auto: 1, sp: 1.3, rec: .70, rl: 1.7, zoom: .62, mv: 1, pierce: 1, s: [540, .09, .75] },
-  landslide: { name: 'Landslide', up: 'Mudslide', cls: 'lmg', box: 1, mag: 125, res: 375, dmg: 66, rpm: 860, auto: 1, sp: 3.4, rec: .85, rl: 3.9, zoom: .78, mv: .86, pierce: 1, s: [360, .10, .85] },
+  viper: { name: 'Viper', up: 'Venom', up2: 'Black Mamba', up3: 'Kiss of Death', cls: 'pistol', box: 1, mag: 24, res: 240, dmg: 60, rpm: 800, auto: 1, sp: 2.2, rec: .8, rl: 1.25, zoom: .84, mv: 1.05, s: [820, .07, .55] },
+  twins: { name: 'Twin Vipers', up: 'Venom and Bite', cls: 'dual', box: 1, mag: 48, res: 336, dmg: 58, rpm: 1160, auto: 1, sp: 2.9, rec: .72, rl: 1.9, zoom: .86, mv: 1.04, s: [820, .07, .55] },
+  skimmer: { name: 'Skipshot', up: 'Seventh Skip', cls: 'rifle', box: 1, mag: 30, res: 240, dmg: 98, rpm: 940, burst: 3, auto: 0, sp: 1.5, rec: 1, rl: 1.8, zoom: .7, mv: .98, skip: 3, s: [560, .09, .7] },
+  wasp: { name: 'Wasp', up: 'Yellow Jacket', cls: 'smg', cost: 1500, mag: 32, res: 288, dmg: 44, rpm: 1050, auto: 1, sp: 2.7, rec: .6, rl: 1.1, zoom: .84, mv: 1.08, s: [820, .06, .5] },
+  hummer: { name: 'Hummingbird', up: 'Blur', up2: 'Thousand Wings', up3: 'Speed of Sound', cls: 'smg', box: 1, mag: 50, res: 400, dmg: 41, rpm: 1500, auto: 1, sp: 2.8, rec: .42, rl: 1.6, zoom: .82, mv: 1.06, s: [900, .05, .5] },
+  drumline: { name: 'Drumline', up: 'Drum Solo', cls: 'smg', box: 1, mag: 64, res: 384, dmg: 82, rpm: 600, auto: 1, sp: 2.3, rec: .95, rl: 2.3, zoom: .82, mv: .98, pierce: 1, s: [520, .08, .65] },
+  hush: { name: 'Hush 45', up: 'Dead Silent', cls: 'smg', cost: 2250, mag: 28, res: 252, dmg: 84, rpm: 720, auto: 1, sp: 1.2, rec: .55, rl: 1.45, zoom: .74, mv: 1.02, quiet: 1, pierce: 1, s: [600, .07, .4] },
+  rattler: { name: 'Rattler', up: 'Snakebite', cls: 'rifle', cost: 2750, mag: 30, res: 240, dmg: 124, rpm: 560, auto: 1, sp: 2.0, rec: 1.5, rl: 1.95, zoom: .72, mv: .95, pierce: 2, s: [380, .12, .85] },
+  kingfisher: { name: 'Kingfisher', up: 'Deep Diver', cls: 'rifle', cost: 2500, mag: 36, res: 288, dmg: 73, rpm: 880, auto: 1, sp: 1.2, rec: .70, rl: 1.7, zoom: .62, mv: 1, pierce: 1, s: [540, .09, .75] },
+  landslide: { name: 'Landslide', up: 'Mudslide', cls: 'lmg', box: 1, mag: 125, res: 375, dmg: 78, rpm: 850, auto: 1, sp: 3.1, rec: .85, rl: 3.9, zoom: .78, mv: .86, pierce: 1, s: [360, .10, .85] },
   meteor: { name: 'Meteor RPG', up: 'Extinction', cls: 'launcher', box: 1, mag: 1, res: 18, dmg: 2600, rpm: 50, auto: 0, sp: .4, rec: 5, rl: 1.9, zoom: .72, mv: .90, proj: 'shell', s: [120, .3, 1] },
   spring: { name: 'Ballistic Knife', up: 'Ghost Blades', cls: 'blade', box: 1, mag: 1, res: 14, dmg: 1900, rpm: 100, auto: 0, sp: .2, rec: 1.2, rl: .75, zoom: .9, mv: 1.08, proj: 'blade', s: [600, .05, .4] },
   volt: { name: 'Power Line Bow', up: 'Blackout', cls: 'bow', bow: 1, box: 1, mag: 12, res: 60, dmg: 820, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
@@ -27,6 +31,10 @@ const GUNS = {
   gold50: { name: 'Old Goldie', up: 'Heirloom', up2: 'Golden Verdict', up3: 'Family Silver', cls: 'revolver', cost: 3000, mag: 7, res: 63, dmg: 1150, rpm: 150, auto: 0, sp: 1.0, rec: 4.4, rl: 1.75, zoom: .78, mv: 1, pierce: 1, s: [210, .22, 1.05] },
   macaw: { name: 'Snowball Launcher', up: 'Deep Freezer', up2: 'Blizzard Launcher', cls: 'wonder', box: 1, wonder: 1, mag: 5, res: 25, dmg: 9999, rpm: 80, auto: 0, sp: .5, rec: 3.2, rl: 2.1, zoom: .85, mv: .98, proj: 'bird', s: [90, .5, 1] },
 };
+// what the starting pistol turns into at the Forge: a pair, with rounds that blow up. xp: how far the blast reaches. Never in the box, never on a wall
+Object.defineProperty(GUNS, 'hustle', { enumerable: false, configurable: true, writable: true, value: { name: 'Hustler', up: GUNS.rivet.up, up2: GUNS.rivet.up2, up3: GUNS.rivet.up3, cls: 'dual', mag: 16, res: 112, dmg: 105, rpm: 400, auto: 0, sp: 1.6, rec: 1.7, rl: 1.8, zoom: .86, mv: 1.02, xp: 1.9, s: [500, .14, .8] } });
+// one gun in each hand
+const isDual = id => !!GUNS[id] && GUNS[id].cls === 'dual';
 // what the Armory can bolt on. Each part changes how the gun looks and how it handles
 const KIT = {
   o: { name: 'Sight', opts: [['iron', 'Iron sights', 'Clear view, nothing in the way'], ['dot', 'Red dot', 'Fast and simple', { zoom: .95 }], ['holo', 'Holo sight', 'Wide window, sharp ring', { zoom: .88 }], ['x3', '3x scope', 'For long lanes', { zoom: .52, sp: .85 }]] },
@@ -35,9 +43,10 @@ const KIT = {
   g: { name: 'Magazine', opts: [['std', 'Standard', ''], ['ext', 'Extended', 'Half again as many rounds', { mag: 1.5 }], ['fast', 'Taped pair', 'Reloads a third faster', { rl: .67 }]] },
   c: { name: 'Finish', opts: [['blk', 'Black', ''], ['tan', 'Desert tan', '', { col: [.30, .24, .15] }], ['grn', 'Pine green', '', { col: [.12, .17, .10] }], ['red', 'Brick red', '', { col: [.30, .07, .05] }], ['blu', 'Frost blue', '', { col: [.06, .15, .28] }], ['gld', 'Gold', '', { col: [.62, .42, .12], shine: 1 }]] },
 };
-const KITTED = ['rivet', 'longshore', 'gaff', 'stitcher', 'switchback', 'barnacle', 'kettle', 'skimmer', 'twins', 'needle', 'wasp', 'drumline', 'hush', 'rattler', 'kingfisher', 'landslide'];
-const kitOf = id => { const k = Cfg.kits && Cfg.kits[id] || {}, d = id === 'stitcher' || id === 'switchback' || id === 'skimmer' || id === 'rattler' || id === 'wasp' ? 'dot' : id === 'kingfisher' ? 'holo' : 'iron'; return { o: k.o || d, m: k.m || 'none', u: k.u || 'none', g: k.g || 'std', c: k.c || 'blk' }; };
-const kitHas = (id, s) => KITTED.includes(id) && !(s === 'o' && (id === 'needle' || id === 'twins')) && !(s === 'u' && (id === 'rivet' || id === 'twins')) && !(s === 'm' && id === 'hush') && !(s === 'g' && id === 'drumline');
+const KITTED = ['rivet', 'longshore', 'gaff', 'stitcher', 'switchback', 'barnacle', 'kettle', 'skimmer', 'twins', 'needle', 'wasp', 'drumline', 'hush', 'rattler', 'kingfisher', 'landslide', 'viper', 'hustle', 'hummer', 'hail'];
+const KITDEF = { stitcher: 'dot', switchback: 'dot', skimmer: 'dot', rattler: 'dot', wasp: 'dot', hummer: 'dot', longshore: 'dot', hush: 'dot', landslide: 'dot', kingfisher: 'holo', hail: 'holo', kettle: 'holo' }; // the sight a gun comes with
+const kitOf = id => { const k = Cfg.kits && (Cfg.kits[id] || id === 'hustle' && Cfg.kits.rivet) || {}; return { o: id === 'hustle' ? 'iron' : k.o || KITDEF[id] || 'iron', m: k.m || 'none', u: k.u || 'none', g: k.g || 'std', c: k.c || 'blk' }; };
+const kitHas = (id, s) => KITTED.includes(id) && !(s === 'o' && (id === 'needle' || isDual(id))) && !(s === 'u' && (id === 'rivet' || id === 'viper' || isDual(id))) && !(s === 'm' && id === 'hush') && !(s === 'g' && id === 'drumline');
 // starting classes
 const CLASSES = [
   { id: 'side', name: 'Sidearm', gun: 'rivet', d: 'The usual start. A pistol and nothing to lose' }, { id: 'smg', name: 'Runner', gun: 'stitcher', d: 'Submachine gun, light on its feet' }, { id: 'ar', name: 'Rifleman', gun: 'switchback', d: 'Full auto rifle, good at everything' },

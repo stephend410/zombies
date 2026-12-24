@@ -60,7 +60,7 @@ const SPOTS = [
   { k: 'gum', x: 16.2, z: 15.4, f: 's' },
   { k: 'kiln', x: 33, z: 12.6, f: 's' }, { k: 'shbench', x: -13, z: 10.75, f: 's' }, { k: 'wpbench', x: -18.3, z: 12, f: 'e' },
   { k: 'soup', id: 'second', x: 3.5, z: 33.3, f: 'n' }, { k: 'soup', id: 'broth', x: -6.3, z: 25.8, f: 'e' }, { k: 'soup', id: 'quick', x: 18.3, z: 20.9, f: 'w' }, { k: 'soup', id: 'double', x: 39.3, z: 18, f: 'w' }, { k: 'soup', id: 'legs', x: -10, z: 33.3, f: 'n', up: 1 },
-  { k: 'wall', id: 'longshore', x: -13.4, z: 33.7, f: 'n' }, { k: 'wall', id: 'gaff', x: -4.6, z: 28.25, f: 's' }, { k: 'wall', id: 'stitcher', x: 7.3, z: 25.4, f: 'e' }, { k: 'wall', id: 'switchback', x: -6.75, z: 18.4, f: 'e' }, { k: 'wall', id: 'kettle', x: 6.7, z: 33.1, f: 'w', up: 1 }, { k: 'wall', id: 'barnacle', x: 17.2, z: 10.35, f: 's', up: 1 }, { k: 'wall', id: 'gaff', x: -28 + 7.65, z: -6.3, f: 'w' },
+  { k: 'wall', id: 'longshore', x: -13.4, z: 33.7, f: 'n' }, { k: 'wall', id: 'gaff', x: -4.6, z: 28.25, f: 's' }, { k: 'wall', id: 'stitcher', x: 7.3, z: 25.4, f: 'e' }, { k: 'wall', id: 'switchback', x: -6.75, z: 18.4, f: 'e' }, { k: 'wall', id: 'backhand', x: 6.7, z: 33.1, f: 'w', up: 1 }, { k: 'wall', id: 'barnacle', x: 17.2, z: 10.35, f: 's', up: 1 }, { k: 'wall', id: 'gaff', x: -28 + 7.65, z: -6.3, f: 'w' },
   { k: 'power', x: -24, z: -12.4, f: 's' }, { k: 'altar', n: 0, x: -18.2, z: 28, f: 'e' }, { k: 'altar', n: 1, x: 18.2, z: 28.5, f: 'w' }, { k: 'altar', n: 2, x: -18.2, z: 25.6, f: 'e', up: 1 },
   { k: 'wheel', x: 9.2, z: 33, f: 'n', up: 1 }, { k: 'wheel', x: -16.6, z: 21.2, f: 'n', up: 1 }, { k: 'wheel', x: 16.6, z: 21.2, f: 'n', up: 1 },
 ];
@@ -70,6 +70,7 @@ const N8 = [1, 0, -1, 0, 0, 1, 0, -1, 1, 1, 1, -1, -1, 1, -1, -1];
 const WINW = .95, WINB = .72, WINT = 2.30, BOARDS = 5;
 
 const World = {
+  dh: new Float32Array(GX * GZ).fill(HI), // how high the upper floor hangs over each square: the same everywhere here
   N: GX * GZ, area: new Int8Array(GX * GZ).fill(-1), roof: new Uint8Array(GX * GZ), cl: new Float32Array(GX * GZ), block: new Uint8Array(GX * GZ), obs: new Uint8Array(GX * GZ), uobs: new Uint8Array(GX * GZ), deck: new Uint8Array(GX * GZ), kind: new Uint8Array(GX * GZ), uar: new Int8Array(GX * GZ).fill(-1), wz: new Uint8Array(GX * GZ), top: new Float32Array(GX * GZ).fill(-9),
   solids: [], ups: UPS, rails: [], doorOpen: [], open: new Set([0]), lights: [], signs: {}, spawns: [], wins: [], locks: [], jd: DOORS.length, spans: [], sp: [], eb: new Uint8Array(GX * GZ * 2),
   ci(x, z) { const i = Math.floor(x - OX), j = Math.floor(z - OZ); return i < 0 || j < 0 || i >= GX || j >= GZ ? -1 : j * GX + i; },
