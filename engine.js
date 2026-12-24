@@ -67,7 +67,7 @@ void main(){ mat4 m=uM; vT=uTint;
 #ifdef SKIN
  int r=uRow+gl_InstanceID; float bw=aS.z/255.; m=bn(int(aS.x+.5),r)*bw+bn(int(aS.y+.5),r)*(1.-bw); vT=texelFetch(uB,ivec2(36,r),0);
 #endif
- vec4 w=m*vec4(aP,1.); vW=w.xyz; vO=aP; vN=mat3(m)*aN; vQ=aN; vC=pow(aC,vec3(2.2)); vM=int(aE.x+.5); vG=aE.y/255.; vA=aE.z/255.; vUV=aS.xy/255.;
+ vec4 w=m*vec4(aP,1.); vW=w.xyz; vO=aP; vN=mat3(m)*aN; vQ=aN; vC=aS.y==78.&&(aE.x==8.||aE.x==13.)?aC:pow(aC,vec3(2.2)); vM=int(aE.x+.5); vG=aE.y/255.; vA=aE.z/255.; vUV=aS.xy/255.;
  gl_Position=uVP*w; }`;
 const FS = `
 in vec3 vW,vO,vN,vC,vQ; in vec2 vUV; in float vG,vA; flat in int vM; flat in vec4 vT; out vec4 o;
@@ -75,6 +75,11 @@ uniform mediump sampler2DArray uTex; uniform sampler2D uSign; uniform float uSca
 const float SC[15]=float[15](1.2,.52,.5,.27,.23,.72,2.6,.30,.8,1.,3.,1.,3.,.33,4.); const int LY[15]=int[15](0,1,2,3,4,5,6,7,8,0,11,0,9,10,11); vec4 T(vec2 u,float l){ return texture(uTex,vec3(u,l)); }
 float hh(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 vec2 drops(vec2 p, float s){ vec2 i=floor(p*s),f=fract(p*s)-.5; float h=hh(i),t=fract(uTime*1.3+h*7.); vec2 c=f-(vec2(hh(i+3.),hh(i+9.))-.5)*.5; float d=length(c),w=exp(-abs(d-t*.42)*34.)*(1.-t); return c/(d+.02)*w*.55; }
+#ifndef SKIN
+// the flag of Brazil by its own rules: 20 by 14, the diamond 1.7 in from the edges, the globe 3.5, the band between two arcs, the motto from the sign sheet. c = across, down, light
+vec3 brf(vec3 c){ vec2 p=vec2(c.x-.5,.5-c.y)*vec2(20.,14.); float w=clamp(fwidth(p.x)+fwidth(p.y),.01,3.)*.6; vec3 a=mix(vec3(.004,.235,.045),vec3(.80,.52,.006),1.-smoothstep(-w,w,(abs(p.x)/8.3+abs(p.y)/5.3-1.)*4.467)); float r=length(p); if(r<3.5+w*2.){ vec2 q=p+vec2(2.,7.); float d=length(q); vec3 b=vec3(.004,.022,.17); float bd=smoothstep(-w,w,d-7.95)*(1.-smoothstep(-w,w,d-8.75)); vec2 t=vec2((atan(q.x,q.y)+.145)/.80,(d-8.05)/.60); float l=t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.?1.-texture(uSign,vec2(106.+t.x*78.,58.-t.y*3.)/255.).r:0.; vec3 wh=mix(vec3(.72,.71,.66),vec3(.004,.20,.04),l*.95);
+ if(w<.6){ float s=0.; const vec2 S[11]=vec2[11](vec2(.6,2.3),vec2(-2.6,-.4),vec2(-1.7,-1.2),vec2(-.4,-.7),vec2(.1,-1.6),vec2(-.5,-2.5),vec2(1.3,-1.7),vec2(1.9,-2.3),vec2(-1.4,-2.3),vec2(2.4,-1.5),vec2(.8,-2.8)); for(int i=0;i<11;i++) s=max(s,1.-smoothstep(.10,.10+w*2.,length(p-S[i]))); b=mix(b,vec3(.7),s); } b=mix(b,wh,bd); a=mix(a,b,1.-smoothstep(-w,w,r-3.5)); } return a*c.z*.86; }
+#endif
 void main(){
 #ifdef REFL
  if(vW.y<uRf.y+.015) discard;
@@ -83,6 +88,9 @@ void main(){
  vec2 uv=n0.y>n0.x&&n0.y>n0.z?vO.xz*vec2(1.,-1.):n0.x>n0.z?vec2(-vO.z,vO.y):vO.xy; 
  if(mt==9){ alb=texture(uSign,vUV).rgb; alb*=alb; ro=.45; em=alb*vG*1.45; }
  else {
+#ifndef SKIN
+  if((mt==8||mt==13)&&abs(vUV.y*255.-78.)<.3) alb=brf(vC);
+#endif
 #ifdef SKIN
   vec3 tw=pow(abs(normalize(vQ)),vec3(4.)); tw/=tw.x+tw.y+tw.z; float ts=mt==12?4.6:mt==6?3.4:SC[mt], tl=float(LY[mt]); vec4 t=texture(uTex,vec3(vO.zy*ts,tl))*tw.x+texture(uTex,vec3(vO.xz*ts,tl))*tw.y+texture(uTex,vec3(vO.xy*ts,tl))*tw.z; vec4 t2=texture(uTex,vec3(vO.zy*1.7+.3,8.))*tw.x+texture(uTex,vec3(vO.xz*1.7+.3,8.))*tw.y+texture(uTex,vec3(vO.xy*1.7+.3,8.))*tw.z;
 #else
@@ -119,6 +127,9 @@ void main(){
  vec4 g=T(uv*.11,8.); alb*=gnd?mix(.60,1.18,smoothstep(.25,.72,g.w)):mix(.84,1.08,smoothstep(.20,.80,g.w)); 
    if(gnd){ vec4 g2=texture(uTex,vec3(vW.xz*.043,8.)); float pd=smoothstep(.54,.62,g2.w+(t.w-.3)*.05); float op=texture(uLM,(vW.xz-uLMR.xy)*uLMR.zw).a; wet=mix(.17,.88,pd)*mix(.05,1.,smoothstep(.2,.5,op)); if(mt==1) wet*=1.-t.w*.55*(1.-pd); alb*=mix(1.,.42,wet); ro=mix(ro,.12,wet); b*=mix(.75,.05,pd);
    } else { ro=mix(ro,.80,.6); vec4 m1=T(uv*.137+.37,8.),m2=T(uv*.47+.11,8.),dr=T(uv*vec2(.31,.11)+.2,8.);
+#ifndef SKIN
+    if(mt==13&&abs(vUV.y*255.-79.)<.3){ vec2 tw=vQ.xz*vQ.xz; tw*=tw; tw/=tw.x+tw.y+1e-5; vec2 A=vec2(1.5,.17),B=vec2(4.2,.9); vec4 k1=T(vO.zy*A,8.)*tw.x+T(vO.xy*A,8.)*tw.y,k2=T(vO.zy*B+.4,8.)*tw.x+T(vO.xy*B+.4,8.)*tw.y; float rd=smoothstep(.30,.74,k1.z*.62+k2.z*.42); alb*=mix(.36,1.42,rd)*mix(.8,1.15,m2.w); b=(k1.xy-.5)*3.0+(k2.xy-.5)*1.7; ro=.93; } else
+#endif
     if(mt==13){ float lm=dot(alb,vec3(.3,.59,.11)); alb=mix(vec3(lm),alb,.78)*mix(.92,1.08,m2.w); b*=.42; float fk=m1.w*.60+m2.w*.34+(t.z-.35)*.30; float e1=smoothstep(.640,.668,fk),r1=smoothstep(.612,.640,fk)-e1,e2=smoothstep(.690,.712,fk),r2=smoothstep(.668,.690,fk)-e2;
      vec3 cem=vec3(.165,.158,.148)*(.45+t.z*1.25); vec4 bk=T(uv*.72,5.); vec3 bc=mix(vec3(.150,.066,.042),vec3(.125,.112,.100),smoothstep(.35,.7,bk.w))*bk.z*1.9; alb=mix(alb,alb*1.5+.02,r1*.7); alb=mix(alb,cem,e1); alb=mix(alb,cem*.45,r2*.8*e1); alb=mix(alb,bc,e2); b=mix(b,(bk.xy-.5)*1.7,e2); b+=(r1+r2)*(m2.xy-.5)*3.5; ro=mix(ro,.93,e1); }
     float run=smoothstep(.40,.80,dr.z*.8+m2.w*.2)*.26; alb*=mix(vec3(1.),vec3(.42,.39,.35),run); alb=mix(alb,alb*vec3(.34,.38,.30),smoothstep(.52,.86,m2.w*.45+m1.w*.55)*.28);
