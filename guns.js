@@ -45,7 +45,7 @@ function gunTools(kit) {
   return T;
 }
 function makeGun(id, kit0) {
-  const k0 = kit0 || kitOf(id), extra = (KIT.c.opts.find(o => o[0] === k0.c) || [])[3] || {}, kit = { ...k0, ...extra }; if (GUNS[id].bow) return makeBow(id); if (id === 'macaw') return makeMacawGun(); if (id === 'patrol') return makePatrolGun(kit); if (id === 'gold50') return makeGoldGun(kit);
+  const k0 = kit0 || kitOf(id), extra = (KIT.c.opts.find(o => o[0] === k0.c) || [])[3] || {}, kit = { ...k0, ...extra }; if (GUNS[id].bow) return makeBow(id); if (id === 'macaw') return makeMacawGun(); if (id === 'patrol') return makePatrolGun(kit); if (id === 'gold50') return makeGoldGun(kit); if (id === 'sussurro') return makeSussurro(kit);
   const T = gunTools(kit), { m, mag, slide, F, S, S2, P, FP, W, B, GM, PL, DK, b, e, c, t, pin, both, grip, guard, rail, irons, screw, hand, stockC, stockW, muzzle, under, optic, box, out, ring } = T, parts = {};
   if (id === 'rivet' || id === 'twins') { // service pistols: moving slide on a polymer or steel frame
     const tw = id === 'twins', y = .040, L = tw ? .205 : .178, FR = tw ? S2.map(v => v * .8) : P, sf = tw ? [.40, .30, .13] : F, SM = tw ? MAT.metal : GM; e([[-L + .012, .008], [-L + .010, .022], [.030, .022], [.034, .014], [.026, .004], [-.02, .002], [-.055, .004], [-.060, .008]], .0245, FR, tw ? GM : PL, .003); for (let i = 0; i < 3; i++) b(0, .0075, -L + .030 + i * .012, .0255, .004, .005, DK, 0, 0); grip(0, .006, tw ? [.16, .055, .030] : P, tw ? MAT.wood : PL, .0285, 1, .72); if (tw) both(s => m.cyl(s * .0148, -.030, .020, .0060, .0014, B, MAT.metal, 'x', 16)); guard(-.040, .006, .031, FR); 

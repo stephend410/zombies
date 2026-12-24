@@ -54,7 +54,7 @@ PA.fov = e => lerp(1.0, .80, e);
 // ---- where the gun is held, seen from the rig: right, up, back, then turn, tip, lean. [hip], [running], reach at the eye
 const HOLDS = PA.holds = { long: { hip: [.135, -.155, -.385, .022, .010, -.02], run: [.105, -.165, -.360, .82, -.16, .22], eye: -.17 }, short: { hip: [.092, -.118, -.430, .035, .030, -.02], run: [.060, -.140, -.430, .42, .30, .14], eye: -.385 } }, po = [0, 0, 0, 0, 0, 0];
 // pistols are pushed further out, on nearly straight arms (back: how far the shoulders sit behind)
-HOLDS.rivet = HOLDS.gold50 = HOLDS.patrol = { hip: [.086, -.118, -.465, .035, .030, -.02], run: [.060, -.140, -.450, .42, .30, .14], eye: -.46, back: .10 }; HOLDS.twins = { hip: [.092, -.118, -.450, .035, .030, -.02], run: [.060, -.140, -.440, .42, .30, .14], eye: -.44, back: .10 };
+HOLDS.rivet = HOLDS.sussurro = HOLDS.gold50 = HOLDS.patrol = { hip: [.086, -.118, -.465, .035, .030, -.02], run: [.060, -.140, -.450, .42, .30, .14], eye: -.46, back: .10 }; HOLDS.twins = { hip: [.092, -.118, -.450, .035, .030, -.02], run: [.060, -.140, -.440, .42, .30, .14], eye: -.44, back: .10 };
 PA.hold = (w, m) => HOLDS[w.id] || (m.mz[2] < -.45 ? HOLDS.long : HOLDS.short);
 PA.pose = (P, w, m, e) => { const D = PA.hold(w, m); PA.ab = D === HOLDS.long ? e * .18 : 0; const h = 1 - e, V = View, s = V.spr * h, sl = V.sld * h, cr = (P.cr || 0) * h, A = D.hip, B = D.run, arc = Math.sin(e * Math.PI), kz = SP.kz.x, kr = SP.kr.x; for (let i = 0; i < 6; i++) po[i] = lerp(A[i], B[i], s) * h;
   po[1] -= m.sight * e; po[2] += (D.eye + (m.eye || 0) * -.35) * e; po[5] += arc * -.09 + sl * .36 + (P.down ? .3 : 0) + cr * .05; po[1] -= arc * .010 + sl * .015 + cr * .006; po[0] -= sl * .03; po[2] += cr * .012;
