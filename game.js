@@ -35,7 +35,7 @@ const G = {
   gapAfter(r) { return r % 5 === 0 ? 40 : 7; }, // the round ending song, then straight into the next one
   onClear() { this.msg = { a: 'Round survived', b: 'Reload and get moving', t: 3 }; this.openOut(); },
   beginRound(r) { this.round = r; const n = 1 + Net.count(); this.left = this.countFor(r, n); if (r % 6 === 0) this.brutes = 1 + (r / 10 | 0); this.closeOut(); this.dropsRound = 0; this.spawnT = .3; Net.ev('round', r); this.onRound(r); },
-  onRound(r) { this.round = r; this.closeOut(); this.P.bdN = 0; this.msg = { a: 'Round ' + r, b: r % 6 === 0 ? 'You can smell gas' : '', t: 3.6 }; Snd.play('round'); const P = this.P; P.nades = Math.min(4, P.nades + 2); if (P.dead) this.respawn(); },
+  onRound(r) { this.round = r; this.closeOut(); this.P.bdN = 0; this.msg = { a: 'Round ' + r, b: '', t: 3.6 }; Snd.play('round'); const P = this.P; P.nades = Math.min(4, P.nades + 2); if (P.dead) this.respawn(); },
   // the pace of a round: a set number of dead, let in one at a time, a little faster every round, never more than 24 at once
   countFor(r, n) { const T = [[6, 8, 13, 18, 24, 27, 28, 28, 29], [7, 9, 15, 21, 27, 31, 32, 33, 34], [9, 10, 18, 25, 32, 38, 40, 43, 45], [10, 12, 21, 29, 37, 45, 49, 52, 56]]; return r < 10 ? T[Math.min(n, 4) - 1][r - 1] : 24 + Math.floor((n < 2 ? .09 : (n - 1) * .18) * r * r); },
   gapFor(r) { return Math.max(.1, 2 * Math.pow(.95, r - 1)); },
