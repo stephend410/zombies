@@ -298,9 +298,10 @@ DRS.power = function (W, at, F, put, raw, sd, H) {
     // wires: out of the top of every box, along each other, up through one ragged hole
     for (const [i, [x, y]] of top.entries()) { if (lo && i % 3) continue; const u = .55 + (i % 5) * .05, p = [x, y, -.12], m = [x * .55 + u * .4, y + .30 + (i % 4) * .06, -.10 - (i % 3) * .035], e = [u + (R() - .5) * .16, 2.72, -.14 - (i % 3) * .04]; cable(q, p, m, .07, lo ? 2 : 5, .009); cable(q, m, e, .03, lo ? 2 : 4, .009); q.rod(e, [u, 3.36, -.16 - (i % 3) * .03], .009, CC[i % 5], 0, 3); }
     if (!lo) { cable(q, [.60, 3.05, -.2], [-1.0, 2.9, -.34], .30, 9, .012); cable(q, [-1.0, 2.9, -.34], [-1.7, 3.3, -.2], .12, 5, .012); drsText(q, 'LUZ PRA TODOS', [-.75, 2.62, -.012], [-1, 0, 0], [0, 1, 0], .22, .036, [.80, .62, .14], MAT.conc, 0, .02); drsText(q, 'QUEM MEXER TOMA CHOQUE', [0, .62, -.012], [-1, 0, 0], [0, 1, 0], .125, .022, [.70, .07, .04], MAT.conc, 0, .02); }
-  }, 28.45, 14.99, Math.PI, Y);
+    for (let k = 0; k < q.p.length; k += 3) q.p[k] *= .80; // room for the door to the club beside it
+  }, 29.6, 14.99, Math.PI, Y);
   // the fat cable from the wall to the switch, slung from hooks, and the lamp the night man reads by
-  { const q = at(26, 20); let p = [27.8, Y + 3.18, 15.3]; for (const n of [[27.2, Y + 3.2, 18.6], [25.9, Y + 3.2, 22], [24.8, Y + 3.0, 25.6]]) { for (const s of lo ? [0] : [-.05, 0, .06]) cable(q, [p[0] + s, p[1], p[2]], [n[0] + s, n[1], n[2]], .22 + s, lo ? 3 : 8, .020); if (!lo) q.rod([n[0], n[1] - .02, n[2]], [n[0], Y + 3.36, n[2]], .012, C.iron, MAT.metal, 4); p = n; }
+  { const q = at(26, 20); let p = [29.1, Y + 3.18, 15.3]; for (const n of [[27.2, Y + 3.2, 18.6], [25.9, Y + 3.2, 22], [24.8, Y + 3.0, 25.6]]) { for (const s of lo ? [0] : [-.05, 0, .06]) cable(q, [p[0] + s, p[1], p[2]], [n[0] + s, n[1], n[2]], .22 + s, lo ? 3 : 8, .020); if (!lo) q.rod([n[0], n[1] - .02, n[2]], [n[0], Y + 3.36, n[2]], .012, C.iron, MAT.metal, 4); p = n; }
     const L = [27.6, Y + 2.5, 19.2]; q.rod([L[0], Y + 3.35, L[2]], L, .010, C.black, 0, 3); q.lathe(L[0], L[1] - .10, L[2], [[.24, 0], [.06, .13], [0, .14]], lo ? 6 : 12, [.10, .16, .13], MAT.metal); q.ball(L[0], L[1] - .08, L[2], .055, [1, .72, .38], 0, 7, 1); lampAt(L[0], L[1] - .2, L[2], 13, [7, 4.7, 2.4]); W.lights.push([L[0], Y + 1.6, L[2], 9, 1.9, 1.35, .75], [28.4, Y + 1.6, 16.3, 4, 1.5, 1.1, .65]); }
 };
 // ---------- hooks ----------

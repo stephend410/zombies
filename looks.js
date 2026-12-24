@@ -164,7 +164,7 @@ const Rain = {
   on: 0, w: 0, n: 0, wants() { return G.mode !== 'menu' && !(typeof Cfg !== 'undefined' && (Cfg.rain === false || Cfg.quality === 'Smooth')) && !!G.round && (this.force ?? this.wet(G.round)); },
   wet: r => r > 1 && hash2(r, 5, 22) < .45, // rounds 2, 3, 5, 8, 9, 10, 12, 14, 19, 24...
   build(R) { // one texture: how high the thing is that rain lands on, here
-    const gl = R.gl, W = World, d = new Float32Array(GX * GZ * 4); for (let k = 0; k < W.N; k++) { const x = k % GX + OX + .5, z = (k / GX | 0) + OZ + .5; d[k * 4] = W.area[k] < 0 || (W.roof[k] && W.cl[k] < 50) || W.area[k] === 11 ? 99 : W.deck[k] ? HI + .02 : W.H(x, z); }
+    const gl = R.gl, W = World, d = new Float32Array(GX * GZ * 4); for (let k = 0; k < W.N; k++) { const x = k % GX + OX + .5, z = (k / GX | 0) + OZ + .5; d[k * 4] = W.area[k] < 0 || (W.roof[k] && W.cl[k] < 50) || W.area[k] === 11 ? 99 : W.deck[k] ? W.dh[k] + .02 : W.H(x, z); }
     this.t = R.tex(gl.TEXTURE_2D, gl.NEAREST, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, GX, GZ, 0, gl.RGBA, gl.FLOAT, d);
     const H = '#version 300 es\nprecision highp float;precision highp int;\n'; this.p = R.prog(H + `uniform mat4 uVP; uniform vec3 uEye; uniform vec4 uK,uLMR; uniform float uTime; uniform highp sampler2D uLM,uA; uniform vec4 uLp[8],uLc[8]; out vec2 q; out vec4 c; flat out int k;
 float h(float n){ return fract(sin(n*12.9898)*43758.5453); }

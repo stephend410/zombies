@@ -42,20 +42,20 @@ BRZ.wall = {
   gol: (m, R) => { const U = [-1, 0, 0], V = [0, 1, 0], z = -.026, W = [.52, .51, .47], n = W.map(v => v * .55), L = (p, w, c = W) => drsLine(m, [0, 0, z], U, V, p, w, c, .005); if (!Mesh.low) { for (let k = 1; k < 9; k++) L([[-1.35 + k * .3, .03], [-1.35 + k * .3 + (R() - .5) * .04, 1.93]], .014, n); for (let k = 1; k < 7; k++) L([[-1.33, k * .28], [1.33, k * .28 + (R() - .5) * .04]], .014, n); } L([[-1.4, .02], [-1.39, 1.98], [0, 2.0], [1.4, 1.97], [1.4, .02]], .10); drsText(m, 'GOL!', [.62, 2.14, z], U, V, .34, .055, BRC.yel, MAT.conc, 0, .006); BRZ.ball(m, .75, .115, -.62); },
 };
 BRZ.ball = (m, x, y, z) => { m.ball(x, y, z, .112, [.50, .48, .43], MAT.cloth, Mesh.low ? 6 : 14); if (!Mesh.low) for (let k = 0; k < 9; k++) { const v = 1 - 2 * (k + .5) / 9, a = k * 2.4, h = Math.sqrt(1 - v * v), n = [Math.cos(a) * h, v, Math.sin(a) * h], u = hypot(n[0], n[2]) || 1, A = [n[2] / u, 0, -n[0] / u], B = [n[1] * A[2], n[2] * A[0] - n[0] * A[2], -n[1] * A[0]]; drsDisc(m, [x + n[0] * .1105, y + n[1] * .1105, z + n[2] * .1105], A, B, .036, 6, [.03, .03, .03], MAT.cloth); drsDisc(m, [x + n[0] * .1105, y + n[1] * .1105, z + n[2] * .1105], B, A, .036, 6, [.03, .03, .03], MAT.cloth); } };
-DRS.walls.push(['bmur', 4.5, 38.5, 0, 1, 3.6], ['bmur', 13.5, 16.5, 0, 1, 3.6], ['bmur', 41.5, 30.5, 1, 0, 3.6], ['gol', -19.5, 30, 0, -1, 3.1]); // all of them well away from the boarded windows: the windows must stay where they are
+DRS.walls.push(['bmur', 13.5, 16.5, 0, 1, 3.6], ['gol', -19.5, 30, 0, -1, 3.1]); // all of them well away from the boarded windows: the windows must stay where they are
 // ---- everything else, and where it hangs ----
 BRZ.build = function (W, at, F) {
   const lo = Mesh.low, H = (x, z) => W.H(x, z), mid = (a, b) => at((a[0] + b[0]) / 2, (a[2] + b[2]) / 2); if (!lo) this.lines = []; this.tree(W, at, F);
   // lines from wall to wall. One that would hang in somebody's way is left out
   const LN = [[[4, 5.3, 27.1], [9, 5.5, 41.9], .6], [[-17.9, 8.9, 4], [17.9, 9.2, 14.5], .9]]; // two strings: one over the street you start in, one over the square
   LN.forEach(([a, b, s], n) => { let ok = true; for (let i = 1; i < 24 && ok; i++) { const t = i / 24, x = lerp(a[0], b[0], t), z = lerp(a[2], b[2], t), y = lerp(a[1], b[1], t) - s * 4 * t * (1 - t); if (!lkFree(x, z, y - .5, y)) ok = false; } if (!lo) this.lines.push([n, ok]); if (ok) this.line(mid(a, b), a, b, s, 900 + n * 37, .42); });
-  // the street painted for the match: the flag on the road, and green and yellow bars across it
-  { const x = 4.5, z = 39.7, w = 4.3, y = H(x, z) + .014; this.paint(at(x, z), [x + w / 2, y, z + w * .35], [x - w / 2, y, z + w * .35], [x - w / 2, y, z - w * .35], [x + w / 2, y, z - w * .35]); for (const [bx, n] of [[-9.6, 13], [8.6, 13]]) for (let i = 0; i < n; i++) for (const s of [0, 1]) { const a = 27.3 + i * 1.12, c = ((i + s) % 2 ? BRC.yel : BRC.grn).map(v => v * .85), u = bx + s * .5, v = H(u, a) + .012; at(u, a).quad([u, v, a + 1.0], [u + .44, v, a + 1.0], [u + .44, v, a], [u, v, a], c, MAT.conc); } }
+  // the street painted for the match: green and yellow bars across it
+  { const x = 4.5, z = 39.7, w = 4.3, y = H(x, z) + .014; for (const [bx, n] of [[-9.6, 13], [8.6, 13]]) for (let i = 0; i < n; i++) for (const s of [0, 1]) { const a = 27.3 + i * 1.12, c = ((i + s) % 2 ? BRC.yel : BRC.grn).map(v => v * .85), u = bx + s * .5, v = H(u, a) + .012; at(u, a).quad([u, v, a + 1.0], [u + .44, v, a + 1.0], [u + .44, v, a], [u, v, a], c, MAT.conc); } }
   for (const p of DRS.put) if (p.k === 'bmur' || p.k === 'gol') W.lights.push([p.x - p.dx * 1.4, p.y + 1.8, p.z - p.dz * 1.4, 5.4, 1.15, .95, .62]);
   // more of the jungle, along the walls of the steps
   { const R = seeded(77); for (const [x, z, k] of [[-41.3, -13.2, 1], [-41.2, -14.2, 2], [-41.3, -25.6, 1], [-41.0, -24.7, 0], [-22.8, -20.6, 1], [-22.9, -21.6, 2], [-22.8, -11.8, 2], [-22.9, -12.8, 0]]) this.plant(at(x, z), x, H(x, z) - .02, z, k === 1 ? 1.5 : .95, R, k); }
   // big ones over the outside of the rails you walk along, and down the fronts of the houses: x, z of the middle, the way it faces, width
-  const RL = [[3.5, 7, 0, -1, 2.6], [28, 8.4, 1, 0, 2.2], [-35, 5.5, -1, 0, 2.0], [-34.5, 40, 0, 1, 2.2]]; // the square, the club, the Market, the station
+  const RL = [[3.5, 7, 0, -1, 2.6], [-35, 5.5, -1, 0, 2.0]]; // two on the whole map: the square and the Market
   for (const [x, z, nx, nz, w] of RL) { const o = [x + nx * .06, HI + .90, z + nz * .06]; this.flag(at(x, z), o, nz, -nx, w, w * .7, x * 71 + z * 13 + 5000, 1, .9); if (!lo) at(x, z).rod([o[0] - nz * w / 2, o[1] + .01, o[2] + nx * w / 2], [o[0] + nz * w / 2, o[1] + .01, o[2] - nx * w / 2], .016, BRC.pole, MAT.wood, 5); }
 };
 { const b = DRS.build; DRS.build = function (W, at0) { b.call(this, W, at0); BRZ.build(W, at0, at0.fine(1)); }; }
