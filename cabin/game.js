@@ -33,7 +33,8 @@ const G = {
     this.zTick(dt); if (Net.on) Net.checkOver();
   },
   gapAfter(r) { return 7; }, // the round ending song, then straight into the next one
-  onClear() { this.msg = { a: 'Round survived', b: 'Reload and get moving', t: 3 }; this.openOut(); },
+  bowNow() { const w = this.P && this.P.guns[this.P.cur]; return !!(w && GUNS[w.id].bow); },
+  onClear() { this.msg = { a: 'Round survived', b: this.bowNow() ? 'Get moving' : 'Reload and get moving', t: 3 }; this.openOut(); },
   beginRound(r) { this.round = r; const n = 1 + Net.count(); this.left = this.countFor(r, n); this.brutes = r % 6 === 0 ? clamp(1 + (r / 10 | 0), 0, Math.max(0, 3 - this.zs.length)) : 0; this.dropsRound = 0; this.back = 0; this.rT = this.rN = 0; this.spawnT = .6; Net.ev('round', r); this.onRound(r); },
   onRound(r) { this.round = r; this.P.bdN = 0; this.msg = { a: 'Round ' + r, b: '', t: 3.6 }; Snd.play('round'); const P = this.P; P.nades = Math.min(4, P.nades + 2); if (P.dead) this.respawn(); else if (P.down) this.getUp(); },
   // the pace of a round: a set number of dead, let in one at a time, a little faster every round. From round 9 on a round opens with more of them, fills up quicker and every kill is replaced sooner
