@@ -145,7 +145,13 @@ function lkEave(q, x0, x1, y, z, out, rise, R, low) {
 #endif
    ro=.97;`);
   f = sw(f, 'mix(.92,1.08,m2.w); b*=.42;', 'mix(.92,1.08,m2.w); b*=.32;');
-  f = sw(f, '*(gnd?1.:.45); alb*=mix(1.,.60+dt.z*1.02,k*.8);', '*(gnd?1.:mt==13?.20:.45); alb*=mix(1.,.60+dt.z*1.02,k*.8);');
+  f = sw(f, '*(gnd?1.:.45); alb*=mix(1.,.60+dt.z*1.02,k*.8);', '*(gnd?1.:mt==13?.20:mt==0?.14:.45); alb*=mix(1.,.60+dt.z*1.02,k*.8);');
+  f = sw(f, 'else { alb*=br; ro=mt==2?.42:.75;', `else { alb*=br; ro=mt==2?.42:.75;
+#ifndef SKIN
+#ifndef VIEW
+   if(mt==0){ alb*=mix(1.,1./max(br,.35),.65); b*=.22; }
+#endif
+#endif`);
   f = sw(f, 'ro=mix(ro,.12,wet); b*=mix(.75,.05,pd);', `ro=mix(ro,.12,wet); b*=mix(.75,.05,pd); alb*=1.-.30*smoothstep(.44,.54,g2.w)*(1.-pd);
 #ifndef REFL
     if(uWet>0.&&op>.5){ float dd=length(uEye-vW); if(dd<13.) b+=(drops(vW.xz,2.6)+drops(vW.xz+7.3,3.9))*uWet*(.18+pd*.5)*smoothstep(13.,6.,dd); }

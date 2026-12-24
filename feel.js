@@ -8,7 +8,7 @@ function floorOf(x, z, y) {
   for (const r of FEELR) if (x >= r[0] && x < r[2] && z >= r[1] && z < r[3] && (r[5] === undefined || Math.abs(r[5] - y) < 1)) return r[4];
   const g = W.H(x, z, y); if (y > g + .3) { let b = null, m = .16; for (const o of W.solids) { if (o.h > 1.6 || Math.abs(o.x - x) > 6 || Math.abs(o.z - z) > 6 || Math.abs(W.H(o.x, o.z) + o.h - y) > .4) continue; const d = W.oD(o, x, z)[0]; if (d < m) { m = d; b = o; } } if (b) return FEELO[b.n] || (b.t === 'c' ? 'metal' : 'stone'); }
   const a = W.area[k]; if (W.deck[k] && y > HI - .85) { for (const [x0, z0, x1, z1] of HALLD) if (x >= x0 && x < x1 && z >= z0 && z < z1) return z0 < 0 ? 'wood' : 'tile'; return 'plank'; }
-  if (W.kind[k] === 4) return x > 0 ? 'tile' : 'stone'; return a === 2 || a === 3 ? 'tile' : 'stone';
+  if (W.kind[k] === 4) return x > 0 ? 'tile' : 'stone'; return a === 12 && W.roof[k] ? W.kind[k] === 5 ? 'wood' : 'tile' : a === 2 || a === 3 ? 'tile' : 'stone';
 }
 const FEELO = { car: 'metal', cart: 'metal', van: 'metal', moto: 'metal', plate: 'metal', stack: 'metal', dj: 'metal', tank: 'metal', ptable: 'metal', cell: 'metal', bags: 'dirt', planter: 'dirt', tyres: 'dirt', money: 'dirt', bunk: 'dirt', sofa: 'dirt', bar: 'wood', desk: 'wood', pdesk: 'wood', front: 'wood', table: 'wood', shelf: 'wood', crates: 'wood' };
 
