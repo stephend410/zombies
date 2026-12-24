@@ -4,8 +4,8 @@
 // and, while the host is changing it, mv (the map the room is going to).
 if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has one map only and never sees this
   const LIST = {
-    favela: { name: 'Favela', line: 'A hillside at night', dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
-    cabin: { name: 'Silent Night', line: 'A log cabin on Christmas Eve', tag: 'Prototype', dir: 'cabin/', pic: 'card-cabin.jpg', c: ['#3a2210', '#0a1a30'] },
+    favela: { name: 'Favela', line: 'The Block at night', dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
+    cabin: { name: 'Silent Night', line: 'A log cabin on Christmas Eve', tag: 'Version 1.1', dir: 'cabin/', pic: 'card-cabin.jpg', c: ['#3a2210', '#0a1a30'] },
   };
   const id = LIST[globalThis.MAPID] ? globalThis.MAPID : 'favela', me = LIST[id], IDS = Object.keys(LIST), UP = '..' + '/', ROOT = me.dir ? UP : './';
   const box = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { if (v) sessionStorage.setItem(k, JSON.stringify(v)); else sessionStorage.removeItem(k); return true; } catch (e) { return false; } } }; // lives as long as this tab, and both maps can read it
@@ -79,7 +79,7 @@ if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has o
     Web.presence = function (s) { s.mp = id; if (Maps.mv) s.mv = Maps.mv; else delete s.mv; return pr.call(this, s); };
     Web.on = function (m, first) {
       if (Maps.mv && (m.t === 'off' || m.t === 'out')) { this.off.add(m.i); return; } // friends setting off for the other map are not lost
-      if (m.t === 'p' && (m.i === this.meet || (Net.on && !Net.isHost && m.i === Net.hostId))) { const to = Maps.of(m.s); if (to && to !== id) { Maps.hop(to, m.s); return; } if (m.s && m.s.mv) m = { ...m, s: { ...m.s, vb: 0 } }; } // on the way here from the other page, whose build number says nothing about this one
+      if (m.t === 'p' && (m.i === this.meet || (Net.on && !Net.isHost && m.i === Net.hostId))) { const to = Maps.of(m.s); if (to && to !== id) { Maps.hop(to, m.s); return; } if (m.s && m.s.mv) m = { ...m, s: { ...m.s, vb: 0, vr: '' } }; } // on the way here from the other page, whose build number says nothing about this one
       if (m.t === 'hi' && Maps.back) { Maps.note(null); if (m.code !== Maps.back) setTimeout(() => UI.toast('The old room closed. Here is a new number'), 0); Maps.back = null; } on.call(this, m, first);
     };
     Fresh.go = l => { if (!Maps.bye) fg(l); }; if (me.dir) Vers.url = function (dir, q = '') { return dir ? UP + dir + '/' + q : vu.call(this, dir, q); }; // the old versions' folders sit beside this one
