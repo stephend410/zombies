@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search)</script>
+<meta charset="utf-8">
+<title>Favela 1.4</title>
+<meta name="description" content="The first Favela, kept as it was. Solo.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Big+Shoulders+Display:wght@800&display=swap">
+<style>
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%;background:#07090b;color:#e9e4d8;font:600 18px/1.45 "Barlow Condensed","Arial Narrow",Arial,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+#load,#fail{position:fixed;inset:0;display:grid;place-content:center;gap:18px;padding:32px;background:#07090b}[hidden]{display:none!important}
+#load h1{font:800 clamp(56px,13vw,140px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;color:#e9e4d8}#track{height:4px;background:#1a1f22;overflow:hidden}#bar{height:100%;width:0;background:#b3201a;transition:width .2s}#what{margin:0;color:#9aa3a6;font-size:22px}
+#fail pre{white-space:pre-wrap;max-width:70ch;font:14px/1.5 ui-monospace,monospace;-webkit-user-select:text;user-select:text}#fail h2{margin:0;font-size:28px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="ui" aria-label="Favela, a first-person game"></canvas>
+<div id="load"><h1>Favela</h1><div id="track"><div id="bar"></div></div><p id="what">Climbing the hill</p></div>
+<div id="fail" hidden><h2>The game stopped</h2><p>Reload the page to try again. What went wrong:</p><pre id="why"></pre></div>
+<script src="math.js?14a"></script><script src="mesh.js?14a"></script><script src="textures.js?14a"></script><script src="engine.js?14a"></script><script src="data.js?14a"></script><script src="map.js?14a"></script><script src="models.js?14a"></script><script src="guns.js?14a"></script><script src="fx.js?14a"></script><script src="audio.js?14a"></script><script src="music.js?14a"></script><script src="input.js?14a"></script><script src="game.js?14a"></script><script src="more.js?14a"></script><script src="view.js?14a"></script><script src="net.js?14a"></script><script src="ui.js?14a"></script><script src="old.js?14a"></script><script src="main.js?14a"></script>
+<script>Main.boot();</script>
+</body>
+</html>
