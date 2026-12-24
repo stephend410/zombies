@@ -24,7 +24,7 @@ const GUNS = {
   pipa: { name: 'Kite Bow', up: 'Razor Line', cls: 'bow', bow: 1, box: 1, mag: 10, res: 60, dmg: 900, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
   rojao: { name: 'Firework Bow', up: 'Grand Finale', cls: 'bow', bow: 1, box: 1, mag: 10, res: 50, dmg: 1100, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
   berim: { name: 'Berimbau Bow', up: 'Last Song', cls: 'bow', bow: 1, box: 1, mag: 10, res: 50, dmg: 1000, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
-  macaw: { name: 'The Macaw', up: 'Scarlet Macaw', up2: 'Storm Macaw', cls: 'wonder', box: 1, wonder: 1, mag: 6, res: 36, dmg: 9999, rpm: 80, auto: 0, sp: .5, rec: 3.2, rl: 2.1, zoom: .85, mv: .98, proj: 'bird', s: [90, .5, 1] },
+  macaw: { name: 'The Macaw', up: 'Scarlet Macaw', up2: 'Storm Macaw', cls: 'wonder', box: 1, wonder: 1, mag: 5, res: 25, dmg: 9999, rpm: 80, auto: 0, sp: .5, rec: 3.2, rl: 2.1, zoom: .85, mv: .98, proj: 'bird', s: [90, .5, 1] },
 };
 // what the Gunsmith can bolt on. Each part changes how the gun looks and how it handles
 const KIT = {
@@ -54,6 +54,7 @@ const SOUPS = {
   legs: { name: 'Fast Run', cost: 2000, css: '#4fc3ff', col: [.15, .66, 1], desc: 'Run faster and slide further' },
   second: { name: 'Self Revive', cost: 500, css: '#f4f0e4', col: [.95, .92, .82], desc: 'Gets you back up when you go down' },
   deadeye: { name: 'Headshots', cost: 1500, css: '#c77bff', col: [.62, .22, 1], desc: 'Headshots hit much harder, tighter aim' },
+  ember: { name: 'Hell Walker', cost: 2500, css: '#ff7a1c', col: [1, .34, .05], desc: 'Running leaves a short trail of fire' },
 };
 // t: seconds it lasts, now: happens at once, hold: goes in your pocket until you chew it
 const GUMS = [

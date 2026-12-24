@@ -20,6 +20,7 @@ class Mesh {
   }
   // box centred on x,y,z with a chamfer that catches the light
   box(x, y, z, w, h, d, col, mat = 0, bev = 0, glow = 0) {
+    if (Mesh.low) { bev = 0; if (Math.max(w, h, d) < .09) return this; }
     const X = w / 2, Y = h / 2, Z = d / 2, b = Math.min(bev, X * .9, Y * .9, Z * .9);
     const P = (sx, sy, sz, ax) => [x + sx * (X - (ax === 0 ? 0 : b)), y + sy * (Y - (ax === 1 ? 0 : b)), z + sz * (Z - (ax === 2 ? 0 : b))];
     for (const s of [1, -1]) {
@@ -41,6 +42,7 @@ class Mesh {
   }
   // surface of revolution. prof = [[radius, height], ...] along axis 'y' (or 'z' forward, 'x')
   lathe(x, y, z, prof, seg, col, mat = 0, axis = 'y', glow = 0, sm = true, colf) {
+    if (Mesh.low) seg = seg > 12 ? Math.max(8, seg >> 1) : Math.max(4, Math.ceil(seg / 2));
     const map = (r, h, a) => { const u = Math.cos(a) * r, v = Math.sin(a) * r; return axis === 'y' ? [x + u, y + h, z - v] : axis === 'z' ? [x + u, y + v, z + h] : [x + h, y + u, z + v]; };
     const nm = (r, h, a) => { const u = Math.cos(a) * r, v = Math.sin(a) * r; return axis === 'y' ? [u, h, -v] : axis === 'z' ? [u, v, h] : [h, u, v]; };
     for (let k = 0; k < prof.length - 1; k++) {
@@ -56,11 +58,13 @@ class Mesh {
   }
   lat(x, y, z, p, ...a) { let A = 0; for (let i = 0; i < p.length - 1; i++) A += (p[i + 1][1] - p[i][1]) * (p[i][0] + p[i + 1][0]); return this.lathe(x, y, z, A < 0 ? [...p].reverse() : p, ...a); } // same, whichever way round the outline was given
   cyl(x, y, z, r, len, col, mat = 0, axis = 'z', seg = 12, glow = 0, r2 = r) {
+    if (Mesh.low) { if (Math.max(r, len / 2) < .05) return this; return this.lathe(x, y, z, [[0, -len / 2], [r, -len / 2], [r2, len / 2], [0, len / 2]], seg, col, mat, axis, glow); }
     const b = Math.min(r * .18, len * .2); return this.lathe(x, y, z, [[0, -len / 2], [r - b, -len / 2], [r, -len / 2 + b], [r2, len / 2 - b], [r2 - b, len / 2], [0, len / 2]], seg, col, mat, axis, glow);
   }
-  ball(x, y, z, r, col, mat = 0, seg = 10, glow = 0, sy = 1) { const p = []; const n = Math.max(4, seg / 2 | 0); for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + i / n * Math.PI; p.push([Math.max(0, Math.cos(a)) * r, Math.sin(a) * r * sy]); } return this.lathe(x, y, z, p, seg, col, mat, 'y', glow); }
+  ball(x, y, z, r, col, mat = 0, seg = 10, glow = 0, sy = 1) { if (Mesh.low) { if (r < .035 && !glow) return this; seg = Math.min(seg, 7); } const p = []; const n = Math.max(4, seg / 2 | 0); for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + i / n * Math.PI; p.push([Math.max(0, Math.cos(a)) * r, Math.sin(a) * r * sy]); } return this.lathe(x, y, z, p, seg, col, mat, 'y', glow); }
   // tube between two points
   rod(a, b, r, col, mat = 0, seg = 6, r2 = r, glow = 0) {
+    if (Mesh.low) { if (r < .012 && !glow && Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) < 1.2) return this; seg = Math.min(seg, r > .08 ? 5 : 3); }
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = hypot(...d) || 1; d.forEach((v, i) => d[i] = v / l);
     const up = Math.abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0]; let u = [up[1] * d[2] - up[2] * d[1], up[2] * d[0] - up[0] * d[2], up[0] * d[1] - up[1] * d[0]]; const ul = hypot(...u); u = u.map(v => v / ul);
     const w = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]]; const base = this.nv;
