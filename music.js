@@ -17,7 +17,7 @@ const Mus = {
   tick(dt) {
     const m = G.mode, on = m !== 'menu', r = G.round; if (this.m !== m && !on && this.m) { if (this.one) try { this.one.stop(); } catch (_) { } this.duck = 0; } this.m = m;
     if (on && r !== this.last) { if (r > 0) this.sting('start', .85); this.last = r; this.calm = false; } if (!on) { this.last = 0; this.ov = 0; }
-    if (on && r > 0 && !this.calm && G.wait > 0 && !G.zs.length && !G.over) { this.calm = true; this.sting('end', .8); } if (on && G.over && !this.ov) { this.ov = 1; this.sting('over', 1); }
+    if (on && r > 0 && !this.calm && G.wait > 0 && !G.zs.some(z => !z.b) && !G.over) { this.calm = true; this.sting('end', .8); } if (on && G.over && !this.ov) { this.ov = 1; this.sting('over', 1); }
     if (!this.live) return; this.duck = Math.max(0, (this.duck || 0) - dt);
     const P = G.P; let near = 0; if (on && P) for (const z of G.zs) near += clamp(1.25 - hypot(z.x - P.x, z.z - P.z) / 24, 0, 1); const heat = on && !this.calm && !G.over ? clamp((r - 1) / 14, 0, .45) + clamp(near / 11, 0, .8) : 0; this.hot = damp(this.hot, clamp(heat, 0, 1), heat > this.hot ? .8 : .25, dt);
     const d = this.duck > 0 ? .30 : 1, pz = m === 'pause' ? .45 : 1, W = this.want; W.menu = on ? 0 : .85; W.low = on && !G.over ? (.62 + .2 * this.hot) * d * pz : 0; W.high = on && !G.over ? smooth(.16, .85, this.hot) * .78 * d * pz : 0;

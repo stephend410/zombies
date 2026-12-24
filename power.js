@@ -1,6 +1,6 @@
 // The power, the three fire altars, the blue macaw's souls and her flight, your five gums, who is who in co-op, and the numbers on the pause screen.
-const NOPOW = 'No power. Follow the painted arrows', ALN = 10, SOULN = 20, SKYHP = 5, GUMCOST = [0, 1500, 2500], GUMDEF = ['feast', 'glaze', 'ghost', 'coins', 'rain'];
-const ALTN = ['Police Station', 'Nightclub', 'Moto Garage'];
+const NOPOW = 'No power. Follow the painted arrows', ALN = 10, SOULN = 20, SKYHP = 1, GUMCOST = [0, 1500, 2500], GUMDEF = ['feast', 'glaze', 'ghost', 'coins', 'rain'];
+const ALTN = [AREAS[2], AREAS[3], AREAS[8]];
 const myGums = () => { const L = (Cfg.gums || []).map(id => GUMS.find(g => g.id === id)).filter(Boolean); return L.length === 5 ? L : GUMDEF.map(id => GUMS.find(g => g.id === id)); };
 { const s0 = G.start, k0 = G.onKill, q0 = G.questTick; Object.assign(G, {
   start() { s0.call(this); this.pow = 0; this.al = [0, 0, 0]; this.souls = 0; this.orbs = []; this.skyHp = SKYHP; this.skyD = 0; this.offer = null; this.built.storm = 0; },
