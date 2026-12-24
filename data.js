@@ -54,8 +54,6 @@ const SOUPS = {
   double: { name: 'Fast Fire', cost: 2000, css: '#ffb02e', col: [1, .58, .08], desc: 'Shoot a third faster and hit harder' },
   legs: { name: 'Fast Run', cost: 2000, css: '#4fc3ff', col: [.15, .66, 1], desc: 'Run faster and slide further' },
   second: { name: 'Self Revive', cost: 500, css: '#f4f0e4', col: [.95, .92, .82], desc: 'Alone: gets you up. With teammates: you revive them twice as fast' },
-  deadeye: { name: 'Headshots', cost: 1500, css: '#c77bff', col: [.62, .22, 1], desc: 'Headshots hit much harder, tighter aim' },
-  ember: { name: 'Hell Walker', cost: 2500, css: '#ff7a1c', col: [1, .34, .05], desc: 'Running leaves a short trail of fire' },
 };
 // t: seconds it lasts, now: happens at once, hold: goes in your pocket until you chew it
 const GUMS = [

@@ -152,7 +152,7 @@ function lkEave(q, x0, x1, y, z, out, rise, R, low) {
    if(mt==0){ alb*=mix(1.,1./max(br,.35),.65); b*=.22; }
 #endif
 #endif`);
-  f = sw(f, 'ro=mix(ro,.12,wet); b*=mix(.75,.05,pd);', `ro=mix(ro,.12,wet); b*=mix(.75,.05,pd); alb*=1.-.30*smoothstep(.44,.54,g2.w)*(1.-pd);
+  f = sw(f, 'ro=mix(ro,.12,wet); b*=mix(.75,.05,pd);', `ro=mix(ro,.12,wet); b*=mix(.52,.05,pd); alb*=1.-.30*smoothstep(.44,.54,g2.w)*(1.-pd);
 #ifndef REFL
     if(uWet>0.&&op>.5){ float dd=length(uEye-vW); if(dd<13.) b+=(drops(vW.xz,2.6)+drops(vW.xz+7.3,3.9))*uWet*(.18+pd*.5)*smoothstep(13.,6.,dd); }
 #endif

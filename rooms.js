@@ -207,7 +207,7 @@ function copRoom(W, at, R, lg, put, fput) {
 const AC90 = Math.PI / 2;
 function rmShield(q, x, y, z, yaw, tilt, R) { const m = new Mesh(), n = 6; for (let k = 0; k < n; k++) { const a = -.5 + k / n, b = a + 1 / n, A = a * .56, B = b * .56, za = a * a * .28, zb = b * b * .28; m.quad([B, 0, zb], [A, 0, za], [A, 1.0, za], [B, 1.0, zb], [.045, .05, .06], MAT.plain); m.quad([A, 0, za + .012], [B, 0, zb + .012], [B, 1.36, zb + .012], [A, 1.36, za + .012], [.05, .055, .065], MAT.plain); m.quad([B, 1.0, zb], [A, 1.0, za], [A, 1.36, za], [B, 1.36, zb], [.22, .26, .28], MAT.gloss); } signBoard(m, 'polc', 0, .66, .03, 0, .46, .12, .02, false); hqHoles(m, 0, .7, -.006, .4, 1.1, 5, R, [.4, .42, .44]); rmPlace(q, m, x, y + (tilt > 1 ? .05 : 0), z, yaw, tilt); }
 
-// ---- the Mercadinho: a corner market, and the owner's home over it ----
+// ---- the Market: a corner market, and the owner's home over it ----
 const MKTO = [
   { t: 'b', x: -35, z: 5.6, hx: .46, hz: 2.0, yaw: 0, h: 1.55, n: 'shelf' }, { t: 'b', x: -31.4, z: 5.6, hx: .46, hz: 2.0, yaw: 0, h: 1.55, n: 'shelf' }, { t: 'b', x: -38.5, z: 5.0, hx: .62, hz: 1.15, yaw: 0, h: .95, n: 'fruit' }, { t: 'b', x: -28.0, z: 9.1, hx: 1.5, hz: .36, yaw: 0, h: 1.05, n: 'till' }, { t: 'b', x: -29.7, z: 11.72, hx: 1.5, hz: .24, yaw: 0, h: 2.1, n: 'shelf' }, { t: 'b', x: -41.56, z: 8.3, hx: .40, hz: 2.4, yaw: 0, h: 2.1, n: 'fridge' },
   { t: 'b', x: -33.6, z: 11.6, hx: 1.6, hz: .40, yaw: 0, h: .9, n: 'fruit' }, { t: 'b', x: -40.95, z: -1.5, hx: .95, hz: .42, yaw: 0, h: .92, n: 'ice' }, { t: 'b', x: -41.5, z: .9, hx: .44, hz: .9, yaw: 0, h: 1.5, n: 'crates' }, { t: 'c', x: -26.0, z: -1.25, r: .62, h: .8, n: 'sacks' }];
@@ -268,7 +268,7 @@ function marketRoom(W, at, R0) {
   for (const [x, y, z, w, h, yaw] of [[-41.98, Y + 1.8, -1, 1.2, 1.6, E], [-25.02, Y + 1.8, .3, 3.2, 1.6, WW], [-39, U + 1.6, 13.98, 4, 1.8, 0]]) fput(q => hqHoles(q, 0, 0, 0, w, h, 14, R, [.44, .38, .28]), x, y, z, yaw); hqCas(at.F(-33, 9.8), -33.4, Y, 9.8, 1.4, 34, R); hqCas(at.F(-28, 4.6), -28, U, 4.6, 1.2, 24, R); shards(at.F(-29, 4), -28.6, Y, 4.6, 1.2, 24, R);
 }
 // ---- floors, rails and furniture handed to the world before it is measured. dz: how far south the station stands ----
-const RMZ = typeof STZ !== 'undefined' ? STZ : 0, MKT = AREAS.includes('Mercadinho');
+const RMZ = typeof STZ !== 'undefined' ? STZ : 0, MKT = AREAS.includes('The Market');
 { const inB = (o, z0) => o.x < -24.6 && o.x > -42.4 && o.z > z0 - 2.3 && o.z < z0 + 14.3, cut = (L, f) => { for (let i = L.length - 1; i >= 0; i--) if (f(L[i])) L.splice(i, 1); }, sh = (L, dz) => L.map(o => ({ ...o, z: o.z + dz })), S = RMZ, inR = (q, z0) => q[0] < -24.9 && q[2] < -24.9 && q[1] > z0 - 2.1 && q[3] < z0 + 14.1 && q[0] > -42 && typeof q[4] === 'number';
   for (const L of [OBST, HALLO, UPS]) cut(L, o => inB(o, S) || MKT && inB(o, 0)); cut(HALLD, r => r[0] < 0); cut(HRAIL, q => inR(q, S) || MKT && inR(q, 0));
   OBST.push(...sh(COPO, S)); UPS.push(...sh(COPU, S)); HALLD.push([-42, S - 2, -25, S + 3], [-31, S + 3, -25, S + 12], [-28, S + 12, -25, S + 14]); HRAIL.push([-39.2, S + 3, -31, S + 3, HI, 999], [-31, S + 3, -31, S + 12, HI, 999]);
