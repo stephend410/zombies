@@ -13,7 +13,7 @@ float shade(vec3 p, vec3 n){ vec4 s=uSM*vec4(p+n*(.07+.05*(1.-abs(dot(n,uSun))))
  float a=texture(uShadow,vec3(q.xy+vec2(-.7,-.3)*e,q.z))+texture(uShadow,vec3(q.xy+vec2(.3,-.7)*e,q.z))+texture(uShadow,vec3(q.xy+vec2(.7,.3)*e,q.z))+texture(uShadow,vec3(q.xy+vec2(-.3,.7)*e,q.z)); vec2 f=smoothstep(.5,.42,abs(q.xy-.5)); return mix(1.,a*.25,f.x*f.y); }
 // alb colour, rough 0..1, met 0..1, wet = mirror strength
 vec3 light(vec3 p, vec3 n, vec3 alb, float rough, float met, float wet, vec3 em, vec2 scr){
- vec3 V=normalize(uEye-p); vec4 lm=texture(uLM,(p.xz+n.xz*.6-uLMR.xy)*uLMR.zw); float open=lm.a; float sh=shade(p,n); float nl=max(dot(n,uSun),0.); float nv=max(dot(n,V),0.); float fl=uMood.z;
+ vec3 V=normalize(uEye-p); vec4 lm=texture(uLM,(p.xz+n.xz*.6-uLMR.xy)*uLMR.zw); float open=lm.a; float sh=shade(p,n); float nl=max(dot(n,uSun),0.); float nv=clamp(dot(n,V),0.,1.); float fl=uMood.z;
  vec3 moon=vec3(.32,.44,.62)*.80+vec3(1.6,2.,2.6)*fl; vec3 base=lm.rgb*3.3*smoothstep(13.,4.2,p.y);
  vec3 amb=mix(vec3(.052,.046,.042),vec3(.070,.078,.094),n.y*.5+.5)*(.55+.45*open)+vec3(.10,.13,.17)*fl*open;
 #ifdef VIEW
@@ -37,7 +37,7 @@ vec3 light(vec3 p, vec3 n, vec3 alb, float rough, float met, float wet, vec3 em,
  { float a1=smoothstep(.10+rough*.25,.0,abs(rd.y-.62-.10*sin(atan(rd.x,rd.z)*2.))), a2=smoothstep(.16+rough*.3,.0,abs(rd.y-.12))*smoothstep(-.2,.7,sin(atan(rd.x,rd.z)*3.+1.)); env+=(vec3(.55,.68,.86)*a1*1.1+vec3(.62,.50,.36)*a2*.5)*(1.-rough*.65)+vec3(.045,.05,.058); }
 #endif
 #ifndef REFL
- if(wet>.01){ if(uRf.x>0.&&abs(p.y-uRf.y)<.06){ vec2 q=scr*uRf.zw+n.xz*vec2(.10,.16)*(1.-.55*wet); vec4 m=texture(uRef,clamp(q,.002,.998)); vec3 mc=m.rgb*m.rgb*4.; env=mix(env,mc,m.a); } F=mix(F,vec3(.045)+vec3(.955)*pow(1.-nv,3.6),wet); }
+ if(wet>.01){ if(uRf.x>0.&&abs(p.y-uRf.y)<.06){ vec2 q=scr*uRf.zw+n.xz*vec2(.10,.16)*(1.-.55*wet); vec4 m=texture(uRef,clamp(q,.002,.998)); vec3 mc=m.rgb/max(m.a,.02); mc*=mc*4.; env=mix(env,mc,m.a); } F=mix(F,vec3(.045)+vec3(.955)*pow(1.-nv,3.6),wet); }
 #endif
  vec3 r=alb*(1.-met*.72)*dif*(1.-wet*.35)+env*F*(.55+.45*wet)+spc*mix(vec3(.06+.25*(1.-rough)),alb*1.6+.1,met)*(1.+wet);
  r+=alb*pow(1.-nv,3.)*(base*.8+moon*.30*sh);
@@ -48,7 +48,7 @@ vec3 light(vec3 p, vec3 n, vec3 alb, float rough, float met, float wet, vec3 em,
 // light hanging in the wet air around each lamp, worked out along the line of sight
 vec3 glow(vec3 d, float l){ vec3 g=vec3(0.); if(uMood.w<=0.) return g; for(int i=0;i<6;i++){ if(uLc[i].w<0.) continue; vec3 q=uLp[i].xyz-uEye; float b=dot(q,d),h=sqrt(max(dot(q,q)-b*b,.30)); g+=uLc[i].rgb*(atan((l-b)/h)+atan(b/h))/h*exp(-h*.20)*mix(.22,1.,uLc[i].w)*mix(1.,.66,smoothstep(-.25,.25,d.y)); } g*=.0036*uMood.w; return g/(1.+max(g.r,max(g.g,g.b))*2.2); }
 vec3 fog(vec3 c, vec3 p){ vec3 d=p-uEye; float l=length(d); d/=l; float f=1.-exp(-pow(l*uMood.x,1.35)); f*=1.-.6*smoothstep(1.,18.,p.y); vec3 fc=vec3(.030,.031,.034)*(1.+uMood.z*5.); return mix(c,fc,f)+glow(d,l); }
-vec3 tone(vec3 x){ x*=uMood.y; x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); return pow(clamp(x,0.,1.),vec3(1./2.2)); }`;
+vec3 tone(vec3 x){ x=max(vec3(0.),x*uMood.y); x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); return pow(clamp(x,0.,1.),vec3(1./2.2)); }`;
 const VS = `
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec3 aC; layout(location=3) in vec3 aE; layout(location=4) in vec3 aS;
 uniform mat4 uVP; uniform mat4 uM; uniform highp sampler2D uB; uniform int uRow; uniform vec4 uTint; uniform vec4 uBig;
@@ -96,7 +96,7 @@ void main(){
 #endif
   } else if(mt==12){ alb*=mix(1.,br,.95); alb*=mix(.30,1.,smoothstep(.30,.95,vA));
 #ifdef SKIN
-   { float cl=dot(alb,vec3(.3,.59,.11)); alb=mix(vec3(cl)*vec3(.96,1.,.90),alb,.62)*.86; } float raw=smoothstep(.40,.60,t.w*.55+smoothstep(.48,.70,t2.w)*.50); vec3 meat=mix(vec3(.105,.012,.010),vec3(.030,.004,.004),t.z); alb=mix(alb,meat,raw*.92); alb=mix(alb,alb*vec3(.55,.62,.70),smoothstep(.45,.75,t2.z)*.45); ro=mix(.62,.24,raw); b*=mix(1.2,1.7,raw); alb+=vec3(.05,.012,.008)*pow(1.-max(dot(normalize(vN),normalize(uEye-vW)),0.),2.)*(1.-raw)*.35;
+   { float cl=dot(alb,vec3(.3,.59,.11)); alb=mix(vec3(cl)*vec3(.96,1.,.90),alb,.62)*.86; } float raw=smoothstep(.40,.60,t.w*.55+smoothstep(.48,.70,t2.w)*.50); vec3 meat=mix(vec3(.105,.012,.010),vec3(.030,.004,.004),t.z); alb=mix(alb,meat,raw*.92); alb=mix(alb,alb*vec3(.55,.62,.70),smoothstep(.45,.75,t2.z)*.45); ro=mix(.62,.24,raw); b*=mix(1.2,1.7,raw); alb+=vec3(.05,.012,.008)*pow(1.-clamp(dot(normalize(vN),normalize(uEye-vW)),0.,1.),2.)*(1.-raw)*.35;
 #else
    alb=mix(alb,vec3(.085,.008,.008),t.w*.85); ro=mix(.55,.22,t.w);
 #endif
@@ -173,17 +173,19 @@ class Renderer {
       solid: this.prog(H + VS, H + '#define NL 8\n' + GLSL_LIGHT + FS), skin: this.prog(H + '#define SKIN\n' + VS, H + '#define NL 8\n#define SKIN\n' + GLSL_LIGHT + FS), view: this.prog(H + VS, H + '#define NL 6\n#define VIEW\n' + GLSL_LIGHT + FS),
       rsolid: this.prog(H + VS, H + '#define NL 4\n#define REFL\n' + GLSL_LIGHT + FS), rskin: this.prog(H + '#define SKIN\n' + VS, H + '#define NL 4\n#define REFL\n' + GLSL_LIGHT + FS),
       dsolid: this.prog(H + VS, H + 'void main(){}'), dskin: this.prog(H + '#define SKIN\n' + VS, H + 'void main(){}'), xskin: this.prog(H + '#define SKIN\n' + VS, H + 'uniform vec4 uCol; out vec4 o; void main(){ o=uCol; }'),
-      sky: this.prog(H + FSQ.replace('DEPTH', '1.'), H + '#define NL 1\n' + GLSL_LIGHT + `in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uT; void main(){ vec2 p=uv*2.-1.; vec3 d=normalize(uF+uR*p.x*uT.x+uU*p.y*uT.y); vec4 s=textureLod(uSky,vec2(atan(d.x,-d.z)/6.2831853+.5,.5-asin(d.y)/3.1415927),0.); vec3 c=pow(s.rgb,vec3(1.6))*2.0+vec3(.50,.62,.85)*uMood.z*(.10+s.a*.9)*smoothstep(-.05,.3,d.y+.1); c+=glow(d,60.); o=vec4(tone(c),1.); }`),
+      sky: this.prog(H + FSQ.replace('DEPTH', '1.'), H + '#define NL 1\n' + GLSL_LIGHT + `in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uT; void main(){ vec2 p=uv*2.-1.; vec3 d=normalize(uF+uR*p.x*uT.x+uU*p.y*uT.y); vec4 s=textureLod(uSky,vec2(atan(d.x,-d.z)/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927),0.); vec3 c=pow(s.rgb,vec3(1.6))*2.0+vec3(.50,.62,.85)*uMood.z*(.10+s.a*.9)*smoothstep(-.05,.3,d.y+.1); c+=glow(d,60.); o=vec4(tone(c),1.); }`),
       gen: this.prog(H + FSQ.replace('DEPTH', '0.'), H + SKYGEN), part: this.prog(H + PVS, H + PFS),
       down: this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform sampler2D uA; uniform vec2 uPx; void main(){ vec3 c=texture(uA,uv+uPx*vec2(-1,-1)).rgb+texture(uA,uv+uPx*vec2(1,-1)).rgb+texture(uA,uv+uPx*vec2(-1,1)).rgb+texture(uA,uv+uPx).rgb; c*=.25; float l=max(c.r,max(c.g,c.b)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b)); o=vec4(c*smoothstep(.62,1.,l+s*.22),1.); }`),
       blur: this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform sampler2D uA; uniform vec2 uPx; void main(){ vec3 c=texture(uA,uv).rgb*.227; c+=(texture(uA,uv+uPx*1.385).rgb+texture(uA,uv-uPx*1.385).rgb)*.316; c+=(texture(uA,uv+uPx*3.231).rgb+texture(uA,uv-uPx*3.231).rgb)*.0703; o=vec4(c,1.); }`),
       comp: this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform sampler2D uA,uG,uO; uniform vec4 uFx,uFl; uniform float uTime,uAO; uniform vec2 uPx; void main(){ vec2 d=uv-.5; float r2=dot(d,d); vec2 u=uv+d*r2*uFx.y*.35+vec2(sin(uv.y*18.+uTime*3.),cos(uv.x*16.+uTime*2.6))*.006*uFx.y; vec3 c; float ca=.0016+uFx.x*.006+uFx.y*.004; c.r=texture(uA,u+d*ca).r; c.g=texture(uA,u).g; c.b=texture(uA,u-d*ca).b; { vec3 n4=texture(uA,u+vec2(uPx.x,0.)).rgb+texture(uA,u-vec2(uPx.x,0.)).rgb+texture(uA,u+vec2(0.,uPx.y)).rgb+texture(uA,u-vec2(0.,uPx.y)).rgb; vec3 sh=c-n4*.25; c=max(c+clamp(sh*.45,-.045,.045),0.); } if(uAO>.5){ float a=texture(uO,u).r; c*=mix(vec3(.16,.145,.18),vec3(1.),a); } c*=1.22; vec3 g=texture(uG,u).rgb; c=1.-(1.-c)*(1.-g*.52); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,.80); c=mix(c,c*c*(3.-2.*c),.42); c+=(vec3(-.002,.004,.008)*(1.-l)-vec3(.0,.003,.012)*l); c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),uFx.z); float v=smoothstep(1.02,.22,length(d*vec2(1.05,1.))); c*=mix(.42,1.,v); c=mix(c,vec3(.36,.008,.010)*(.35+l),uFx.x*smoothstep(.14,.60,length(d))*.96); c=mix(c,uFl.rgb,uFl.a); vec3 h3=fract(vec3(gl_FragCoord.xyx+fract(uTime)*61.)*.1031); h3+=dot(h3,h3.yzx+33.33); float gr=fract((h3.x+h3.y)*h3.z); o=vec4(c+(gr-.5)*.030*(1.-l*.6),1.); }`),
     };
-    this.pr.ao = this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform highp sampler2D uD; uniform vec4 uK; uniform float uTime;
-float lz(float d){ return uK.x/(uK.y-d); } vec3 P(vec2 u){ float d=texture(uD,u).r; float D=(d-.06)/.94; float z=lz(D); return vec3((u*2.-1.)*uK.zw*z,z); }
-void main(){ float d0=texture(uD,uv).r; if(d0<.0605||d0>.99995){ o=vec4(1.); return; } vec3 p=P(uv); vec2 px=1./vec2(textureSize(uD,0)); vec3 a=P(uv+vec2(px.x*2.,0.))-p,b=p-P(uv-vec2(px.x*2.,0.)),c=P(uv+vec2(0.,px.y*2.))-p,d=p-P(uv-vec2(0.,px.y*2.)); vec3 dx=abs(a.z)<abs(b.z)?a:b,dy=abs(c.z)<abs(d.z)?c:d; vec3 n=normalize(cross(dy,dx)); if(dot(n,p)>0.) n=-n;
- float R=.55, s=0., an=mod(mod(floor(gl_FragCoord.x),4.)*5.+mod(floor(gl_FragCoord.y),4.)*7.+floor(mod(gl_FragCoord.y,4.)*.5),16.)/16.*6.283; float rs=clamp(R/(p.z*uK.w)*.5,.004,.16); for(int i=0;i<11;i++){ float r=(float(i)+.5)/11.; float t=an+float(i)*2.4; vec2 q=uv+vec2(cos(t)*uK.w/uK.z,sin(t))*rs*sqrt(r); if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) continue; float dq=texture(uD,q).r; if(dq<.0605) continue; vec3 v=P(q)-p; float l2=dot(v,v); s+=max(0.,dot(v,n)-.012*p.z*.25-.01)/(l2+.012)*smoothstep(R*R*2.2,0.,l2)*.62; }
- o=vec4(vec3(clamp(1.-s*.28,.12,1.)),1.); o.r=mix(o.r,1.,smoothstep(16.,34.,p.z)); }`);
+    this.pr.ao = this.prog(H + FSQ.replace('DEPTH', '0.'), H + `out vec4 o; uniform highp sampler2D uD; uniform vec4 uK;
+// Every depth is read by whole pixel number and placed at that pixel's own middle. Read by fraction, this half-size pass lands exactly between two pixels, each graphics chip rounds that its own way, and whole rows come out dark: lines right across the picture.
+float lz(float d){ return uK.x/(uK.y-(d-.06)/.94); } vec3 PD(ivec2 i,vec2 s,float d){ float z=lz(d); return vec3(((vec2(i)+.5)*s*2.-1.)*uK.zw*z,z); } vec3 P(ivec2 i,vec2 s){ return PD(i,s,texelFetch(uD,i,0).r); }
+void main(){ ivec2 S=textureSize(uD,0),M=S-1,I=min(ivec2(gl_FragCoord.xy)*2,M); vec2 s1=1./vec2(S); float d0=texelFetch(uD,I,0).r; if(d0<.0605||d0>.99995){ o=vec4(1.); return; } vec3 p=PD(I,s1,d0);
+ vec3 a=P(min(I+ivec2(2,0),M),s1)-p,b=p-P(max(I-ivec2(2,0),ivec2(0)),s1),c=P(min(I+ivec2(0,2),M),s1)-p,d=p-P(max(I-ivec2(0,2),ivec2(0)),s1); vec3 dx=I.x<2||(I.x+2<=M.x&&abs(a.z)<abs(b.z))?a:b,dy=I.y<2||(I.y+2<=M.y&&abs(c.z)<abs(d.z))?c:d; vec3 n=cross(dy,dx); float nl=length(n); if(!(nl>1e-12)){ o=vec4(1.); return; } n/=nl; if(dot(n,p)>0.) n=-n;
+ vec2 uv=(vec2(I)+.5)*s1; float R=.55, s=0., an=mod(mod(floor(gl_FragCoord.x),4.)*5.+mod(floor(gl_FragCoord.y),4.)*7.+floor(mod(gl_FragCoord.y,4.)*.5),16.)/16.*6.283; float rs=clamp(R/(p.z*uK.w)*.5,.004,.16); for(int i=0;i<11;i++){ float r=(float(i)+.5)/11.; float t=an+float(i)*2.4; vec2 q=uv+vec2(cos(t)*uK.w/uK.z,sin(t))*rs*sqrt(r); if(q.x<0.||q.y<0.||q.x>=1.||q.y>=1.) continue; ivec2 J=min(ivec2(q*vec2(S)),M); float dq=texelFetch(uD,J,0).r; if(dq<.0605) continue; vec3 v=PD(J,s1,dq)-p; float l2=dot(v,v); s+=max(0.,dot(v,n)-.012*p.z*.25-.01)/(l2+.012)*smoothstep(R*R*2.2,0.,l2)*.62; }
+ float k=clamp(1.-s*.28,.12,1.); o=vec4(mix(k,1.,smoothstep(16.,34.,p.z)),k,k,1.); }`);
     this.pr.aob = this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform sampler2D uA; void main(){ ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(uA,0)-1; float s=0.; for(int y=-2;y<2;y++) for(int x=-2;x<2;x++) s+=texelFetch(uA,clamp(p+ivec2(x,y),ivec2(0),m),0).r; o=vec4(vec3(s/16.),1.); }`);
     this.evao = gl.createVertexArray(); this.bt = this.tex(gl.TEXTURE_2D, gl.NEAREST, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 37, this.NB, 0, gl.RGBA, gl.FLOAT, null);
     this.sh = this.tex(gl.TEXTURE_2D, gl.LINEAR, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, this.q.shadow, this.q.shadow, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);

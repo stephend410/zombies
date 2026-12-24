@@ -1,4 +1,4 @@
-// ---- guns: grip at the origin, barrel towards -Z, everything in metres. Built from parts so the Gunsmith can swap them ----
+// ---- guns: grip at the origin, barrel towards -Z, everything in metres. Built from parts so the Armory can swap them ----
 function gunTools(kit) {
   const m = new Mesh(), mag = new Mesh(), slide = new Mesh(), F = kit.col || [.062, .064, .070], S = [.058, .060, .066], S2 = [.20, .205, .215], P = [.040, .040, .043], FP = kit.col ? kit.col.map(v => v * .92) : P, W = [.25, .125, .06], B = [.52, .37, .17], GM = kit.shine ? MAT.metal : MAT.gun, PL = MAT.gloss, DK = [.008, .008, .010];
   const T = { m, mag, slide, F, S, S2, P, FP, W, B, GM, PL, DK, out: { sight: .1, mz: [0, .05, -.4], lh: [-.012, -.012, -.30], rh: [0, -.02, .02] } };

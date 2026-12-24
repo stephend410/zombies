@@ -26,7 +26,7 @@ const GUNS = {
   berim: { name: 'Strangler Bow', up: 'Garden of Hands', cls: 'bow', bow: 1, box: 1, mag: 10, res: 50, dmg: 1000, rpm: 100, auto: 0, sp: .3, rec: 1.6, rl: 1.3, zoom: .72, mv: 1, proj: 'arrow', s: [300, .1, .5] },
   macaw: { name: 'The Macaw', up: 'Scarlet Macaw', up2: 'Storm Macaw', cls: 'wonder', box: 1, wonder: 1, mag: 5, res: 25, dmg: 9999, rpm: 80, auto: 0, sp: .5, rec: 3.2, rl: 2.1, zoom: .85, mv: .98, proj: 'bird', s: [90, .5, 1] },
 };
-// what the Gunsmith can bolt on. Each part changes how the gun looks and how it handles
+// what the Armory can bolt on. Each part changes how the gun looks and how it handles
 const KIT = {
   o: { name: 'Sight', opts: [['iron', 'Iron sights', 'Clear view, nothing in the way'], ['dot', 'Red dot', 'Fast and simple', { zoom: .95 }], ['holo', 'Holo sight', 'Wide window, sharp ring', { zoom: .88 }], ['x3', '3x scope', 'For long lanes', { zoom: .52, sp: .85 }]] },
   m: { name: 'Muzzle', opts: [['none', 'Bare barrel', ''], ['brake', 'Muzzle brake', 'Kicks a third less', { rec: .66 }], ['supp', 'Suppressor', 'Quiet, almost no flash, a little steadier', { rec: .85, quiet: 1 }], ['long', 'Long barrel', 'Hits 15% harder', { dmg: 1.15 }]] },

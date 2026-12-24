@@ -1,6 +1,6 @@
 // The patrol car in the first street: hit the trunk with your knife and it pops. Inside lies the only revolver in the game. Host and guests share the open lid.
 const TKC = { x: 5.5, z: 36.6, a: .14 + Math.PI / 2, cost: 3000, ammo: 1500, ammo2: 2500, tag: 38001 };
-// not enumerable on purpose: nothing that goes through the list of guns (box, wall racks, Challenge Box, prizes) can ever pick it
+// not enumerable on purpose: nothing that goes through the list of guns (box, wall racks, prizes) can ever pick it
 Object.defineProperty(GUNS, 'patrol', { enumerable: false, configurable: true, writable: true, value: { name: 'Patrol .38', up: 'Night Shift', up2: 'Last Warning', up3: 'Dawn Verdict', cls: 'revolver', trunk: 1, mag: 6, res: 60, dmg: 330, rpm: 165, auto: 0, sp: .9, rec: 3.3, rl: 2.35, zoom: .74, mv: 1.02, pierce: 2, s: [260, .2, 1] } });
 LVM.patrol = [1, 2.6, 5.2, 10.5]; Feel.GUN.revolver = [.82, .68, 150];
 if (typeof FXAT !== 'undefined' && FXAT.g_dmr) FXAT.g_revolver = FXAT.g_dmr; Snd.MIX.g_revolver = [1, .42, 1, .03]; Object.assign(Snd.MIX, { tkclick: [.8, .05], tkpop: [1, .35, .8], tkbrass: [.7, .1], tkthump: [.9, .3, 1, .03] });
