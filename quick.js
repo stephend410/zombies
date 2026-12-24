@@ -54,3 +54,6 @@ const redEyes = (V, z, b, far) => { if (far > 45 || !b[2]) return; const k = .85
   beginRound(r) { br.call(this, r); this.spawnT = Math.max(this.spawnT, r > 1 ? 2.4 : 1.2); } }); }
 // ---- while the Enforcer is on the hill the music steps back and lets his engine and his saw through
 if (typeof ENF !== 'undefined') { const t0 = Mus.tick; let c = 0; Mus.tick = function (dt) { t0.call(this, dt); if (G.mode === 'play' && ENF.s > 0 && ENF.s < 4) { if ((c -= dt) <= 0) { c = .5; this.dip(.62, .9); } } else c = 0; }; }
+// The big one of rounds 6, 12, 18 comes out of the ground only, and well away from you. With nothing but the first rooms open there is no such place, and the round waited for him for ever.
+// After three seconds without a place for him the others come instead. He still comes as soon as there is one.
+{ const s0 = G.spawn; let t0 = -1; G.spawn = function () { if (s0.call(this)) { t0 = -1; return true; } if (!(this.brutes > 0)) return false; if (t0 < 0 || this.t < t0 || this.t - t0 > 8) t0 = this.t; if (this.t - t0 < 3) return false; const b = this.brutes; this.brutes = 0; try { return s0.call(this); } finally { this.brutes = b; } }; }
