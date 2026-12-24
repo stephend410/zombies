@@ -63,7 +63,7 @@ const SPAWN = { t: -1, k: 0, sun: 1, lamps: [], lit: [], birds: [], on: 0, at: [
     // the pile itself: three storeys on stilts over the walkway, stepping back as they go up
     { const row = (y, z, x0, x1, n, h, d) => { const w = (x1 - x0) / n; for (let i = 0; i < n; i++) { const x = x0 + (i + .5) * w, p = P(x < 0 ? 'pileW' : 'pileE'); put(p, R, x, y + (R() - .5) * .35, z + (R() - .5) * .7, Math.PI, w * (.93 + R() * .14), h + R() * .3, d, { legs: z > 11.5 && x > -3 ? 1 : 0, low: z > 11.5 }); } };
       row(8.35, 12.3, -6.9, 7.9, 5, 2.25, 4.2); row(10.85, 11.0, -6.7, 7.8, 5, 2.2, 4.2); row(13.4, 9.6, -5.6, 6.8, 4, 2.0, 4.0);
-      for (const [x, z] of [[-7.1, 10], [-3, 10], [3, 10], [7.4, 10], [-6.6, 8], [3, 8], [-3, 8], [7.4, 8]]) P(x < 0 ? 'pileW' : 'pileE')[0].rod([x, HI - .15, z], [x + (R() - .5) * .3, 8.2, z], .055, C.iron, MAT.rust, 6);
+      for (const [x, z] of [[-7.1, 10], [-2.85, 10], [3, 10], [7.4, 10], [-9, 6], [3, 7], [-2, 6], [7.4, 7]]) P(x < 0 ? 'pileW' : 'pileE')[0].rod([x, HI - .15, z], [x + (R() - .5) * .3, 8.2, z], .055, C.iron, MAT.rust, 6);
       stair(P('pileW')[0], [-6.2, 8.5, 12.95], [-2.4, 11.0, 12.95]); stair(P('pileE')[0], [7.0, 11.1, 11.6], [3.4, 13.6, 11.6]);
       // and up both sides of the gap, hanging off the shacks that stand there
       for (const [y, z, w, j] of [[8.3, 13.5, 2.7, 1.3], [10.1, 14.4, 2.9, 1.9], [12.4, 13.6, 2.6, 2.6]]) put(P('pileW'), R, -7.05 + j, y, z, -Math.PI / 2, w, 2.2, j + .1, { low: y < 9, legs: y < 9 ? 0 : 1 }); for (const [y, z, w, j] of [[5.1, 14.3, 2.6, 1.25], [7.6, 13.9, 2.9, 1.8], [10.0, 14.4, 2.7, 2.4], [12.2, 13.6, 2.6, 3.0]]) put(P('pileE'), R, 8.05 - j, y, z, Math.PI / 2, w, 2.15, j + .1, { low: y < 6 });
