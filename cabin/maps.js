@@ -48,7 +48,7 @@ if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has o
     },
     waiting() { return Net.inLobby().filter(q => q.mp !== id || Web.away(q.id)); },
     // ---- the pictures ----
-    im: {}, img(k) { if (this.im[k] !== undefined || typeof Image === 'undefined') return this.im[k]; const i = this.im[k] = new Image(); i.src = LIST[k].pic + (globalThis.FAVELA_V ? '?' + (Vers.F.mv || FAVELA_V) : ''); return i; },
+    im: {}, img(k) { if (this.im[k] !== undefined || typeof Image === 'undefined') return this.im[k]; const i = this.im[k] = new Image(); i.src = ROOT + LIST[k].pic + (globalThis.FAVELA_V ? '?' + (Vers.F.mv || FAVELA_V) : ''); return i; },
     pic(k, x, y, w, h, dim) { const g = UI.g, u = UI.u, i = this.img(k), q = LIST[k]; g.save(); HU.cut(g, x, y, w, h, Math.min(8 * u, h * .06)); g.clip(); if (i && i.complete !== false && i.width) { const s = Math.max(w / i.width, h / i.height), W = i.width * s, H = i.height * s; g.drawImage(i, x + (w - W) / 2, y + (h - H) / 2, W, H); } else { const a = g.createLinearGradient(x, y, x, y + h); a.addColorStop(0, q.c[1]); a.addColorStop(1, q.c[0]); g.fillStyle = a; g.fillRect(x, y, w, h); } if (dim) { g.fillStyle = 'rgba(4,5,7,' + dim + ')'; g.fillRect(x, y, w, h); } g.restore(); },
     // once somebody looks at the maps, the other page's files are fetched quietly, so going there is quick
     async warm(to) { if (this.hot || typeof process !== 'undefined' || typeof fetch === 'undefined') return; this.hot = 1; try { const b = this.url(to), h = await (await fetch(b)).text(); for (const m of h.matchAll(/<script src="([\w.]+(?:\?\w+)?)"/g)) { if (this.bye) return; await (await fetch(b + m[1])).arrayBuffer(); } } catch (e) { } },
