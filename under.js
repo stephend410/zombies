@@ -2,7 +2,7 @@
 // The old grid ends at x -48, so the hill is built on it exactly as before and the grid grows sixteen squares to the west afterwards.
 // R: one entry for each stretch of floor: [x0, z0, x1, z1], how high it lies, how high the ceiling hangs over it, what it looks like
 const CLR = { A: AREAS.push('The Cellar') - 1, W: 16, D: [], S: [], O: [], R: [
-  { r: [-47, -42, -46, -40], y: () => HQF, h: 2.45, t: 'st' }, { r: [-50, -42, -47, -40], y: () => HQF, h: 3.0, t: 'st' }, { r: [-58, -42, -50, -40], y: x => 2.2 + (HQF - 2.2) * clamp((x + 57.9) / 7.8, 0, 1), h: 3.0, t: 'st', f: 'x', n: 18 },
+  { r: [-47, -42, -46, -40], y: () => HI, h: 2.45, t: 'st' }, { r: [-50, -42, -47, -40], y: () => HI, h: 3.0, t: 'st' }, { r: [-58, -42, -50, -40], y: x => 2.2 + (HI - 2.2) * clamp((x + 57.9) / 7.8, 0, 1), h: 3.0, t: 'st', f: 'x', n: 18 },
   { r: [-61, -42, -58, -39], y: () => 2.2, h: 3.0, t: 'st' }, { r: [-61, -39, -58, -35], y: (x, z) => 2.2 * clamp((-35.1 - z) / 3.8, 0, 1), h: 3.2, t: 'st', f: 'z', n: 10 },
   { r: [-61, -35, -58, -6], y: () => 0, h: 3.2, t: 'c1' }, { r: [-63, -6, -47, -3], y: () => 0, h: 3.4, t: 'c2' }, { r: [-47, -6, -43, -3], y: x => 1.5 * clamp((x + 46.9) / 3.8, 0, 1), h: 3.0, t: 'c2', f: 'x', n: 6 }, { r: [-43, -6, -42, -3], y: () => 1.5, h: 2.5, t: 'c2' },
   { r: [-57, -38, -46, -31], y: () => 0, h: 3.4, t: 'pk' }, { r: [-57, -30, -46, -23], y: () => 0, h: 3.4, t: 'ct' }, { r: [-57, -22, -46, -7], y: () => 0, h: 3.6, t: 'dg' },

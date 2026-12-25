@@ -4,7 +4,7 @@
 // and, while the host is changing it, mv (the map the room is going to).
 if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has one map only and never sees this
   const LIST = {
-    favela: { name: 'Favela', line: 'The Block at night', ver: '2.12', dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
+    favela: { name: 'Favela', line: 'The Block at night', ver: '2.13', dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
     cabin: { name: 'Silent Night', line: 'A log cabin on Christmas Eve', ver: '1.1a', dir: 'cabin/', pic: 'card-cabin.jpg', c: ['#3a2210', '#0a1a30'] },
     mars: { name: 'Mars', line: 'Wide open red ground, just run', ver: '1.4', tag: 'New', dir: 'mars/', pic: 'card-mars.jpg', c: ['#5a2616', '#2a120c'] },
   };
