@@ -3,7 +3,7 @@
 //                               2) add one line on top of the list:  { n: '2.04', dir: '', name: '', t: 'The full game. The Macaw is back, and the hill plays fairer.' },
 //                               3) set V in build.sh one up, then bash web/build.sh
 globalThis.FAVELA = { dir: '', music: [], list: [
-  { n: '2.13', dir: '', name: '', t: 'O Ninho rebuilt around a gold fountain, a meaner sawed-off, and a choice at the end that changes everything.' },
+  { n: '2.14', dir: '', name: '', t: 'New light on the whole hill, new faces for the four of you, and fire that looks like fire.' },
   { n: '1.4', dir: 'old14', name: 'the first Favela', t: 'The first night. Solo only.' },
   { n: '1.0', dir: 'old10', name: 'the original alpha', t: 'Where it started: a dried-up harbor town. Solo only.' },
 ] };

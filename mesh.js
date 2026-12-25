@@ -106,6 +106,9 @@ class Mesh {
       u8[o + 8] = this.e[k * 3]; u8[o + 9] = clamp(this.e[k * 3 + 1], 0, 1) * 255; u8[o + 10] = clamp(this.e[k * 3 + 2], 0, 1) * 255;
       const sg = this.e[k * 3] === MAT.sign; u8[o + 12] = sg ? this.s[k * 3] * 255 : this.s[k * 3]; u8[o + 13] = sg ? this.s[k * 3 + 1] * 255 : this.s[k * 3 + 1]; u8[o + 14] = this.s[k * 3 + 2] * 255;
     }
+    // a corner with no direction at all gets that of the faces it belongs to: on a real graphics card one such corner is a broken dot, and the glow makes a black square of it
+    let Z = null; for (let k = 0; k < n; k++) { const o = k * 28 + 12; if (!i8[o] && !i8[o + 1] && !i8[o + 2]) (Z ||= new Map()).set(k, [0, 0, 0]); }
+    if (Z) { const I = this.i, P = this.p; for (let t = 0; t < I.length; t += 3) { const q = [Z.get(I[t]), Z.get(I[t + 1]), Z.get(I[t + 2])]; if (!q[0] && !q[1] && !q[2]) continue; const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, x = P[b] - P[a], y = P[b + 1] - P[a + 1], z = P[b + 2] - P[a + 2], X = P[c] - P[a], Y = P[c + 1] - P[a + 1], W = P[c + 2] - P[a + 2], N = [y * W - z * Y, z * X - x * W, x * Y - y * X]; for (const v of q) if (v) { v[0] += N[0]; v[1] += N[1]; v[2] += N[2]; } } for (const [k, v] of Z) { const l = Math.hypot(v[0], v[1], v[2]), o = k * 28 + 12; if (l > 1e-12) for (let j = 0; j < 3; j++) i8[o + j] = Math.round(v[j] / l * 127); if (!i8[o] && !i8[o + 1] && !i8[o + 2]) i8[o + 1] = 127; } }
     return { v: u8, i: n > 65535 ? new Uint32Array(this.i) : new Uint16Array(this.i), n: this.i.length, big: n > 65535 };
   }
 }

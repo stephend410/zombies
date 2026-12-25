@@ -203,7 +203,7 @@ class Renderer {
       // the last step. The street arrives tone mapped (so its edges are smooth); it is turned back into light, corners are shaded, mist and glow are added as light, and only then does it become a picture: neutral in the dark, soft at the top, colours kept
       comp: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA,uG,uW,uO; uniform mediump sampler2D uV; uniform vec2 uQ; uniform float uVo; uniform vec4 uFx,uFl; uniform float uTime,uAO; uniform vec2 uPx;
 float h1(vec2 p){ vec3 h3=fract(vec3(p.xyx)*.1031); h3+=dot(h3,h3.yzx+33.33); return fract((h3.x+h3.y)*h3.z); }
-vec3 film(vec3 x){ vec4 v=vec4(x,dot(x,vec3(.27,.64,.09))); vec4 t=(v*(2.51*v+.03))/(v*(2.43*v+.59)+.14); vec3 b=x*(t.w/max(v.w,1e-4)); float m=max(b.r,max(b.g,b.b)); if(m>1.) b=mix(vec3(t.w),b,(1.-t.w)/(m-t.w)); return pow(clamp(mix(t.rgb,b,.55),0.,1.),vec3(1./2.2)); }
+vec3 film(vec3 x){ vec4 v=vec4(x,dot(x,vec3(.27,.64,.09))); vec4 t=(v*(2.51*v+.03))/(v*(2.43*v+.59)+.14); vec3 b=x*(t.w/max(v.w,1e-4)); float m=max(b.r,max(b.g,b.b)); if(m>1.) b=mix(vec3(t.w),b,clamp((1.-t.w)/max(m-t.w,1e-4),0.,1.)); return pow(clamp(mix(t.rgb,b,.55),0.,1.),vec3(1./2.2)); }
 void main(){ vec2 d=uv-.5; float r2=dot(d,d); vec2 u=uv+d*r2*uFx.y*.35+vec2(sin(uv.y*18.+uTime*3.),cos(uv.x*16.+uTime*2.6))*.006*uFx.y; vec2 qm=uQ-uPx*.5; u=min(clamp(u,vec2(0.),vec2(1.))*uQ,qm);
  vec4 cg=texture(uA,u); vec3 c=cg.rgb; float ca=uFx.x*.006+uFx.y*.004; if(ca>.0002){ c.r=texture(uA,min(u+d*ca,qm)).r; c.b=texture(uA,min(u-d*ca,qm)).b; }
  { vec3 a=texture(uA,min(u+vec2(uPx.x,0.),qm)).rgb,b=texture(uA,u-vec2(uPx.x,0.)).rgb,e=texture(uA,min(u+vec2(0.,uPx.y),qm)).rgb,f=texture(uA,u-vec2(0.,uPx.y)).rgb; float mn=min(c.g,min(min(a.g,b.g),min(e.g,f.g))),mx=max(c.g,max(max(a.g,b.g),max(e.g,f.g))); float k=-.085*sqrt(clamp(min(mn,1.-mx)/max(mx,.02),0.,1.)); c=max((c+(a+b+e+f)*k)/(1.+4.*k),0.); }
@@ -280,10 +280,12 @@ void main(){ ivec2 S=ivec2(uSz+.5),M=S-1,I=min(ivec2(gl_FragCoord.xy)*2,M); vec2
   begin() { this.list.length = 0; this.view.length = 0; this.dn = 0; this.skins.clear(); this.nb = 0; this.np = 0; this.lights.length = 0; }
   // the same few hundred slips are used again every frame, so the browser has nothing to sweep up
   slip(mesh, m, o) { const L = this.slips ||= [], d = L[this.dn] ||= { mesh: null, m: new Float32Array(16), o: null, lo: false }; this.dn++; d.mesh = mesh; d.m.set(m); d.o = o; d.lo = false; return d; }
-  draw(mesh, m, o) { this.list.push(this.slip(mesh, m, o)); }
-  drawView(mesh, m, o) { this.view.push(this.slip(mesh, m, o)); }
+  // a thing with no shape is left out of the picture and written down, once for every place it comes from: one missing part must never stop a game. Read R.lost
+  gone(mesh, m) { if (mesh && mesh.vao && mesh.hi && m && (m.length !== 16 || m[12] === m[12] && m[0] === m[0])) return false; const L = this.lost ||= new Map(), k = String(Error().stack || '').split('\n').slice(3, 6).map(s => s.trim()).join(' < ') || 'somewhere', n = L.get(k); L.set(k, (n || 0) + 1); if (!n) console.warn('no shape to draw', mesh === undefined ? 'nothing' : mesh === null ? 'null' : Object.keys(mesh).slice(0, 6).join(), m ? '' : 'and no place', k); return true; }
+  draw(mesh, m, o) { if (!mesh || !mesh.vao || !m || m[12] !== m[12] || m[0] !== m[0]) { if (this.gone(mesh, m)) return; } this.list.push(this.slip(mesh, m, o)); }
+  drawView(mesh, m, o) { if (!mesh || !mesh.vao || !m || m[12] !== m[12] || m[0] !== m[0]) { if (this.gone(mesh, m)) return; } this.view.push(this.slip(mesh, m, o)); }
   // mats: 12 bone matrices, tint: rgba mix
-  skin(mesh, mats, tint) { let l = this.skins.get(mesh); if (!l) this.skins.set(mesh, l = []); l.push(mats, tint); }
+  skin(mesh, mats, tint) { if (!mesh || !mesh.vao || !mats) { if (this.gone(mesh, mats)) return; } let l = this.skins.get(mesh); if (!l) this.skins.set(mesh, l = []); l.push(mats, tint); }
   light(x, y, z, r, cr, cg, cb) { this.lights.push([x, y, z, r, cr * 5, cg * 5, cb * 5, 0]); }
   part(x, y, z, s, r, g, b, a, dx, dy, dz, k) { if (this.np >= this.maxP) return; const d = this.pd, o = this.np++ * 12; d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = s; d[o + 4] = r; d[o + 5] = g; d[o + 6] = b; d[o + 7] = a; d[o + 8] = dx; d[o + 9] = dy; d[o + 10] = dz; d[o + 11] = k; }
   static(chunks) { this.chunks = chunks; }
