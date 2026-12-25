@@ -47,7 +47,7 @@ const FeelDine = { M: null, on: 0 };
       const g = .6 + .4 * Math.sin(t * .23) * Math.sin(t * .081 + 1);
       for (const s of [-1, 1]) R.draw(Mm.pans[s > 0 ? 1 : 0], T(0, RCK[0] + .010 * Math.sin(t * 1.1 + s), RCK[1], RCK[2] + s * .22, 0, g * .10 * Math.sin(t * 2.05 + s * .8), 0));
       // the lamp by the island: somebody ran into it, or something did
-      const a = .23 * Math.sin(t * 1.52) * (.75 + .25 * Math.sin(t * .11)), b = .10 * Math.sin(t * 1.47 + 1.1); T(1, LMP[0], LMP[1], LMP[2], 0, b, a); R.draw(Mm.lamp, I[1]); const bz = pw ? (Math.sin(t * 2.7) > .985 || Math.sin(t * 31) * Math.sin(t * 1.9) > .93 ? .25 : 1) : 0; R.draw(bz > .5 ? Mm.bulb1 : Mm.bulb0, I[1]);
+      const a = .07 * Math.sin(t * 1.52) * (.75 + .25 * Math.sin(t * .11)), b = .03 * Math.sin(t * 1.47 + 1.1); T(1, LMP[0], LMP[1], LMP[2], 0, b, a); R.draw(Mm.lamp, I[1]); const bz = pw ? 1 : 0; R.draw(bz > .5 ? Mm.bulb1 : Mm.bulb0, I[1]);
       if (pw) { const x = LMP[0] + Math.sin(a) * 1.5, z = LMP[2] - Math.sin(b) * 1.5, y = LMP[1] - 1.46; R.light(x, y - .15, z, 6.2, .62 * bz, .40 * bz, .19 * bz); R.part(x, y, z, .42, 1, .62, .28, .22 * bz, 0, 0, 0, 0); }
       // somebody upstairs is ringing for service
       { const u = (t % 23) / 1.7, k = u < 1 ? Math.sin(u * Math.PI) : 0; R.draw(Mm.bell, T(0, -11.285, Y + 2.80, 10.33, -HP, .05 * k * Math.sin(t * 33), .42 * k * Math.sin(t * 27))); if (k > 0) { if (!this.rg) { this.rg = 1; if (typeof Amb !== 'undefined' && Snd.ac && Snd.live && World.areaAt(e[0], e[2], e[1] - 1.6) === AR.kitchen) Amb.one('sbell', -11.4, 10.5, .13, .5, 2); } } else this.rg = 0; }
@@ -69,7 +69,7 @@ const FeelDine = { M: null, on: 0 };
       // the record goes round. It is a little off the middle
       if (GRA) { const a = -t * 5.2; T(0, 0, 0, 0, 0, 0, 0); const c = Math.cos(2.2), s = Math.sin(2.2), lx = 0, lz = .02, x = GRA.x + c * lx + s * lz, z = GRA.z - s * lx + c * lz, w = .006 * Math.sin(a); R.draw(Mm.disc, T(0, x + w * .3, Y + .738, z, a, w, w)); const ax = -.12, az = -.12; R.draw(Mm.arm, T(1, GRA.x + c * ax + s * az, Y + .845 + w * .4, GRA.z - s * ax + c * az, 2.2 + w * 1.4, 0, 0)); }
       // the curtains at the west window
-      const gu = typeof Rain !== 'undefined' && Rain.gust || .3; R.draw(Mm.rail, T(0, CUR[0], CUR[1], 22.5)); for (const s of [-1, 1]) { const m = T(2, CUR[0], CUR[1], 22.5 + s * 1.38), k = (.05 + .10 * gu) * (1 + Math.sin(t * .9 + s) * .6 + Math.sin(t * 2.3 + s * 2) * .25); m[4] = -k; m[6] = s * .03 * Math.sin(t * 1.3 + s * 1.7); R.draw(Mm.cur[s > 0 ? 1 : 0], m); }
+      R.draw(Mm.rail, T(0, CUR[0], CUR[1], 22.5)); for (const s of [-1, 1]) { const m = T(2, CUR[0], CUR[1], 22.5 + s * 1.38), k = .07 + .025 * Math.sin(t * .55 + s); m[4] = -k; m[6] = s * .010 * Math.sin(t * .42 + s * 1.7); R.draw(Mm.cur[s > 0 ? 1 : 0], m); }
       // his cigar
       R.draw(Mm.coal, T(0, CIG[0], CIG[1], CIG[2])); R.part(CIG[0], CIG[1], CIG[2], .035, 1, .30, .08, .5 + .3 * Math.sin(t * .8), 0, 0, 0, 0);
       for (let i = 0; i < 12; i++) { const u = (t * .115 + i / 12) % 1, h = u * 1.15, w = u * u * .16; R.part(CIG[0] + Math.sin(h * 7 - t * .9) * w * .7, CIG[1] + .01 + h, CIG[2] + Math.cos(h * 5.5 - t * .7) * w * .6, .011 + u * .085, 3.0, 2.8, 2.6, 1.05 * (1 - u) * smooth(0, .05, u), i + u * 3, 0, 0, 2); }

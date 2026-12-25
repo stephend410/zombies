@@ -45,6 +45,7 @@ const CabDoors = {
   build(R) {
     const W = World, C = new Map(), get = (L, H, side, wr, v, lip, kind) => { const k = [L.toFixed(3), H.toFixed(2), side, wr, v, lip, kind].join(); if (!C.has(k)) { const f = () => R.mesh(this.leaf(L, H, side, wr, v, lip, kind)), m = f(); DLOW = 1; try { m.lt = f(); } finally { DLOW = 0; } C.set(k, m); } return C.get(k); };
     this.L = DOORS.map((d, i) => {
+      if (!d.w) return null; // the heap on the stairs and the boards on the railings: cabin_ways.js
       const w = d.w, X = w.ax === 'x', [u0, u1] = d.o, [s, A, wr] = this.SET[i], st = !!w.st || !!w.fence, kind = w.fence ? 'farm' : w.st ? 'hatch' : i === DN.front ? 'grand' : i === DN.gdoor ? 'carr' : '', y = st ? W.H((d.r[0] + d.r[2]) / 2, d.r[1] + .5, 0) + .05 : (d.up ? HI : LO) + .025, H = w.fence ? 1.35 : st ? 2.7 : 2.44, g = st ? .10 : .068, off = st ? 0 : s * (w.th / 2 + .10), fold = 0, L = (u1 - u0 - g * 2) / (fold ? 4 : 2) - .006, zo = st ? 0 : .05 * s * (X ? -1 : 1), up = u => X ? [u, w.c + off] : [w.c + off, u], c = up((u0 + u1) / 2);
       const q = { d, i, y, s, A: A * Math.PI / 180, fold, L, x: c[0], z: c[1], leaves: [[...up(u0 + g), X ? 0 : -Math.PI / 2, (X ? -1 : 1) * s, zo], [...up(u1 - g), X ? Math.PI : Math.PI / 2, (X ? 1 : -1) * s, -zo]].map(([x, z, yaw, dir, o], k) => ({ x, z, yaw, dir, o, m: get(L, H, dir, wr && !fold ? 1 : 0, (i + k) % 3, k || fold || w.fence || kind === 'carr' ? 0 : 1, kind) })) };
       // over a shut door: its price, and nothing once it is open. No room names, this is somebody's home
@@ -56,7 +57,7 @@ const CabDoors = {
   back(m, x, y, z, yaw, w, h) { m.add(new Mesh().box(0, 0, 0, w + .09, h + .09, .075, [.20, .12, .068], MAT.wood, .014), M.trs(M.id(), x, y, z, yaw, 0, 0)); },
   draw(R, cam) {
     if (!this.L) return; const e = cam.eye, fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw);
-    for (const q of this.L) { const dx = q.x - e[0], dz = q.z - e[2], D = hypot(dx, dz); if (D > 50 || D > 6 && dx * fx + dz * fz < -1) continue; const t = World.doorOpen[q.i] ? clamp(q.d.t ?? 1, 0, 1) : 0, k = t < 1 ? smooth(0, .92, t) + Math.sin(clamp((t - .72) / .28, 0, 1) * Math.PI) * .018 : 1, a = q.A * k; // a small bounce when it meets the wall
+    for (const q of this.L) { if (!q) continue; const dx = q.x - e[0], dz = q.z - e[2], D = hypot(dx, dz); if (D > 50 || D > 6 && dx * fx + dz * fz < -1) continue; const t = World.doorOpen[q.i] ? clamp(q.d.t ?? 1, 0, 1) : 0, k = t < 1 ? smooth(0, .92, t) + Math.sin(clamp((t - .72) / .28, 0, 1) * Math.PI) * .018 : 1, a = q.A * k; // a small bounce when it meets the wall
       for (const l of q.leaves) { const th = l.yaw + l.dir * a, x = l.x + Math.sin(th) * l.o, z = l.z + Math.cos(th) * l.o; R.draw(l.m, M.trs(M.id(), x, q.y, z, th, 0, 0)); if (q.fold) R.draw(l.m, M.trs(M.id(), x + Math.cos(th) * (q.L + .01), q.y, z - Math.sin(th) * (q.L + .01), l.yaw - l.dir * a * .97, 0, 0)); }
       if (D < 34) R.draw(q.sg[World.doorOpen[q.i] ? 1 : 0], M.id()); }
   },

@@ -13,7 +13,7 @@
     return r;
   };
   // ---- the gramophone stands in the corner of the Dining Hall
-  const GR = { x: -26.4, z: 19.9 }, BESIDE = new Set([AR.hall, AR.kitchen]);
+  const GR = FURN_IN.find(o => o.n === 'gramo') || { x: -26.4, z: 19.9 }, BESIDE = new Set([AR.hall, AR.kitchen]);
   Mus.clubAt = function (P) {
     const dx = GR.x - P.x, dz = GR.z - P.z, d = hypot(dx, dz), a = World.areaAt(P.x, P.z, P.y || 0), here = a === AR.dining, wall = a === AR.cellar ? 0 : BESIDE.has(a) || a === AR.master ? .5 : .2;
     return { v: here ? .30 * (1 - .35 * smooth(6, 16, d)) + .10 * (1 - smooth(1, 4, d)) : d > 24 ? 0 : .17 * wall * (1 - smooth(6, 24, d)), f: here ? 7000 : 420 + 800 * wall * (1 - smooth(6, 18, d)), p: clamp((dx * Math.cos(P.yaw) - dz * Math.sin(P.yaw)) / Math.max(d, 3), -1, 1) * .6 };

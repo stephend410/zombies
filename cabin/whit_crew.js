@@ -10,7 +10,7 @@ const SHM = { at: {}, had: 0, // at: id of a teammate -> when theirs broke
   draw() { const q = HU.g, k = q && q.k, P = G.P; if (!q || !P) return; const h = 40 * k, y = HU.myY, mw = (q.t ? 214 : 232) * k, mh = 29 * k, x = q.cR - mw - 10 * k; if (q.t && G.mode === 'play' && this.mine()) { const b = In.tbtn.find(b => b.a === 'shield'), v = this.mine() / 100; if (b) UI.arc(b.x, b.y, b.r * 1.10, v, v < .34 ? '#ff7a5c' : v < .67 ? '#e6b54a' : '#9fd0ee', 4 * k); }
     let Y = q.t ? y + h + 14 * k : y - 8 * k; Net.others().slice(0, 3).forEach((o, i) => { if (!q.t) Y -= mh; const t = this.at[o.id], br = t !== undefined && G.t - t < 4 && G.t >= t; if ((o.sd > 0 || br) && !o.dead) this.mark('sh' + i, x, Y + 14 * k, k, o.sd > 0 ? o.sd : -1, o.sh); if (q.t) Y += mh; }); },
   broke(q) { if (!q || this.at[q.id] !== undefined && G.t - this.at[q.id] < 1 && G.t >= this.at[q.id]) return; this.at[q.id] = G.t; q.sd = 0; UI.toast(HU.nameOf(q) + '\u2019s sled broke'); if (hypot(q.x - G.P.x, q.z - G.P.z) < 30) Snd.play('shbreak', q.x, q.z); },
-  tick() { const P = G.P; if (!P) return; if (this.had && !P.shield && !P.dead && !P.down) { Net.ev('shbrk', 0); if (!G.msg) G.msg = { a: 'Your sled broke', b: 'Pick up a new one at the sled bench', t: 2.6 }; } this.had = P.dead || P.down ? 0 : P.shield ? 1 : 0; },
+  tick() { const P = G.P; if (!P) return; if (this.had && !P.shield && !P.dead && !P.down) { Net.ev('shbrk', 0); if (!G.msg) G.msg = { a: 'Your sled broke', b: 'Get a new one at the sled bench in the Mud Room', t: 5 }; } this.had = P.dead || P.down ? 0 : P.shield ? 1 : 0; },
 };
 { const m0 = HU.me, t0 = G.tick, s0 = G.start, pu = Net.push, rc = Net.recv, hd = Net.handle;
   HU.me = function (dt) { m0.call(this, dt); SHM.draw(); };
