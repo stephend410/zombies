@@ -21,7 +21,7 @@ const rmPlace = (q, m, x, y, z, yaw = 0, p = 0, r = 0, s = 1) => q.add(m, M.trs(
 const NH = {
   H: .18, X1: -41.45, Z0: -39.35, Z1: -33.65, BLK: [.022, .020, .024], MRB: [.030, .075, .060],
   // a jaguar's head in gold. Looks towards -z
-  jag(q, x, y, z, s, c) { const b = (a, h, d, r) => q.ball(x + a * s, y + h * s, z + d * s, r * s, c, MAT.metal, 9); b(0, 0, 0, .15); q.box(x, y - .045 * s, z - .13 * s, .15 * s, .10 * s, .13 * s, c, MAT.metal, .03 * s); q.box(x, y - .115 * s, z - .10 * s, .12 * s, .035 * s, .14 * s, c.map(v => v * .5), MAT.metal, .01 * s); for (const e of [-1, 1]) { b(e * .105, .12, .03, .05); b(e * .065, .035, -.125, .022); q.ball(x + e * .062 * s, y + .035 * s, z - .142 * s, .014 * s, [.05, .9, .4], 0, 5, .5); q.spike(x + e * .045 * s, y - .085 * s, z - .185 * s, 0, -1, 0, .05 * s, .012 * s, [.6, .55, .45], MAT.gloss); } },
+  jag(q, x, y, z, s, c) { const b = (a, h, d, r) => q.ball(x + a * s, y + h * s, z + d * s, r * s, c, MAT.metal, 9); b(0, 0, 0, .15); q.box(x, y - .045 * s, z - .13 * s, .15 * s, .10 * s, .13 * s, c, MAT.metal, .03 * s); q.box(x, y - .115 * s, z - .10 * s, .12 * s, .035 * s, .14 * s, c.map(v => v * .5), MAT.metal, .01 * s); for (const e of [-1, 1]) { b(e * .105, .12, .03, .05); b(e * .065, .035, -.125, .022); q.ball(x + e * .062 * s, y + .035 * s, z - .142 * s, .014 * s, [.02, .012, .008], MAT.gloss, 5); q.spike(x + e * .045 * s, y - .085 * s, z - .185 * s, 0, -1, 0, .05 * s, .012 * s, [.6, .55, .45], MAT.gloss); } },
   // the floor: a red runner in from the stairs, a big cat's coat across it, and the black step he sat on
   floor(at, bx, put, fput, R) {
     const F = HQF, G = HQP.gold, H = this.H, zc = (this.Z0 + this.Z1) / 2, D = this.Z1 - this.Z0, L = this.X1 + 46, rd = [.30, .018, .022];
