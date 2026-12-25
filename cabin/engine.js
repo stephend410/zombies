@@ -167,7 +167,7 @@ void main(){
 #ifdef REFL
  if(vW.y<uRf.y+.015) discard;
 #endif
- vec3 N=normalize(vN),n0=abs(normalize(cross(dFdx(vO),dFdy(vO)))); int mt=vM; vec3 alb=vC; float ro=.8,me=0.,wet=0.; vec3 em=vec3(0.);
+ vec3 N=normalize(vN),n0=abs(normalize(cross(dFdx(vO),dFdy(vO))))*vec3(1.08,1.17,1.); int mt=vM; vec3 alb=vC; float ro=.8,me=0.,wet=0.; vec3 em=vec3(0.);
  vec2 uv=n0.y>n0.x&&n0.y>n0.z?vO.xz*vec2(1.,-1.):n0.x>n0.z?vec2(-vO.z,vO.y):vO.xy; bool gsw=false;
 #ifndef SKIN
 #ifndef VIEW
