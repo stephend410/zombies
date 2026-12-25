@@ -157,8 +157,6 @@ if (!G26.has.includes('fruit')) G26.has.push('fruit');
   // a new one out of the bag, into the mouth, a shove, and a slap for luck
   K.RL.fruit = () => ({ late: .20, pose: [[0, Z], [.16, A], [.46, A], [.56, B], [.62, C], [.70, A], [.74, C], [.80, A], [1, Z]], mag: [[.20, 'pouch'], [.27, 'pouch'], [.46, [0, 0, -.15, 0, 0, 0]], [.52, [0, 0, -.13, 0, 0, 0]], [.61, 'home']], spin: [[.27, -1.6], [.46, 0]], lh: [[0, 'rest'], [.20, 'pouch'], [.27, 'mag'], [.66, 'mag'], [.70, 'fback'], [.74, 'mag'], [.80, 'mag'], [1, 'rest']].filter(q => q[1] !== 'fback'), snd: [[.24, 'swap'], [.55, 'wg_push'], [.61, 'wg_plop'], [.74, 'wg_slap']] });
   const HN = View.hn, big = HN.big; HN.big = (id, m) => id === 'fruit' ? 1 : big(id, m); }
-// Sussurro stays black at every level: its line is what lights up
-{ const gl0 = View.gunLook; View.gunLook = function (w, m) { return w && w.id === 'sussurro' ? null : gl0.call(this, w, m); }; }
 // ---- meshes, other people's hands, and the jackfruit in the world ----
 { const l0 = View.load, q0 = View.quest; Object.assign(View, {
   *load(R, mk) { yield* l0.call(this, R, mk); yield 'Stocking the fruit stand'; this.guns.fruit = this.gunMesh('fruit'); const q = new Mesh(); wgFruit(q, 0, .25, 18, 110); this.wgFr = R.mesh(q); const c = new Mesh(); c.lat(0, 0, 0, [[0, -.05], [.075, -.030], [.090, 0], [.060, .045], [0, .055]], 9, [.92, .58, .09], MAT.gloss, 'y'); c.ball(.02, .035, .03, .030, [.42, .22, .09], MAT.gloss, 7); this.wgCh = R.mesh(c); if (GS.warm) GS.warm(); },

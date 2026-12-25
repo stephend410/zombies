@@ -21,7 +21,7 @@ const SQD = {
   });
   EG.step = function (s, late) { const o = this.s; st0.call(this, s, late); if (late || o === s || this.s !== s) return;
     if (s === 4 && o === 3) { if (G.host && G.round && G.wait <= 0 && !ENF.s && !(typeof JAG !== 'undefined' && JAG.s)) { G.left += 5 + 2 * (1 + Net.count()); G.spawnT = Math.min(G.spawnT, .8); } G.later(6.2, () => { if (EG.s === 4) G.msg = { a: 'His squad is up', b: 'The dead police of the Block are coming', t: 4 }; }); }
-    if (s === 6 && o === 5) SQD.start(); };
+    void o; }; /* the flash of the man he was is gone: he hated it */
   // ---- the picture ----
   View.load = function* (R, mk) { yield* l0.call(this, R, mk); SQD.cap = R.mesh(sqCap()); SQD.vest = R.mesh(sqVest()); };
   View.gameCam = function (dt, asp) { const r = c0.call(this, dt, asp); if (SQD.see() && SQD.at && this.cam) SQD.cam(this.cam); return r; };

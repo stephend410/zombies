@@ -182,7 +182,7 @@ function jagShape(L) {
   // the mist on the ground takes their colour while they are loose
   if (typeof f === 'string' && f.includes('f+=T*e*fc;') && f.includes('uniform vec4 uAi,uAg;')) { JAG.sh++; f = f.replace('uniform vec4 uAi,uAg;', 'uniform vec4 uAi,uAg; uniform float uJg;').replace('f+=T*e*fc;', 'if(uJg>.001){ float jl=dot(fc,vec3(.3,.59,.11)); fc=mix(fc,(vec3(2.1,.78,.20)*jl+vec3(.060,.019,.0035))*(.8+.4*N),uJg); } f+=T*e*fc;'); }
   return p0.call(this, v, f, ...a); };
-  const ap = Renderer.prototype.airPass; Renderer.prototype.airPass = function (...a) { const q = this.pr.air; if (q && q.u.uJg) { this.gl.useProgram(q.p); this.gl.uniform1f(q.u.uJg, JAG.k * .85); } return ap.apply(this, a); }; }
+  const ap = Renderer.prototype.airPass; Renderer.prototype.airPass = function (...a) { const q = this.pr.air; if (q && q.u.uJg) { this.gl.useProgram(q.p); this.gl.uniform1f(q.u.uJg, 0) /* no red in the air: he asked for it out, it looked dusty and cost frames */; } return ap.apply(this, a); }; }
 // ---- how it moves. Worked out leg by leg: a paw on the ground stays where it is while the body goes over it ----
 {
   const POOL = []; let pn = 0; const mt = () => POOL[pn] || (POOL[pn] = new Float32Array(16)), T0 = new Float32Array(16), T1 = new Float32Array(16), I = M.id(), take = () => { const m = mt(); pn++; return m; };
@@ -270,7 +270,7 @@ Object.assign(JAG, {
   scene(dt) { JAG.begin(); JAG.nl = 0; if (G.zs.some(z => z.dog === 1)) { const e = this.cam.eye; G.zs.sort((a, b) => (a.dog === 1 && b.dog === 1) ? hypot(a.x - e[0], a.z - e[2]) - hypot(b.x - e[0], b.z - e[2]) : 0); } s0.call(this, dt); },
 });
   // the lamps sink and redden, the mist on the ground catches fire. Nothing goes so dark that you lose the way
-  const r0 = Renderer.prototype.render; Renderer.prototype.render = function (cam, W, H) { const k = G.mode === 'menu' ? 0 : JAG.k; if (k <= .002 || typeof ENF !== 'undefined' && ENF.k > .3) { if (JAG.dm) { JAG.dm = 0; this.dim = 1; this.mist = 0; } return r0.call(this, cam, W, H); } JAG.dm = 1; const t = this.time, i = clamp(1.6 - Math.abs(JAG.st - 1.6), 0, 1) * (JAG.s ? 1 : 0), f = .5 + .5 * Math.sin(t * 27) * Math.sin(t * 6.1); this.dim = 1 - k * (.34 + i * .38 * f); this.mist = 1.25 * k; return r0.call(this, { ...cam, fog: (cam.fog || .019) * (1 + .55 * k), exp: (cam.exp || 2) * (1 - .07 * k) }, W, H); };
+  const r0 = Renderer.prototype.render; Renderer.prototype.render = function (cam, W, H) { const k = G.mode === 'menu' ? 0 : JAG.k; if (k <= .002 || typeof ENF !== 'undefined' && ENF.k > .3) { if (JAG.dm) { JAG.dm = 0; this.dim = 1; this.mist = 0; } return r0.call(this, cam, W, H); } JAG.dm = 1; const t = this.time, i = clamp(1.6 - Math.abs(JAG.st - 1.6), 0, 1) * (JAG.s ? 1 : 0), f = .5 + .5 * Math.sin(t * 27) * Math.sin(t * 6.1); this.dim = 1 - k * (.34 + i * .38 * f); this.mist = 0; return r0.call(this, { ...cam, fog: (cam.fog || .019) * (1 + .15 * k), exp: (cam.exp || 2) * (1 - .07 * k) }, W, H); };
 }
 // ---- their voices and their music, every sample worked out here: a throat is a row of rough pulses through three moving hollows, with breath over it ----
 JAG.syn = { SR: 24000,

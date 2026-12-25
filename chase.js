@@ -10,7 +10,7 @@ const CHASE = { far: 60, air: 45, wait: 26, farFew: 34, airFew: 22, waitFew: 13,
       let m = 1e9; for (const q of A) m = Math.min(m, hypot(q.x - z.x, q.z - z.z) + Math.abs(q.y - z.y) * 2);
       if (hypot(z.x - (z.cx ?? 1e9), z.z - (z.cz ?? 1e9)) > 1.5) { z.cx = z.x; z.cz = z.z; z.ct = this.t; } const no = z.st === 1 && z.pd > 5e4 && m >= 6 && this.t - z.ct > 3, w = z.st === 6 || z.pd > 5e4 ? m : (z.pd || m * 10) / 10; // no: it stands still and there is no way to anybody from there
       // left far behind and out of sight they pick up their feet, and fall back into their own step once they are close again
-      if (z.st === 1 && !z.b && !z.crawl && !z.dog) { const v = w > CHASE.run2 ? 3.6 : w > CHASE.run1 ? 2.7 : 0; if (v && !no && z.spd < v) { if (z.hur || !this.seenZ(z)) { z.hur ??= z.spd; z.spd = v; } } else if (z.hur !== undefined && w < CHASE.near) { z.spd = z.hur; z.hur = undefined; } }
+      if (z.st === 1 && !z.b && !z.crawl && !z.dog) { const v = w > CHASE.run2 ? (this.round < 6 ? 2.4 : 3.6) : w > CHASE.run1 ? (this.round < 6 ? 1.7 : 2.7) : 0; if (v && !no && z.spd < v) { if (z.hur || !this.seenZ(z)) { z.hur ??= z.spd; z.spd = v; } } else if (z.hur !== undefined && w < CHASE.near) { z.spd = z.hur; z.hur = undefined; } }
       const far = few ? w > CHASE.farFew && m > CHASE.airFew : w > CHASE.far && m > CHASE.air; z.far = far || no ? (z.far || 0) + dt : Math.max(0, (z.far || 0) - dt * 2);
       if (z.far > (no ? CHASE.lost : few ? CHASE.waitFew : CHASE.wait)) { if (this.seenZ(z)) { z.far -= 1; continue; } this.sendOff(z, few); }
     }

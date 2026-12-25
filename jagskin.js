@@ -96,7 +96,10 @@ const JG = { P: [0, .745, .40], C: [0, .73, -.24], N: [0, .790, -.44], H: [0, .8
   float h=(st*.0022*(1.-rw)+st*.0030*rw-mark*.0012-smoothstep(.15,.7,raw+(nf.z-.5)*.45)*.006*(1.-bone)+nf.z*.0015*bone)*smoothstep(16.,3.,far); { vec3 dx=dFdx(vW),dy=dFdy(vW),a1=cross(dy,n),a2=cross(n,dx); float de=dot(dx,a1); vec3 gr=sign(de)*(dFdx(h)*a1+dFdy(h)*a2); N=normalize(abs(de)*n-gr*1.0+1e-12*n); if(!(dot(N,N)>.5)) N=n; N=normalize(N+V*mix(.30,1.4,smoothstep(5.,13.,far))); }
   // heat: seen best looking straight in, coals with a crust, hottest in the hole over the ribs, a burning line along every tear
   float nv=max(dot(n,V),0.),T=mark*(1.-dead)*lum*mix(1.,1.7,smoothstep(6.,14.,far))*(.10+1.55*coal)*mix(.30,1.,sqrt(nv))+in_*(1.-dead)*.055*(.3+coal)+edge*(.45+.55*flow)*(.4+.8*coal)*.80+vG*(.16+1.15*coal)*(.75+.25*sin(uTime*3.1+p.x*14.+sd*9.))+rw*.05*coal; T=T*(1.+ht*1.4)+max(0.,ht-.35)*(.10+.55*coal);
-  T=T/(1.+T*.45); em=mix(vec3(.62,.034,.0015),vec3(1.30,.27,.018),smoothstep(.04,.62,T))*T+vec3(1.,.55,.10)*smoothstep(.50,1.15,T)*T; em+=vec3(.30,.070,.010)*pow(1.-nv,4.)*(.06+.12*smoothstep(-.2,.8,n.y))*(1.+ht); em*=1.-clamp(vT.a*1.6,0.,.85); }
+  T=T/(1.+T*.45); em=mix(vec3(.62,.034,.0015),vec3(1.30,.27,.018),smoothstep(.04,.62,T))*T+vec3(1.,.55,.10)*smoothstep(.50,1.15,T)*T; em+=vec3(.30,.070,.010)*pow(1.-nv,4.)*(.06+.12*smoothstep(-.2,.8,n.y))*(1.+ht); em*=1.-clamp(vT.a*1.6,0.,.85);
+  // the third number of the tint: up to 1 a ghost of one (the Jaguar Bow), from 2 one of stone, warmer the more it has eaten
+  if(vT.a<.001&&vT.b>1.5){ alb=mix(vec3(.10,.092,.080),vec3(.23,.215,.19),smoothstep(.2,.9,nz.w*.6+st*.4))*mix(.35,1.,smoothstep(.2,.95,vA))*(1.-mark*.55); ro=.93; em=vec3(1.3,.34,.03)*(mark*2.2+vG*.6)*(vT.b-2.); }
+  else if(vT.a<.001&&vT.b>.001){ float gn=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))),fr=pow(1.-nv,1.6); if(gn>vT.b*(.46+.50*fr+mark*1.4+vG)) discard; alb=vec3(.004); ro=1.; em=(vec3(.95,.20,.010)*(.20+.35*st)+vec3(1.6,.52,.05)*fr*1.1)*(1.-smoothstep(.12,.45,mark)*.94)*(.8+.2*flow)+vec3(1.9,.60,.08)*(vG+rw*.25); } }
 #endif
 #ifdef REFL
 #ifndef SKIN
