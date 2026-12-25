@@ -73,7 +73,7 @@ const NHG = [-45.65, -32.62, 1.46]; // the gold pistol on the wall: x, z, how hi
 SITE.photo = [-42.2, HQF + NH.H + .90 + .15, -35.68]; delete SITE.torch;
 { const i0 = World.init; World.init = function () { if (GUNS.gold50 && !SPOTS.some(s => s.id === 'gold50')) SPOTS.push({ k: 'wall', id: 'gold50', x: NHG[0], z: NHG[1], f: 'e' }); i0.apply(this, arguments); }; }
 { const h0 = hqBuild; hqBuild = function (W, at, R0) { h0(W, at, R0); // the name of the house over both ways in, and lanterns to read it by
-    for (const [x, y, z, yaw, w] of [[-29, HI + 4.10, -28.50, FACE.s, 4.7]]) { const q = new Mesh(), h = w * 18 / 74; q.box(0, 0, .03, w + .26, h + .26, .10, HQP.gold, MAT.metal, .03); signBoard(q, 'nest', 0, 0, -.01, 0, w, h, .34, false); for (const s of [-1, 1]) { q.rod([s * w * .3, h / 2 + .1, 0], [s * w * .3, h / 2 + .24, -.42], .018, C.iron, MAT.metal, 5); q.lathe(s * w * .3, h / 2 + .12, -.45, [[.03, .14], [.13, 0], [.11, 0]], 9, C.iron, MAT.metal); q.ball(s * w * .3, h / 2 + .13, -.45, .05, [1, .76, .40], 0, 6, 1); } at(x, z).add(q, M.trs(M.id(), x, y, z, yaw, 0, 0)); } }; }
+    for (const [x, y, z, yaw, w] of []) { const q = new Mesh(), h = w * 18 / 74; q.box(0, 0, .03, w + .26, h + .26, .10, HQP.gold, MAT.metal, .03); signBoard(q, 'nest', 0, 0, -.01, 0, w, h, .34, false); for (const s of [-1, 1]) { q.rod([s * w * .3, h / 2 + .1, 0], [s * w * .3, h / 2 + .24, -.42], .018, C.iron, MAT.metal, 5); q.lathe(s * w * .3, h / 2 + .12, -.45, [[.03, .14], [.13, 0], [.11, 0]], 9, C.iron, MAT.metal); q.ball(s * w * .3, h / 2 + .13, -.45, .05, [1, .76, .40], 0, 6, 1); } at(x, z).add(q, M.trs(M.id(), x, y, z, yaw, 0, 0)); } }; }
 
 // ---- Club Jararaca: his booth, the cloakroom, the toilets, the gallery ----
 const CLB = {
