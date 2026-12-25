@@ -2,11 +2,11 @@
 // A map is a page of its own and plays inside this one (#game), so going from map to map never drops full screen. Everything here is drawn on one canvas,
 // works with a controller, a finger, a mouse or a keyboard, and stops completely while a map is being played.
 const INK = '#f4ecdb', GOLD = '#f2b23a', RED = '#c9261b', DIM = 'rgba(244,236,219,.72)', FAINT = 'rgba(244,236,219,.42)', PANE = 'rgba(9,10,12,.74)', PLATE = 'rgba(255,248,232,.075)', FONT_T = '"Barlow Condensed","Arial Narrow",Arial,sans-serif', FONT_D = '"Big Shoulders Display",Impact,"Arial Narrow",sans-serif';
-// the maps, newest first. A new one goes on top: a page, a picture, a film and one line
+// the maps, newest first. A new one goes on top: a page, a picture, a film and one line. mus, len, bar: its title tune, how many seconds the loop has (it begins .55 s into the file) and how many one bar lasts
 const MAPS = [
-  { id: 'mars', fx: .62, name: 'Mars', line: 'Wide open red ground. Keep running.', page: 'mars.html', ver: 'mars/ver.txt', acc: '#ff7d3d', dark: '#3a140a', mus: 'mars/music/menu.mp3', tag: 'New', air: 'dust' },
-  { id: 'cabin', name: 'Silent Night', line: 'A log mansion on Christmas Eve.', page: 'cabin/', acc: '#8fd0ff', dark: '#0b1c33', mus: 'cabin/music/menu.mp3', air: 'snow' },
-  { id: 'favela', fx: .92, name: 'Favela', line: 'The Block at night, wide awake and dead.', page: 'favela.html', acc: '#f2b23a', dark: '#20120a', mus: 'music/menu.mp3', air: 'rain' },
+  { id: 'mars', fx: .62, name: 'Mars', line: 'Wide open red ground. Keep running.', page: 'mars.html', ver: 'mars/ver.txt', acc: '#ff7d3d', dark: '#3a140a', mus: 'mars/music/menu.mp3', len: 48, bar: 3, tag: 'New', air: 'dust' },
+  { id: 'cabin', name: 'Silent Night', line: 'A log mansion on Christmas Eve.', page: 'cabin/', acc: '#8fd0ff', dark: '#0b1c33', mus: 'cabin/music/menu.mp3', len: 56, bar: 2, air: 'snow' },
+  { id: 'favela', fx: .42, name: 'Favela', line: 'The Block at night, wide awake and dead.', page: 'favela.html', acc: '#f2b23a', dark: '#20120a', mus: 'music/menu.mp3', len: 48, bar: 3, air: 'rain' },
 ];
 
 const mapOf = id => MAPS.find(m => m.id === id) || MAPS[0], crewOf = id => CREW.find(c => c.id === id) || CREW[0], cleanName = s => String(s || '').replace(/[^\p{L}\p{N} ._'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12), wait = ms => new Promise(r => setTimeout(r, ms));
@@ -14,20 +14,18 @@ const G = { mode: 'menu' }, Net = { on: false }, LIVE = typeof process === 'unde
 // what the game keeps in this browser is read again each time you come back from a map, and never written while one is open
 const reCfg = () => { try { const d = JSON.parse(localStorage.getItem(CFGKEY) || 'null'); if (d && d.bind) Object.assign(Cfg, d); } catch (e) { } };
 
-// ---- sound: small clicks made here, and each map's own opening music ----
+// ---- sound: small clicks made here. The music is in band.js ----
 const Snd = {
-  ac: null, start() { if (Front.play) return; try { if (!this.ac) { const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (!A) return; this.ac = new A(); } if (this.ac.state !== 'running') this.ac.resume(); } catch (e) { } Song.go(); }, unlock() { this.start(); },
+  get ac() { return Band.fc; }, start() { if (Front.play) return; Band.wake(); Song.go(); }, unlock() { this.start(); },
   play(k) { const a = this.ac; if (!a || a.state !== 'running' || !Cfg.snd) return; const t = a.currentTime, v = Cfg.vol ?? .8, tone = (f, d, g, ty = 'triangle', f2, w = 0) => { const o = a.createOscillator(), q = a.createGain(); o.type = ty; o.frequency.setValueAtTime(f, t + w); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + w + d); q.gain.setValueAtTime(0, t + w); q.gain.linearRampToValueAtTime(g * v, t + w + .004); q.gain.exponentialRampToValueAtTime(.0004, t + w + d); o.connect(q); q.connect(a.destination); o.start(t + w); o.stop(t + w + d + .02); };
     if (k === 'ui') tone(340, .05, .05, 'square', 250); else if (k === 'ok') { tone(120, .16, .30, 'sine', 48); tone(520, .07, .06, 'square', 390); } else if (k === 'back') tone(230, .10, .09, 'triangle', 130); else if (k === 'no') { tone(150, .13, .12, 'sawtooth', 110); tone(140, .16, .12, 'sawtooth', 100, .11); } else if (k === 'in') { tone(392, .14, .10); tone(587, .22, .10, 'triangle', 0, .09); } else if (k === 'go') { tone(70, .9, .5, 'sine', 30); tone(98, .7, .16, 'sawtooth', 49); } },
 };
-const Song = { el: {}, id: '', want: '', go() { const m = this.want || Scene.id; if (Front.play || !Cfg.mus || !LIVE) { this.hush(); return; } let q = this.el[m]; if (!q) { q = this.el[m] = new Audio(mapOf(m).mus); q.loop = true; q.volume = 0; } if (this.id !== m || q.paused) { this.id = m; const p = q.play(); p && p.catch && p.catch(() => { }); } },
-  hush() { for (const k in this.el) { const q = this.el[k]; q.volume = 0; q.pause(); } }, tick(dt) { for (const k in this.el) { const q = this.el[k], w = k === this.id && Cfg.mus ? Math.min(1, (Cfg.mvol ?? .7) * .8) : 0; q.volume = clamp(q.volume + clamp(w - q.volume, -dt * .7, dt * .5), 0, 1); if (!w && q.volume === 0 && !q.paused) q.pause(); } } };
 
 // ---- the scenery: a short film of each map, one melting into the next. The still picture is there first, and stays if a device won't play films ----
 const Scene = {
   id: '', i: -1, t: 0, HOLD: 9.4, el: {}, pin: '', mix: 0,
   make(m) { if (this.el[m.id] || !LIVE) return this.el[m.id]; const d = document.createElement('div'); d.className = 'sc'; d.style.backgroundImage = `url(z/bg-${m.id}.jpg)`; const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.src = `z/bg-${m.id}.mp4`; v.oncanplay = () => { v.style.opacity = 1; }; d.appendChild(v); document.getElementById('bg').appendChild(d); return this.el[m.id] = { d, v }; },
-  to(id) { if (this.id === id) return; this.old = this.id; this.id = id; this.i = MAPS.findIndex(m => m.id === id); this.t = 0; this.mix = 0; const e = this.make(mapOf(id)); if (!e) return; for (const k in this.el) this.el[k].d.classList.toggle('on', k === id); try { if (e.v.readyState > 1) e.v.currentTime = 0; const p = e.v.play(); p && p.catch && p.catch(() => { }); } catch (x) { } const old = this.el[this.old]; if (old) setTimeout(() => { if (this.id !== this.old && !old.d.classList.contains('on')) old.v.pause(); }, 1700); const n = MAPS[(this.i + 1) % MAPS.length]; setTimeout(() => { if (!Front.play) this.make(n); }, 2500); Song.go(); },
+  to(id) { if (this.id === id) return; this.old = this.id; this.id = id; this.i = MAPS.findIndex(m => m.id === id); this.t = 0; this.mix = 0; const e = this.make(mapOf(id)); if (!e) return; for (const k in this.el) this.el[k].d.classList.toggle('on', k === id); try { if (e.v.readyState > 1) e.v.currentTime = 0; const p = e.v.play(); p && p.catch && p.catch(() => { }); } catch (x) { } const old = this.el[this.old]; if (old) setTimeout(() => { if (this.id !== this.old && !old.d.classList.contains('on')) old.v.pause(); }, 1700); const n = MAPS[(this.i + 1) % MAPS.length]; setTimeout(() => { if (!Front.play) this.make(n); }, 2500); },
   tick(dt) { this.t += dt; this.mix = Math.min(1, this.mix + dt / 1.4); const w = this.pin; if (w) { if (w !== this.id) this.to(w); return; } if (this.i < 0) this.to(MAPS[0].id); else if (this.t > this.HOLD) this.to(MAPS[(this.i + 1) % MAPS.length].id); },
   stop() { for (const k in this.el) this.el[k].v.pause(); }, wake() { const e = this.el[this.id]; if (e) { const p = e.v.play(); p && p.catch && p.catch(() => { }); } },
   // what is in the air in front of it
