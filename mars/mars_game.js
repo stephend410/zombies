@@ -2,16 +2,13 @@
 if (typeof Save !== 'undefined') { Save.MAP = globalThis.MAPID || 'mars'; Save.L = Save.L.filter(q => !['trunk', 'enforcer', 'egg', 'egg2', 'bus', 'heads', 'goals', 'forge2', 'cats', 'storm2', 'wheel', 'parts', 'torch', 'reaper', 'ghost', 'shrine'].includes(q.k)); }
 if (typeof BWT !== 'undefined') BWT.mine = () => null;
 G.nearLock = G.lockRay = () => { }; // no blue locks, no blue macaw
-{ const s0 = G.start, near0 = G.near, sb0 = G.spinBox, su0 = G.setup, NOT = k => k === 'macaw' || GUNS[k].bow || k === 'rivet' || k === 'gold50' || k === 'sussurro';
+{ const s0 = G.start, near0 = G.near, su0 = G.setup;
   G.boxSpots = SPOTS.filter(s => s.k === 'crate'); G.wheelSpots = [{ k: 'wheel', x: 0, z: -400, f: 's' }];
   Object.assign(G, {
     outRound() { return false; }, upOpen() { return true; }, left3() { return { altars: 0, heads: 0 }; }, skyUp() { return false; },
     start() { s0.call(this); this.pow = 1; this.powT = -99; this.al = [ALN, ALN, ALN]; this.built.free = this.built.storm = 1; this.freeT = -99; this.skyD = -99; LP.fresh(); LSUN.fresh(); this.where = -1; if (this.P && !Net.on) this.P.yaw = 0; },
-    // the guns only bird and bow maps have stay out of the box
-    spinBox(c) { const out = {}; for (const k of Object.keys(GUNS)) if (NOT(k)) { out[k] = GUNS[k]; delete GUNS[k]; } try { sb0.call(this, c); } finally { const all = { ...GUNS }; for (const k of Object.keys(GUNS)) delete GUNS[k]; for (const k of MARGUNS) GUNS[k] = out[k] || all[k]; } },
     near() { const n = near0.call(this); if (n && n.k === 'crate' && n.cost) { n.txt = 'Supply Box'; } return n; },
   }); }
-const MARGUNS = Object.keys(GUNS); // the order they came in, kept as it is
 // ================================ perks from the sky ================================
 // A perk machine is flown in every few rounds: a siren, a burning streak across the sky, and it slams down somewhere on the plain and stays there for the rest of the game.
 // It costs what it costs at home. The host picks which one, where and when; everybody sees the same one come down in the same place.
