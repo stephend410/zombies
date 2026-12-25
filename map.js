@@ -1,5 +1,5 @@
 // Favela: a hillside neighbourhood on a warm night. A street at the bottom, a football court in the middle, a rooftop at the top, and homes you can walk through on the way.
-const GX = 96, GZ = 116, OX = -48, OZ = -44, LO = 1.5, HI = 5;
+let GX = 96, OX = -48; const GZ = 116, OZ = -44, LO = 1.5, HI = 5; // GX, OX: the grid grows to the west once the old hill stands (under.js)
 const YARD = 'Praça Macabra'; // the yard's name, everywhere
 const AREAS = ['Lower Street', YARD, 'Police Station', 'Club Jararaca', 'Rooftop Party', 'West Lane', 'East Lane', 'Mosaic Steps', 'Moto Garage', 'The Walkways', 'The Power House', 'The Cellar', 'O Ninho', 'The Market'];
 // x0,z0,x1,z1,area
