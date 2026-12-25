@@ -199,7 +199,7 @@ FOE.creep = function (z, t, A, v, run, go, rc, dt, p) {
   if (dt) { // standing dead still, and then not
     if (st === 0) z.idl = 1; else if (v < .22) z.idl = Math.min(2, (z.idl || 0) + dt); else if (v > .5) { if ((z.idl || 0) > .45) z.bst = .75; z.idl = 0; } z.bst = Math.max(0, (z.bst || 0) - dt);
     // every few seconds something tears at them: the head jerks round to you, or the body catches and hangs
-    if (z.ev === undefined) z.ev = 1 + h[0] * 4; z.ev -= dt * (1 + rc); if (z.ev < 0) { const k = Math.random(); z.ek = k < .5 ? 1 : k < .78 ? 2 : 3; z.et = z.ek === 1 ? .7 + Math.random() * .9 : z.ek === 2 ? .22 + Math.random() * .3 : .45; z.ev = z.et + 1.6 + Math.random() * 4.5; z.es = Math.random() < .5 ? 1 : -1; if (z.ek === 2 && z.pA) z.hA = Array.from(z.pA.subarray(4, 28)); }
+    if (z.ev === undefined) { z.ev = 1 + h[0] * 4; z.es = h[1] > .5 ? 1 : -1; } z.ev -= dt * (1 + rc); if (z.ev < 0) { const k = Math.random(); z.ek = k < .5 ? 1 : k < .78 ? 2 : 3; z.et = z.ek === 1 ? .7 + Math.random() * .9 : z.ek === 2 ? .22 + Math.random() * .3 : .45; z.ev = z.et + 1.6 + Math.random() * 4.5; z.es = Math.random() < .5 ? 1 : -1; if (z.ek === 2 && z.pA) z.hA = Array.from(z.pA.subarray(4, 28)); }
     if (z.et > 0) z.et -= dt; }
   const still = st === 1 && calm > .3 ? smooth(.12, .5, z.idl || 0) * (1 - go) : 0, burst = smooth(0, .25, z.bst || 0), ev = z.et > 0 ? z.ek : 0, bad = (1 - run * .45) * w8;
   // a crooked spine and one low shoulder

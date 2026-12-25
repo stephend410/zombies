@@ -4,7 +4,7 @@ const BM = { dead: 15, rag: 16, stripe: 17, print: 18, pin: 19, skin: 20, cloth:
 { const p = Renderer.prototype.prog; BM.miss = []; Renderer.prototype.prog = function (v, f, ...a) {
   if (typeof f === 'string' && f.includes('else if(mt==11){')) { const sw = (x, y) => { if (typeof x === 'string' ? f.includes(x) : x.test(f)) f = f.replace(x, y); else BM.miss.push(String(x).slice(0, 40)); };
     // 25 plain cloth of the upper body, 26 sequins: both drawn as 16, but they take the colour that comes with each body (so do 17 to 19)
-    sw('int mt=vM;', 'int mt=vM; bool sq=mt==26,bn_=mt==27; float hk=1.; if(mt>24) mt=bn_?0:16;');
+    sw('int mt=vM;', 'int mt=vM; bool sq=mt==26,bn_=mt==27; float hk=1.; if(mt>24&&mt<30) mt=bn_?0:16;');
     sw(/SC\[15\]=float\[15\]\(([^)]*)\)/, 'SC[25]=float[25]($1,3.6,1.25,1.25,1.25,1.25,2.6,1.4,1.4,1.4,1.4)'); sw(/LY\[15\]=int\[15\]\(([^)]*)\)/, 'LY[25]=int[25]($1,9,6,6,6,6,12,6,6,6,6)');
     sw('else if(mt==11){', `else if(mt==15){ alb*=mix(.34,1.,smoothstep(.30,.92,vA)); 
 #ifndef SKIN
