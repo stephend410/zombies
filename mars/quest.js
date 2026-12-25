@@ -1,5 +1,5 @@
 // Windows and boards, shot-off arms, the ride out, the blue macaw, and the newer weapons.
-const VAN = { x: 0, z: -400 }, CAGE = { x: 0, z: -400 };
+const VAN = { x: 47, z: -25 }, CAGE = { x: 0, z: -400 };
 const LOCKS = []; // up under the walkway by its last post, among the palm leaves on the Mosaic Steps, in the back corner of the garage roof
 { const s0 = G.start, m0 = G.maxUp; Object.assign(G, {
   start() { s0.call(this); this.out = null; this.won = 0; this.locks = [0, 0, 0]; this.gibs = []; this.nodes = []; this.wires = []; this.blades = []; this.freeT = 0; this.back = 0; this.bhp = []; this.brutes = 0; for (const w of World.wins) { w.bd = BOARDS; w.hit = 0; } },

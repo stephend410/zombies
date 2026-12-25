@@ -1,11 +1,12 @@
 // Mars's own rules. There are few: everything is open and switched on from the start, perk machines land out of the sky, and the sun has a song for whoever looks at it through a sniper scope.
-if (typeof Save !== 'undefined') { Save.MAP = globalThis.MAPID || 'mars'; Save.L = Save.L.filter(q => !['trunk', 'enforcer', 'egg', 'egg2', 'bus', 'heads', 'goals', 'forge2', 'cats', 'storm2', 'wheel', 'parts', 'torch', 'reaper', 'ghost', 'shrine'].includes(q.k)); }
+if (typeof Save !== 'undefined') { Save.MAP = globalThis.MAPID || 'mars'; Save.L = Save.L.filter(q => !['trunk', 'enforcer', 'egg', 'egg2', 'heads', 'goals', 'forge2', 'cats', 'storm2', 'wheel', 'parts', 'torch', 'reaper', 'ghost', 'shrine'].includes(q.k)); }
 if (typeof BWT !== 'undefined') BWT.mine = () => null;
 G.nearLock = G.lockRay = () => { }; // no blue locks, no blue macaw
-{ const s0 = G.start, near0 = G.near, su0 = G.setup;
+{ const s0 = G.start, near0 = G.near, su0 = G.setup, br0 = G.beginRound;
   G.boxSpots = SPOTS.filter(s => s.k === 'crate'); G.wheelSpots = [{ k: 'wheel', x: 0, z: -400, f: 's' }];
   Object.assign(G, {
-    outRound() { return false; }, upOpen() { return true; }, left3() { return { altars: 0, heads: 0 }; }, skyUp() { return false; },
+    upOpen() { return true; }, left3() { return { altars: 0, heads: 0 }; }, skyUp() { return false; },
+    beginRound(r) { br0.call(this, r); this.brutes = 0; }, // the officer stays at home
     start() { s0.call(this); this.pow = 1; this.powT = -99; this.al = [ALN, ALN, ALN]; this.built.free = this.built.storm = 1; this.freeT = -99; this.skyD = -99; LP.fresh(); LSUN.fresh(); this.where = -1; if (this.P && !Net.on) this.P.yaw = 0; },
     near() { const n = near0.call(this); if (n && n.k === 'crate' && n.cost) { n.txt = 'Supply Box'; } return n; },
   }); }
@@ -53,4 +54,4 @@ const LSUN = { on: 0, k: 0, told: 0, fresh() { this.k = 0; this.told = 0; if (th
 // the pause board: what there is here, and where
 if (typeof PLIST !== 'undefined') PLIST.groups = function () { const L = [], P = G.P, add = (t, fin, rows) => L.push({ t, fin, rows, n: rows.filter(r => r[0]).length }), c = G.crates[0];
   add('Perks', 'You have them all', Object.keys(SOUPS).map(k => { const q = LP.L.find(q => q.id === k); return [!!P.soups[k], SOUPS[k].name, P.soups[k] ? 'Yours' : q ? q.land ? World.placeAt(q.x, q.z) : 'Coming down now' : 'Not landed yet']; }));
-  add('On the ground', '', [[false, 'Weapon Upgrade', AREAS[0]], [false, 'Supply Box', c && c.s ? World.placeAt(c.s.x, c.s.z) : '']]); return L; };
+  add('On the ground', '', [[false, 'Weapon Upgrade', AREAS[0]], [false, 'Supply Box', c && c.s ? World.placeAt(c.s.x, c.s.z) : ''], [false, 'Rover escape', G.out ? 'Running now' : 'After round ' + Math.max(10, Math.ceil(G.round / 5) * 5)]]); return L; };

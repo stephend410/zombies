@@ -19,7 +19,7 @@ const SPOTS = [
 ];
 // what stands on the plain. b: a box, c: a round thing
 const OBST = [
-  { n: 'lander', t: 'c', x: 0, z: 0, r: 2.15, h: 6 }, { n: 'rover', t: 'b', x: 47, z: -25, hx: .95, hz: 1.65, yaw: .5, h: 1.15 }, { n: 'dish', t: 'c', x: -39, z: -42, r: 1.05, h: 6 }, { n: 'pole', t: 'c', x: -45, z: 31, r: .14, h: 5 },
+  { n: 'lander', t: 'c', x: 0, z: 0, r: 2.15, h: 6 }, { n: 'rover', t: 'b', x: 47, z: -25, hx: 1.1, hz: 1.8, yaw: .5, h: 1.2 }, { n: 'dish', t: 'c', x: -39, z: -42, r: 1.05, h: 6 }, { n: 'pole', t: 'c', x: -45, z: 31, r: .14, h: 5 },
   { n: 'kiln', t: 'b', x: 11, z: -6.3, hx: 1.35, hz: .75, yaw: 0, h: 2.6 },
   ...SPOTS.filter(s => s.k === 'wall').map(s => ({ n: 'stand', t: 'b', x: s.x + Math.sin(FACE[s.f]) * .12, z: s.z + Math.cos(FACE[s.f]) * .12, hx: .72, hz: .12, yaw: FACE[s.f], h: 1.95 })),
   ...SITES.slice(0).map((s, i) => { const o = [[4.6, -4.2], [3.4, 3.2], [3.2, -2.6], [-2.8, -2.4], [0, 0]][i]; s.lx = s.x + o[0]; s.lz = s.z + o[1]; return { n: 'mast', t: 'c', x: s.lx, z: s.lz, r: .17, h: 9 }; }),
