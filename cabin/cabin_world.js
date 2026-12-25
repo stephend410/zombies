@@ -213,7 +213,7 @@ const World = {
     this.wins.forEach((w, n) => { w.n = n; w.b0 = w.bd = w.fence ? 0 : BOARDS; w.hit = 0; w.yaw = Math.atan2(w.a, w.b); w.fa = this.wins.length; });
     // the ways in: every window, then drifts and dark corners the dead dig themselves out of
     const S = this.spawns = this.wins.map(w => ({ x: w.x + w.a * 2.1, z: w.z + w.b * 2.1, ix: w.x - w.a * 1.0, iz: w.z - w.b * 1.0, w: w.n, up: w.up, a: this.areaAt(w.x - w.a, w.z - w.b, w.y) }));
-const G_ = [[-14, 33.5], [-3, 47], [10, 47.4], [20, 34], [25, 47], [37.6, 28], [25, 27], [-13, -4], [13.4, 5.6], [20, 0], [37, 5], [-7, -13.6], [8, -14], [-16, -21], [0, -24], [-16, -32], [-2, -36], [24, -24.5], [18, -34], [30, -28], [30, -11], [-22, -9], [-36, -13], [-32, -29], [-43, 4], [-32, 16.4], [-43, 16], [36.4, 10], [24, 22.4]]; for (const [x, z] of G_) S.push({ x, z, a: this.area[this.ci(x, z)], dx: 0, dz: 0 });
+const G_ = [[-14, 33.5], [-3, 47], [10, 47.4], [20, 34], [25, 47], [37.6, 28], [25, 27], [-13, -4], [13.4, 5.6], [20, 0], [37, 5], [-7, -13.6], [8, -14], [-16, -21], [0, -24], [-16, -32], [-2, -36], [24, -24.5], [18, -34], [30, -28], [30, -11], [-22, -9], [-36, -13], [-32, -29], [-43, 4], [-32, 16.4], [-43, 16], [33.9, 12.4], [24, 22.4]]; for (const [x, z] of G_) S.push({ x, z, a: this.area[this.ci(x, z)], dx: 0, dz: 0 });
     this.mark(); this.reset();
   },
   mark() { for (let k = 0; k < this.N; k++) { if (this.obs[k]) continue; const x = k % GX + OX + .5, z = (k / GX | 0) + OZ + .5; for (const o of this.solids) if (Math.abs(o.x - x) < 5 && Math.abs(o.z - z) < 5 && this.oD(o, x, z)[0] < .42) { this.obs[k] = 1; break; } } },

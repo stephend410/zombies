@@ -372,8 +372,8 @@ const buildRooms2 = (() => {
   return function (w, a) {
     W = w; at = a; lo = Mesh.low ? 1 : 0; if (!lo) CD.length = HE.length = 0;
     const kit = { at, W, lo, RM, obj, sub, flame, candle, stick, octa, swag, lights, ember, pool, wallStr, fir, bow, garl, wreath, sofa, throwOver, chair, mug, plate, gift, books, book, frame, paper, rug, sconce, armchair, night, cobweb, teddy, train, skin, hull, claw, giftBow, PAP, RIB, pres, tag, strap, suitcase, pendant, F, put, littleHouse, soldier, pic, mul, mix, WD, CL, MT, GL, ST, INK_, CREAM, BR, LT, MD, DW, REDC, TIN, CHR, LEA, YR, LC, WL, iron: K.iron }, mine = typeof FEEL_LIB !== 'undefined', own = (n, old) => mine && FEEL_LIB[n] ? R => { gr = 1; try { FEEL_LIB[n](kit, R); } finally { gr = 0; } } : old; // the gift room and the playroom are in cabin_feel_lib.js
-    [gallery, master, own('gift', giftroom), own('play', play), attic, balcony, garage, cellar].forEach((f, i) => f(seeded(800 + i)));
-    if (typeof feelLow === 'function') { const L = feelLow({ ...kit, RM, F, put, nutcracker, candelabra, bed, wheel, stocking, armchair, cobweb, claw, bow, berries, hull, skin, mul, mix, pic, HE, stones }); for (const k of ['garage', 'mud', 'cellar', 'master', 'attic']) L[k](seeded(900)); } // src/cabin_feel_low.js
+    [gallery, master, own('gift', giftroom), own('play', play), attic, balcony, typeof buildGarage === 'function' ? () => {} : garage, cellar].forEach((f, i) => f(seeded(800 + i)));
+    if (typeof feelLow === 'function') { const L = feelLow({ ...kit, RM, F, put, nutcracker, candelabra, bed, wheel, stocking, armchair, cobweb, claw, bow, berries, hull, skin, mul, mix, pic, HE, stones }); for (const k of [...(typeof buildGarage === 'function' ? [] : ['garage']), 'mud', 'cellar', 'master', 'attic']) L[k](seeded(900)); } // src/cabin_feel_low.js
     if (!lo) { W.candles = (W.candles || []).concat(CD); W.hearths = (W.hearths || []).concat(HE); }
   };
 })();

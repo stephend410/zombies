@@ -3,7 +3,7 @@ const DKA = new Set([1, 2, 3, 4, 5, 6, 7, 8]), DKC = Math.cos(.56);
 const DK = {
   pw: 1, on: 0, w: 0, near: 1, lit: null, off: null, buf: null, lampQ: null, ta: new Float32Array(8), tb: new Float32Array(8), fr: new Map(), sel: null, sw: 0, up: -1,
   // oil lanterns left burning, and red battery lamps over the doors: the only light in a dead building. [x, z, y]; lamps also carry the way they face
-  LAN: [[-34.1, 44.4, LO + .785], [-26.7, 49.9, HI], [-26.7, 12.9, HI], [-20.5, -27.9, HI], [15.35, -4.6, HI], [28.05, 1.75, LO + .815], [26.6, 12.6, HI], [24.6, -20.6, LO], [25.45, -12.05, LO], [29.6, 25.3, HI], [-45.1, -39.3, HQF + .80], [-23.25, -37.5, HI + 1.12]],
+  LAN: [[-34.1, 44.4, LO + .785], [-26.7, 49.9, HI], [-26.7, 12.9, HI], [-20.5, -27.9, HI], [15.35, -4.6, HI], [28.05, 1.75, LO + .815], [26.6, 12.6, HI], [24.6, -20.6, LO], [25.45, -12.05, LO], [29.6, 25.3, HI], [-45.1, -39.3, HQF + .80], [-23.25, -37.5, HI + 1.12], [-34.6, -28.3, HI], [-26.85, -24.25, 9.26], [-37.95, -25.0, 9.19], [-18.24, -26.0, 9.52], [-18.24, -21.4, 9.52]],
   RED: [[-33.5, 43, LO + 3.1, 0, 1], [-33.5, 40, LO + 3.3, -1, 0], [-33.5, 3, LO + 3.3, -1, 0], [-33.5, 6, LO + 3.1, 0, 1], [-19, -26, HI + 2.85, 1, 0], [16.5, -6.2, HI + 2.4, 1, 0], [33.5, 9, LO + 3.2, 1, 0], [30, 8, LO + 2.9, -1, 0], [30, -15, LO + 2.5, 0, 1], [31, -12, LO + 2.5, 1, 0], [25, 22, HI + 2.6, -1, 0], [-25.8, -36, HI + 3.3, 0, 1], [-43.4, -38, HQF + 3.2, 0, -1]],
   inD(x, z) { const k = World.ci(x, z); return k >= 0 && World.roof[k] && (DKA.has(World.area[k]) || World.area[k] === 9); },
   // is it dark where this person stands? No power under a roof, or a spot no lamp reaches
