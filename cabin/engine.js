@@ -68,7 +68,11 @@ void main(){ mat4 m=uM; vT=uTint;
  int r=uRow+gl_InstanceID; float bw=aS.z/255.; m=bn(int(aS.x+.5),r)*bw+bn(int(aS.y+.5),r)*(1.-bw); vT=texelFetch(uB,ivec2(36,r),0);
 #endif
  vec4 w=m*vec4(aP,1.); vW=w.xyz; vO=aP; vN=mat3(m)*aN; vQ=aN; vC=aS.y==78.&&(aE.x==8.||aE.x==13.)?aC:pow(aC,vec3(2.2)); vM=int(aE.x+.5); vG=aE.y/255.; vA=aE.z/255.; vUV=aS.xy/255.;
- gl_Position=uVP*w; }`;
+ gl_Position=uVP*w;
+#ifdef MATE
+ gl_Position.z-=.144/max(gl_Position.w-.9,.35);
+#endif
+ }`;
 const FS = `
 in vec3 vW,vO,vN,vC,vQ; in vec2 vUV; in float vG,vA; flat in int vM; flat in vec4 vT; out vec4 o;
 uniform mediump sampler2DArray uTex; uniform sampler2D uSign; uniform float uScale;
@@ -292,7 +296,7 @@ class Renderer {
     this.pr = {
       solid: this.prog(H + VS, H + '#define NL (4)\n' + GLSL_LIGHT + FS), skin: this.prog(H + '#define SKIN\n' + VS, H + '#define NL (4)\n#define SKIN\n' + GLSL_LIGHT + FS), view: this.prog(H + VS, H + '#define NL (4)\n#define VIEW\n' + GLSL_LIGHT + FS),
       rsolid: this.prog(H + VS, H + '#define NL 4\n#define REFL\n' + GLSL_LIGHT + FS), rskin: this.prog(H + '#define SKIN\n' + VS, H + '#define NL 4\n#define REFL\n' + GLSL_LIGHT + FS),
-      dsolid: this.prog(H + VS, H + 'void main(){}'), dskin: this.prog(H + '#define SKIN\n' + VS, H + 'void main(){}'), xskin: this.prog(H + '#define SKIN\n' + VS, H + 'uniform vec4 uCol; out vec4 o; void main(){ o=uCol; }'),
+      dsolid: this.prog(H + VS, H + 'void main(){}'), dskin: this.prog(H + '#define SKIN\n' + VS, H + 'void main(){}'), xskin: this.prog(H + '#define SKIN\n#define MATE\n' + VS, H + 'uniform vec4 uCol; out vec4 o; void main(){ o=uCol; }'),
       sky: this.prog(H + FSQ.replace('DEPTH', '1.'), H + '#define NL 1\n' + GLSL_LIGHT + `in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uT,uFar; void main(){ vec2 p=uv*2.-1.; vec3 d=normalize(uF+uR*p.x*uT.x+uU*p.y*uT.y); vec4 s=textureLod(uSky,vec2(atan(d.x,-d.z)/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927),0.); vec3 c=pow(s.rgb,vec3(1.6))*2.0+vec3(.50,.62,.85)*uMood.z*(.10+s.a*.9)*smoothstep(-.05,.3,d.y+.1); if(uFar.y>.001){ float az=atan(d.x,-d.z),da=az-uFar.x; da-=6.2831853*floor(da/6.2831853+.5); float rg=.075+.035*sin(az*3.1+1.)+.022*sin(az*7.7)+.010*sin(az*17.+2.); c+=vec3(.42,.50,.74)*uFar.y*exp(-da*da*3.2)*exp(-max(d.y-rg,0.)*5.5)*(.25+s.a*.9)*smoothstep(rg-.004,rg+.006,d.y); } o=vec4(tone(c),1.); }`),
       gen: this.prog(H + FSQ.replace('DEPTH', '0.'), H + SKYGEN), part: this.prog(H + PVS, H + PFS),
       down: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec4 t=texture(uA,min(u,uQ-uPx*.5)); vec3 c=lin(t.rgb); float m=max(c.r,max(c.g,c.b)); return c*(smoothstep(.75,3.4,m)*mix(.35,1.,t.a)/(1.+m*.30)); } void main(){ vec2 u=uv*uQ; vec3 c=(T(u+uPx*vec2(-1,-1))+T(u+uPx*vec2(1,-1))+T(u+uPx*vec2(-1,1))+T(u+uPx))*.25; o=vec4(sqrt(min(c,4.)*.25),1.); }`),
