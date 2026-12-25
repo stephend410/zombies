@@ -1,0 +1,29 @@
+// furniture upstairs (up: 1), in the garage and in the cellar. The rooms file (cabin_rooms2.js) draws the same list, so what you see is what stops you. Yaw 0 looks to +z (south)
+const FURN_UP = [
+  // gallery: small tables tight to the walls
+  { n: 'gcon', up: 1, t: 'b', x: -10.5, z: 18.55, hx: .6, hz: .19, yaw: Math.PI / 2, h: .84 }, { n: 'gcon', up: 1, t: 'b', x: 10.5, z: 16.6, hx: .7, hz: .19, yaw: -Math.PI / 2, h: .84, lan: .84 }, { n: 'gcon', up: 1, t: 'b', x: -4.1, z: 6.5, hx: .6, hz: .19, yaw: 0, h: .84 },
+  // master bedroom
+  { n: 'mbed', up: 1, t: 'b', x: -16.6, z: 18.55, hx: 1.1, hz: 1.2, yaw: 0, h: .76 }, { n: 'mchest', up: 1, t: 'b', x: -16.6, z: 20.05, hx: .72, hz: .24, yaw: 0, h: .52 }, { n: 'mnight', up: 1, t: 'b', x: -15.15, z: 17.55, hx: .24, hz: .22, yaw: 0, h: .6 }, { n: 'mnight', up: 1, t: 'b', x: -18.05, z: 17.55, hx: .24, hz: .22, yaw: 0, h: .6, lan: .6 },
+  { n: 'mward', up: 1, t: 'b', x: -12.9, z: 17.62, hx: .85, hz: .32, yaw: 0, h: 2.25 }, { n: 'mwd', up: 1, t: 'b', x: -13.72, z: 18.31, hx: .39, hz: .03, yaw: -1.62, h: 2.05 }, { n: 'mwd', up: 1, t: 'b', x: -11.955, z: 18.28, hx: .39, hz: .03, yaw: 1.95, h: 2.05 }, { n: 'mdress', up: 1, t: 'b', x: -18.5, z: 27.45, hx: .62, hz: .25, yaw: Math.PI, h: .8 }, { n: 'mchair', up: 1, t: 'b', x: -12.0, z: 24.1, hx: .48, hz: .46, yaw: -1.9, h: .95 }, { n: 'mdraw', up: 1, t: 'b', x: -11.62, z: 26.0, hx: .75, hz: .34, yaw: -Math.PI / 2, h: 1.0 },
+  // gift room. The gift wrapping station puts its own box in (cabin_game.js)
+  { n: 'wtab', up: 1, t: 'b', x: -16.4, z: 13.3, hx: 1.75, hz: .52, yaw: 0, h: .92 }, { n: 'wtab2', up: 1, t: 'b', x: -19.0, z: 9.4, hx: 1.4, hz: .48, yaw: Math.PI / 2, h: .92 }, { n: 'spool', up: 1, t: 'b', x: -16.0, z: 16.5, hx: 2.9, hz: .22, yaw: Math.PI, h: 2.5 },
+  { n: 'rolls', up: 1, t: 'b', x: -11.52, z: 16.1, hx: .58, hz: .24, yaw: -Math.PI / 2, h: 2.2 }, { n: 'rolls', up: 1, t: 'b', x: -11.52, z: 8.4, hx: .85, hz: .24, yaw: -Math.PI / 2, h: 2.2 }, { n: 'belt', up: 1, t: 'b', x: -18.0, z: 4.55, hx: 1.25, hz: .34, yaw: 0, h: 1.62 },
+  { n: 'tower', up: 1, t: 'b', x: -11.85, z: 4.75, hx: .5, hz: 1.4, yaw: 0, h: 2.6 }, { n: 'tower', up: 1, t: 'b', x: -21.9, z: 15.95, hx: .75, hz: .7, yaw: 0, h: 2.7 }, { n: 'tower', up: 1, t: 'b', x: -22.25, z: 12.5, hx: .42, hz: .75, yaw: 0, h: 1.7 }, { n: 'tower', up: 1, t: 'b', x: -22.32, z: 3.75, hx: .36, hz: .42, yaw: 0, h: 2.0 },
+  // playroom
+  { n: 'dhouse', up: 1, t: 'b', x: 21.05, z: 22.4, hx: 1.3, hz: .62, yaw: -Math.PI / 2, h: 1.62 }, { n: 'pnut', up: 1, t: 'c', x: 21.35, z: 20.75, r: .27, h: 1.95 }, { n: 'pnut', up: 1, t: 'c', x: 21.35, z: 24.05, r: .27, h: 1.95 }, { n: 'horse', up: 1, t: 'b', x: 18.9, z: 19.6, hx: .24, hz: .66, yaw: -2.75, h: 1.1 },
+  { n: 'fort', up: 1, t: 'b', x: 12.25, z: 26.2, hx: .95, hz: .95, yaw: Math.PI / 2, h: 1.55 }, { n: 'tchest', up: 1, t: 'b', x: 11.62, z: 18.86, hx: .59, hz: .32, yaw: Math.PI / 2, h: .62 }, { n: 'pshelf', up: 1, t: 'b', x: 19.2, z: 29.52, hx: .98, hz: .2, yaw: Math.PI, h: .86 },
+  // attic store
+  { n: 'cage', up: 1, t: 'b', x: 12.80, z: 10.3, hx: 1.14, hz: 1.15, yaw: 0, h: 2.2 }, { n: 'dcase', up: 1, t: 'b', x: 11.75, z: 13.7, hx: .42, hz: .36, yaw: Math.PI / 2, h: 2.05 }, { n: 'dchairs', up: 1, t: 'b', x: 12.1, z: 16.7, hx: .6, hz: .55, yaw: Math.PI / 2, h: 1.05 }, { n: 'dsofa', up: 1, t: 'b', x: 16.4, z: 8.85, hx: 1.15, hz: .5, yaw: 0, h: .95 },
+  { n: 'acr', up: 1, t: 'b', x: 21.28, z: 11.45, hx: .42, hz: .85, yaw: 0, h: 1.45 }, { n: 'acr2', up: 1, t: 'b', x: 21.2, z: 17.25, hx: .5, hz: .42, yaw: 0, h: 1.0 }, { n: 'bell', up: 1, t: 'b', x: 18.75, z: 17.2, hx: .6, hz: .42, yaw: 0, h: 1.5 }, { n: 'aisle', up: 1, t: 'b', x: 17.3, z: 12.7, hx: 1.0, hz: .5, yaw: 0, h: .9, lan: .73 },
+  // balcony
+  { n: 'bchair', up: 1, t: 'b', x: -7.6, z: 2.1, hx: .36, hz: .38, yaw: 2.9, h: .9 }, { n: 'bchair', up: 1, t: 'b', x: -5.9, z: 2.2, hx: .36, hz: .38, yaw: -2.8, h: .9 }, { n: 'scope', up: 1, t: 'c', x: 5.4, z: 1.3, r: .34, h: 1.5 },
+  // garage
+  { n: 'car', t: 'b', x: 31.4, z: 14.6, hx: .95, hz: 2.4, yaw: 0, h: .95 }, { n: 'carc', t: 'b', x: 31.4, z: 14.75, hx: .72, hz: 1.4, yaw: 0, h: 2.0 },
+  { n: 'gbench', t: 'b', x: 30, z: 8.68, hx: 1.65, hz: .36, yaw: 0, h: .95, lan: .95 }, { n: 'snowm', t: 'b', x: 25.9, z: 18.3, hx: .48, hz: 1.35, yaw: .32, h: 1.05 }, { n: 'tyres', t: 'c', x: 25.4, z: 23.2, r: .38, h: .92 }, { n: 'drums', t: 'b', x: 22.72, z: 9.25, hx: .32, hz: .66, yaw: 0, h: .92 }, { n: 'jerry', t: 'b', x: 24.0, z: 8.62, hx: .52, hz: .2, yaw: 0, h: .48 }, { n: 'gshelf', t: 'b', x: 34.7, z: 23.5, hx: 1.0, hz: .24, yaw: Math.PI, h: 2.1 }, { n: 'tbox', t: 'b', x: 37.42, z: 12.2, hx: .5, hz: .27, yaw: -Math.PI / 2, h: 1.15 },
+  // cellar
+  { n: 'rack', cy: 1, t: 'b', x: -33.0, z: 8.5, hx: 1.6, hz: .36, yaw: Math.PI / 2, h: 2.45 }, { n: 'rack', cy: 1, t: 'b', x: -35.2, z: 13.2, hx: 1.6, hz: .36, yaw: 0, h: 2.45 }, { n: 'rack', cy: 1, t: 'b', x: -35.0, z: 4.4, hx: 1.5, hz: .36, yaw: 0, h: 2.45 },
+  { n: 'casks', cy: 1, t: 'b', x: -30.95, z: 13.3, hx: 1.7, hz: .62, yaw: -Math.PI / 2, h: 1.95, lan: 1.95 }, { n: 'casks', cy: 1, t: 'b', x: -30.95, z: 4.1, hx: 1.3, hz: .62, yaw: -Math.PI / 2, h: 1.95 },
+  { n: 'pier', cy: 1, t: 'b', x: -38.3, z: 6.1, hx: .36, hz: .36, yaw: 0, h: 3.4 }, { n: 'pier', cy: 1, t: 'b', x: -38.3, z: 11.2, hx: .36, hz: .36, yaw: 0, h: 3.4 }, { n: 'pier', cy: 1, t: 'b', x: -38.3, z: 16.0, hx: .36, hz: .36, yaw: 0, h: 3.4 },
+  { n: 'pres', cy: 1, t: 'b', x: -35.4, z: 17.5, hx: 1.5, hz: .22, yaw: Math.PI, h: 2.0 }, { n: 'boiler', cy: 1, t: 'c', x: -41.7, z: 6.5, r: .92, h: 2.5 }, { n: 'coal', cy: 1, t: 'b', x: -42.0, z: 2.62, hx: .85, hz: .36, yaw: 0, h: .7 }, { n: 'barr', cy: 1, t: 'b', x: -42.2, z: 14.1, hx: 1.1, hz: .34, yaw: .12, h: 1.15, lan: .94 },
+  { n: 'chimney', up: 1, t: 'b', x: -10.5, z: 15.6, hx: .66, hz: 1.62, yaw: 0, h: 4 }, // the hall's chimney on its way up (drawn by cabin_house.js)
+];

@@ -1,5 +1,5 @@
 // The big Christmas tree, the wrapped presents under it, and the Mystery Presents: the same rules as the shared mystery box, seen as a present that shakes itself open.
-const BTREE = [-.5, 20.4], GPAP = ['gpflake', 'gpstar', 'gpcandy', 'gpnight', 'gpkraft', 'gpdiam', 'gptart', 'gpzig'];
+const BTREE = [5.6, 25.2], GPAP = ['gpflake', 'gpstar', 'gpcandy', 'gpnight', 'gpkraft', 'gpdiam', 'gptart', 'gpzig'];
 // ribbon colours, one for each paper
 const GRIB = [[.62, .45, .12], [.50, .04, .035], [.05, .22, .09], [.52, .54, .60], [.48, .03, .03], [.05, .20, .10], [.60, .43, .12], [.62, .58, .50]];
 { // ---- wrapping paper, painted for the shared picture sheet ----
@@ -72,9 +72,9 @@ function buildTree(W, at, R) {
   // a red cloth round the foot, and the presents on it
   const f = at(X, Z, LO); f.lathe(X, LO, Z, [[1.74, .004], [1.70, .030], [1.60, .032], [.9, .05], [.16, .16], [.16, .02]], low ? 14 : 30, K.cloth, MAT.cloth, 'y', 0, true, k => k < 2 ? [.62, .58, .50] : [.34, .035, .035]);
   for (const [x, z, w, h, d, a, p, y = 0] of PILE) f.add(giftMesh(w, h, d, p), M.trs(M.id(), X + x, LO + (y || .035), Z + z, a, 0, 0));
-  for (const [x, y, z, rr, c] of [[1.9, 3.7, 1.4, 6.5, [4.6, .55, .35]], [-2.0, 4.6, .6, 6.5, [.45, 3.4, .8]], [.6, 5.9, -1.5, 6.5, [.7, 1.4, 4.8]], [-.2, 2.95, 1.9, 6.5, [4.0, 2.3, .9]]]) lampAt(X + x, y, Z + z, rr, c, .1);
+  for (const [x, y, z, rr, c] of [[1.9, 3.7, 1.4, 4.6, [4.8, .6, .4]], [-2.0, 4.6, .6, 5.6, [.45, 3.4, .8]], [.6, 5.9, -1.5, 4.7, [.7, 1.5, 5.0]], [-.2, 2.95, 1.9, 6, [4.0, 2.3, .9]]]) lampAt(X + x, y, Z + z, rr, c, .1);
   // a little tree at every other place the presents can go
-  SPOTS.forEach((s, i) => { if (s.k !== 'crate' || i === 0) return; const [x, z] = crateTree(s), y = W.H(x, z, 0), out = !W.roof[W.ci(x, z)], q = new Mesh(), g = seeded(80 + i), on = firTree(q, 0, 0, { y0: .42, y1: 1.72, r: .56, tiers: low ? 5 : 8, n: 9, tw: low ? 4 : 6, lw: 2.1, stem: .40, snow: out ? 1 : 0 }, g); q.lathe(0, 0, 0, [[.10, .15], [.13, .15], [.17, 0], [0, 0]].reverse(), 8, [.30, .17, .09], MAT.wood);
+  SPOTS.forEach((s, i) => { if (s.k !== 'crate' || i === 0) return; const [x, z] = crateTree(s), y = W.H(x, z, 0), out = !W.roof[W.ci(x, z)], q = new Mesh(), g = seeded(80 + i), on = firTree(q, 0, 0, { y0: .42, y1: 1.72, r: .56, tiers: low ? 4 : 7, n: 8, tw: low ? 3 : 4, lw: 2.5, stem: .40, snow: out ? 1 : 0 }, g); q.lathe(0, 0, 0, [[.10, .15], [.13, .15], [.17, 0], [0, 0]].reverse(), 8, [.30, .17, .09], MAT.wood);
     for (let k = 0; k < 16; k++) { const p = on(.03 + k / 16 * .85, k * 2.399); if (k % 2) bead(q, p, .020, BULB[k % 5], .9); else { p[1] -= .06; bauble(q, p, .038 - k * .001, k % 3, [[.48, .03, .03], [.58, .40, .10], [.50, .52, .56]][k / 2 % 3 | 0]); } } makeStar(q, 0, 1.76, 0, .075);
     for (const [a, b, w, h, d, u, p] of [[.30, .24, .22, .16, .18, .3, i], [-.30, .20, .18, .20, .18, -.4, i + 3], [.06, .36, .20, .11, .15, .1, i + 5]]) q.add(giftMesh(w, h, d, p % 8), M.trs(M.id(), a, 0, b, u, 0, 0)); at(x, z, y).add(q, M.trs(M.id(), x, y, z, FACE[s.f], 0, 0)); });
 }

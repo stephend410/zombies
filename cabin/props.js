@@ -49,8 +49,8 @@ void main(){
   return F; })();
 // ---- the Weapon Upgrade: a drop-hammer forge the crew put together from a ship's boiler, a lift frame and scrap. You push the gun in, it clamps, three blows, a hiss, and you get it back
 // Everything is measured from the middle of the machine on the floor, front towards +z
-const FGX = 36.4, FGZ = 8.7, FGA = [0, 1.16, 1.18], FGT = 3.25, FGB = [1.02, 1.50, 1.98], FG = { runs: [], pw: 0, wh: 0, spin: .4, hot: 0,
-  y() { return CY; }, at() { return [FGX + FGA[0], this.y() + FGA[1], FGZ + FGA[2]]; },
+const FGX = -14.6, FGZ = 4.7, FGA = [0, 1.16, 1.18], FGT = 3.25, FGB = [1.02, 1.50, 1.98], FG = { runs: [], pw: 0, wh: 0, spin: .4, hot: 0,
+  y() { return HI; }, at() { return [FGX + FGA[0], this.y() + FGA[1], FGZ + FGA[2]]; },
   near(P) { return Math.abs(P.y - this.y()) < 1.6 && hypot(P.x - FGX, P.z - (FGZ + FGA[2])) < 3.4; },
   snd(n, f) { const a = this.at(); try { Snd.play(Snd.has && !Snd.has(n) || !Snd.has && !FX[n] ? f : n, a[0], a[2]); } catch (e) { } },
   // where the hammer is at time u: 0 down on the gun, 1 all the way up

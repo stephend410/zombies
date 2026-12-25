@@ -54,8 +54,9 @@ const CLASSES = [
 ];
 // parts you find on the map. They all stay with you
 const PARTS = {
-  sh1: { name: 'Sled runner', set: 'shield', at: [[-20.6, 40.6], [20.4, 28.6], [13, 41]] }, sh2: { name: 'Leather straps', set: 'shield', at: [[-16.6, -6.4], [16.6, 9.5], [-16.8, 25]] }, sh3: { name: 'Stained glass', set: 'shield', at: [[-40.6, 49.6], [40.8, 7], [-26.2, -.6]] },
+  sh1: { name: 'Sled rails', set: 'shield', at: [[-20.6, 40.6], [20.4, 28.6], [13, 41]] }, sh2: { name: 'Sled board', set: 'shield', at: [[-16.6, -6.4], [16.6, 9.5], [-16.8, 25]] }, sh3: { name: 'Rope', set: 'shield', at: [[-40.6, 49.6], [40.8, 7], [-26.2, -.6]] },
   wp1: { name: 'Leaf blower', set: 'macaw', at: [[-15, -40.6], [15, -20.4], [5.5, -19.6]] }, wp2: { name: 'Ice core', set: 'macaw', at: [[-41.6, -32], [-37.4, -25.2], [-40.8, -12]] }, wp3: { name: 'Copper kettle', set: 'macaw', at: [[40.8, -7.4], [40.6, -20.6], [40.8, -37]] },
+  wp4: { name: 'Motor core', set: 'macaw', at: [], drop: 1 }, // falls out of the Enforcer's motorcycle when it is wrecked (more.js). Keep it last: its place in this list is its bit in co-op
 };
 const SOUPS = {
   broth: { name: 'Extra Health', cost: 2500, css: '#ff5a4a', col: [1, .22, .14], desc: 'Nearly double your health' },

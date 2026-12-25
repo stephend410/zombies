@@ -1,0 +1,5 @@
+// What this map keeps, or no longer keeps, in a saved game. Loaded after save.js
+Save.add('wheel', () => 0, () => { }); // no perk wheel here
+Save.add('lying', () => { const L = Object.keys(G.P.prP || {}).filter(k => G.P.prP[k]); return L.length ? L : undefined; }, v => { G.P.prP = {}; for (const k of Save.list(v)) if (Save.has(SOUPS, k)) G.P.prP[k] = 1; }, 1); // which machines paid you for lying down
+// a game saved in the old house has doors and walls that are gone: say so instead of loading it into a wall
+{ const HOUSE = 2, r0 = Save.rec, c0 = Save.check; Save.rec = function (co) { const d = r0.call(this, co); if (d) d.hs = HOUSE; return d; }; Save.check = function (d, co) { if (d && typeof d === 'object' && !Array.isArray(d) && d.map === 'cabin' && d.hs !== HOUSE) return { bad: 'older', gv: this.word(d.gv, 8) }; const r = c0.call(this, d, co); if (r && r.d) r.d.hs = HOUSE; return r; }; Save.WHY.older = 'This save is from the old house. The house has been rebuilt since, so it can\u2019t be opened.'; }

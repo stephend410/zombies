@@ -2,7 +2,7 @@
 const Rain = {
   w: 1, on: 1, force: undefined, wants: () => true,
   build(R) { // how high the roof is over each square, so nothing falls indoors
-    const gl = R.gl, W = World, d = new Float32Array(GX * GZ * 4); for (let k = 0; k < W.N; k++) { const x = k % GX + OX + .5, z = (k / GX | 0) + OZ + .5, eave = x > -21.8 && x < 21.8 && z > 7.2 && z < 37.2; d[k * 4] = W.roof[k] || W.area[k] === 16 || eave && (Math.abs(x) < 19 && z > 10 && z < 34) ? 99 : W.deck[k] ? HI : W.area[k] === 16 ? 99 : W.gh[k]; }
+    const gl = R.gl, W = World, d = new Float32Array(GX * GZ * 4); for (let k = 0; k < W.N; k++) { const x = k % GX + OX + .5, z = (k / GX | 0) + OZ + .5, a = W.area[k], near = (p, q) => { const j = W.ci(x + p, z + q); return j >= 0 && (W.uroof[j] || W.area[j] >= AR.hall && W.area[j] <= AR.mud); }, eave = near(1, 0) || near(-1, 0) || near(0, 1) || near(0, -1); d[k * 4] = W.deck[k] && !W.uroof[k] ? HI : W.roof[k] || W.uroof[k] || eave ? 99 : W.gh[k]; }
     this.t = R.tex(gl.TEXTURE_2D, gl.NEAREST, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, GX, GZ, 0, gl.RGBA, gl.FLOAT, d);
     const H = '#version 300 es\nprecision highp float;precision highp int;\n'; this.p = R.prog(H + `uniform mat4 uVP; uniform vec3 uEye; uniform vec4 uK; uniform vec3 uF; uniform float uTime; uniform highp sampler2D uA; uniform vec4 uLp[8],uLc[8]; out vec2 q; out vec4 c;
 float h(float n){ return fract(sin(n*12.9898)*43758.5453); }

@@ -3,7 +3,7 @@ Object.assign(SOUPS, {
   sling: { name: 'Third Gun', cost: 4000, css: '#ff6fae', col: [1, .20, .46], desc: 'Carry three guns' },
   blast: { name: 'Blast Proof', cost: 3000, css: '#5f86ff', col: [.14, .30, 1], desc: 'Your own blasts can\u2019t hurt you. Slide into zombies to set one off' },
 });
-SPOTS.push({ k: 'soup', id: 'sling', x: 9.4, z: 22.7, f: 's', up: 1 }, { k: 'soup', id: 'blast', x: -10.4, z: 21.3, f: 'n' });
+
 // ---- the pictures: outlines in a square from -1 to 1, used for the icons and cut out of tin on top of each machine ----
 const PKA = (() => {
   const cat = (P, n = 4) => { const o = [], N = P.length; for (let i = 0; i < N; i++) { const a = P[(i + N - 1) % N], b = P[i], c = P[(i + 1) % N], d = P[(i + 2) % N]; for (let k = 0; k < n; k++) { const t = k / n, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t); o.push([f(0), f(1)]); } } return o; };
