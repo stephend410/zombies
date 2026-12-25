@@ -8,6 +8,7 @@ function buildSigns(mk) {
   const lit = (col, t, sub) => (w, h) => { g.fillStyle = '#050608'; g.fillRect(0, 0, w, h); g.fillStyle = col; fit(t, w / 2, h * (sub ? .40 : .54), h * (sub ? .56 : .72), w * .88, FONT_D); if (sub) { g.fillStyle = '#e9eef2'; fit(sub, w / 2, h * .80, h * .26, w * .86, FONT_T, '600 '); } };
   add('kiln', 66, 16, lit('#7fd6ff', 'WEAPON UPGRADE', 'FROM 5,000 POINTS')); add('crate', 62, 12, lit('#ffb347', 'SUPPLY BOX')); add('crate2', 46, 10, plate('950 POINTS', 0, '#4fb2ff'));
   AREAS.forEach((n, i) => add('ar' + i, 46, 11, plate(n.toUpperCase(), 0, SITES[i].css)));
+  for (const id in SOUPS) add('soup_' + id, 50, 13, lit(SOUPS[id].css, SOUPS[id].name.toUpperCase()));
   for (const id in SOUPS) add('lab_' + id, 14, 14, (w, h) => { g.fillStyle = '#0b0c0f'; g.fillRect(0, 0, w, h); perkIcon(g, id, w / 2, h / 2, w * .36, SOUPS[id].css); });
   for (const id in GUNS) if (GUNS[id].cost) add('wall_' + id, 52, 11, (w, h) => { g.fillStyle = '#14171b'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9edf0'; g.textAlign = 'left'; fit(GUNS[id].name.toUpperCase(), w * .05, h * .55, h * .78, w * .60, FONT_D); g.textAlign = 'right'; g.fillStyle = '#ffb347'; fit(String(GUNS[id].cost), w * .95, h * .55, h * .78, w * .28, FONT_D); });
   add('disc', 20, 20, (w, h) => { g.fillStyle = '#15181c'; g.fillRect(0, 0, w, h); });
