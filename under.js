@@ -14,7 +14,7 @@ const CLR = { A: AREAS.push('The Cellar') - 1, W: 16, D: [], S: [], O: [], R: [
   U.GATE = B(-48.97, -20, .04, 1, 3, 'ugate'); // the first cell's gate
   U.O.push(
     // packing room: two long tables, racks along the back, sacks
-    B(-53.6, -36.0, 1.9, .5, .9, 'utable'), B(-51.4, -32.9, 1.9, .5, .9, 'utable'), B(-46.45, -35.6, .42, 1.7, 2.1, 'urack'), B(-56.5, -36.9, .42, .9, 1.2, 'usack'),
+    B(-53.6, -36.0, 1.9, .5, .9, 'utable'), B(-51.4, -32.9, 1.9, .5, .9, 'utable'), B(-46.45, -36.28, .42, 1.7, 2.1, 'urack'), B(-56.5, -36.9, .42, .9, 1.2, 'usack'),
     // counting room: the round table, the safe, two pallets of cash, the shelf
     K(-51.6, -26.4, .85, .82, 'uround'), B(-46.55, -26.6, .5, .6, 1.5, 'usafe'), B(-47.4, -23.75, 1.1, .6, 1.25, 'ucash'), B(-55.3, -29.45, 1.2, .42, .95, 'udesk'), B(-56.5, -24.4, .42, .9, 1.9, 'urack'),
     // the dungeon: bars, the walls between the cells, the chair, the bench of tools, the frame with the chains
