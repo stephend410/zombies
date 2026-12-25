@@ -32,7 +32,7 @@ SNUG.nan = L => { let n = 0; for (const m of L) { const p = m.p, I = m.i, o = []
 { // ---- 2. solid where it looks solid
   // the upper floor's edge is as hard as it looks: from the landing of his office you can't walk or jump through the boards of the card room or the balcony in the hall. y: where your feet are
   // his other office: over the two doors to the Rooftop Party there was no wall at all, only a picture of one. You ran through it and fell
-  const over = k => { const x = k % GX + OX, z = (k / GX | 0) + OZ; return z === -18 && x >= -17 && x < -14 || x === -5 && (z === -17 || z === -16); };
+  const over = k => { const x = k % GX + OX, z = (k / GX | 0) + OZ; return z === -18 && x >= -16 && x < -13 || x === -5 && (z === -17 || z === -16); };
   const lid = (W, k, y) => y > 7.7 && over(k) || W.deck[k] === 1 && W.dh[k] > 6.5 && y < W.dh[k] - .5 && y + 1.74 > W.dh[k] - .24 || W.kind[k] === 20 && y + 1.74 > W.cl[k] + .02;
   SNUG.lid = lid; let Y; const s0 = World.solidCell, p0 = World.push, v0 = G.vaultTo, i0 = World.init, c0 = World.dropC;
   World.solidCell = function (k) { return s0.call(this, k) || Y !== undefined && lid(this, k, Y); };

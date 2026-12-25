@@ -1,0 +1,4 @@
+// The slide you hear, on every map. Sound only: nothing in here touches how you move. Load it after glide.js.
+// one short brush of cloth and boot, gone before the slide is: no thump at the start, no creaks, no grinding. Every floor only tints it
+if (typeof Feel !== 'undefined' && Feel.soft) { const T = { stone: [420, 2300, 1], dirt: [300, 1500, 1], metal: [460, 2600, .85], wood: [360, 1800, .95], plank: [340, 1700, .95], tile: [480, 2700, .8], snow: [240, 1200, 1.1] };
+  Feel.slide = function (fl, sd) { const R = seeded(sd * 7919 + 13), L = .46 + R() * .05, o = new Float32Array(this.SR * (L + .06) | 0), P = T[fl] || T.stone; this.soft(o, R, .004, L, P[0], P[1], 3 * P[2], (u, t) => smooth(0, .045, t) * Math.pow(1 - u, 2.1), u => 1.15 - .6 * u); this.soft(o, R, .004, L * .7, 130, 420, .9, (u, t) => smooth(0, .05, t) * Math.pow(1 - u, 2.4)); return this.fit(o, .105); }; }
