@@ -48,7 +48,7 @@ const Web = {
   away(id) { return this.off.has(id) || performance.now() - (this.seen.get(id) || performance.now()) > 3500; },
   end(quiet) { const w = this.ws; this.ws = null; this.meet = null; clearTimeout(this.meetT); this.st = 'idle'; this.code = ''; this.id = ''; this.off.clear(); this.seen.clear(); Vers.told.clear(); Net.ps.clear(); if (w) { if (w.readyState === 1) { this.keep(null); this.seat(null); } try { if (w.readyState === 1) w.send('x'); w.close(); } catch (e) { } } void quiet; },
   stop(why) { this.end(); Net.leave(why); if (!Net.on && UI.menu === 'lobby') UI.open('title'); },
-  presence(s) { const w = this.ws; if (this.st !== 'live' || !w || w.readyState !== 1 || w.bufferedAmount > 12000) return false; s.vr = Vers.tag; s.vb = Vers.B; w.send('p' + JSON.stringify(s)); return true; },
+  presence(s) { const w = this.ws; if (this.st !== 'live' || !w || w.readyState !== 1 || w.bufferedAmount > 12000) return false; s.vr = typeof Maps !== 'undefined' && Maps.mv ? '' : Vers.tag; s.vb = Vers.B; w.send('p' + JSON.stringify(s)); return true; },
   link() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + this.code; },
   share() { const t = 'Play Mars with me. Lobby number ' + this.code, u = this.link(); const f = () => { try { if (navigator.share) navigator.share({ title: 'Mars', text: t, url: u }).catch(() => { }); else navigator.clipboard.writeText(u).then(() => UI.toast('Invite link copied'), () => UI.toast(u)); } catch (e) { UI.toast(u); } }; if (In.mode === 'touch') In.fs = f; else f(); },
 };

@@ -9,10 +9,10 @@ const MBOX = { out: ['rivet', 'hustle', 'berim'], one: .15, most: 9,
   has(id) { const P = G.P, k = GUNS[id].kd; return id === 'reaper' ? !!P.bird : id === 'cane' ? !!P.cane : k ? P.boomK === k && P.boomN >= 3 : P.guns.some(w => w.id === id); },
   pick() { const P = G.P, A = this.all().filter(k => !this.has(k)), W = A.filter(k => this.won(k)), O = A.filter(k => !this.won(k)); P.noW = (P.noW || 0) + 1; const w = W.length && (!O.length || P.luck || P.noW > this.most || Math.random() < this.one); if (w) P.noW = 0; return pick(w ? W : O); } };
 { const gv0 = G.give, kd0 = G.knifeDmg, nr0 = G.near, mk0 = makeGun, gl0 = View.gunLook, l0 = View.load, t0 = G.tick;
+  const no = n => { const i = (n.sub || '').indexOf('Hold '); return i < 0 ? '' : '. ' + n.sub.slice(i); };
   Object.assign(G, {
-    spinBox(c) { const P = this.P; c.n++; c.t = 0; c.mine = 1; c.by = ''; if (c.n >= c.max && !P.luck) { c.id = 'bye'; this.pay0(950); } else { c.id = MBOX.pick(); P.luck = 0; P.gum.luck = 0; } Net.ev('spin', c.id); Snd.play('crate', c.s.x, c.s.z); Snd.play('boxtune', c.s.x, c.s.z); },
     give(id, up) { if (id !== 'cane') { gv0.call(this, id, up); return; } const k = UI.key('melee'); this.P.cane = 1; Snd.play('prize'); this.msg = { a: 'Candy Cane', b: (k ? k + ' stabs with it. ' : '') + 'It takes your knife\u2019s place and hits twice as hard', t: 4.5 }; },
-    near() { const n = nr0.call(this); if (n && n.take && n.c) { if (n.c.id === 'reaper') n.sub = 'It fights beside you. You keep your guns'; else if (n.c.id === 'cane') n.sub = 'Takes your knife\u2019s place. You keep your guns'; } return n; },
+    near() { const n = nr0.call(this); if (n && n.take && n.c) { if (n.c.id === 'reaper') n.sub = 'It fights beside you. You keep your guns' + no(n); else if (n.c.id === 'cane') n.sub = 'Takes your knife\u2019s place. You keep your guns' + no(n); } return n; },
     knifeDmg(...a) { return kd0.apply(this, a) * (this.P.cane ? 2 : 1); },
     tick(dt) { t0.call(this, dt); if (View.caneM) View.knife = this.P && this.P.cane && this.mode !== 'menu' ? View.caneM : View.knifeM; },
   });
