@@ -56,7 +56,7 @@ const CLASSES = [
 const PARTS = {
   sh1: { name: 'Fridge door', set: 'shield', at: [[-20.6, 40.6], [20.4, 28.6], [13, 41]] }, sh2: { name: 'Seat belts', set: 'shield', at: [[-16.6, -6.4], [16.6, 9.5], [-16.8, 25]] }, sh3: { name: 'Bus window', set: 'shield', at: [[-40.6, 49.6], [40.8, 7], [-26.2, -.6]] },
   wp1: { name: 'Brass beak', set: 'macaw', at: [[-15, -40.6], [15, -20.4], [5.5, -19.6]] }, wp2: { name: 'Glow feathers', set: 'macaw', at: [[-41.6, -32], [-37.4, -25.2], [-40.8, -12]] }, wp3: { name: 'Bird cage', set: 'macaw', at: [[40.8, -7.4], [40.6, -20.6], [40.8, -37]] },
-  wp4: { name: 'Motor core', set: 'macaw', at: [], drop: 1 }, // falls out of the Enforcer's motorcycle when it is wrecked (more.js). Keep it last: its place in this list is its bit in co-op
+  wp4: { name: 'Motor core', set: 'macaw', at: [], drop: 1 }, // the red one by the statue has it (dusty.js). Keep it last: its place in this list is its bit in co-op
 };
 const SOUPS = {
   broth: { name: 'Extra Health', cost: 2500, css: '#ff5a4a', col: [1, .22, .14], desc: 'Nearly double your health' },
