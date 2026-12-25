@@ -56,7 +56,7 @@ const TCN = 5, TCP = 2.0, TCR = 4.6, TCZ = 16, TCA = 10, TCB = 7.5, TC = { em: [
     hostTick(dt) { o0.hostTick.call(this, dt); TC.hold(dt); },
     near() { const n = o0.near.call(this), T = this.P.tc; if (T && T.n >= TCN && !T.pb && (!n || n.k !== 'revive' && n.k !== 'altar')) { const s = TC.spot(T.a), P = this.P; if (hypot(s.x - P.x, s.z - P.z) < 2.3 && Math.abs(angd(P.yaw, Math.atan2(P.x - s.x, P.z - s.z))) < 1) return { ...TC.altar(s), k: 'altar', s }; } return n; },
     upWhy() { return !this.pow ? NOPOW : 'Find the 3 rolls of wrapping paper first. Still out there: ' + listOf(altLeft()); },
-    setAl(n, v) { const o = this.al[n]; o0.setAl.call(this, n, v); if (!(this.al[n] >= ALN && o < ALN)) return; TC.so[n] = TCN; const L = altLeft(); if (L.length) this.msg = { a: (3 - L.length) + ' of 3 rolls of wrapping paper found', b: 'Next: ' + L.map(q => q).join(' or ') + '', t: 5.5 }; },
+    setAl(n, v) { const o = this.al[n]; o0.setAl.call(this, n, v); if (!(this.al[n] >= ALN && o < ALN)) return; TC.so[n] = TCN; const L = altLeft(); if (L.length) this.msg = { a: (3 - L.length) + ' of 3 parts delivered', b: 'Next: ' + L.map(q => q).join(' or ') + '', t: 5.5 }; },
     othN() { const s = o0.othN.call(this); return this.P.tc && !this.P.tc.up ? (s ? s + '  \u00b7  ' : '') + 'Torch' : s; },
     reload(...a) { const T = this.P.tc; if (T && (T.up || T.k > .3)) return; o0.reload.apply(this, a); },
     give(id, up) { const T = this.P.tc; if (T && T.up && !(T.pk > 0) && !(GUNS[id] && GUNS[id].kd)) { T.up = 0; T.k = 0; } o0.give.call(this, id, up); },
