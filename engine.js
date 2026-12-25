@@ -160,7 +160,7 @@ void main(){
 #endif
 }`;
 // the street is stored tone mapped; this turns it back into light
-const UNTONE = `vec3 lin(vec3 c){ c=min(c,1.); vec3 y=c*c,a=2.51-2.43*y,b=.59*y-.03; return (b+sqrt(b*b+.56*y*a))/(2.*a); }
+const UNTONE = `vec3 lin(vec3 c){ c=min(c,1.); vec3 y=c*c,a=2.51-2.43*y,b=.59*y-.03; return max((b+sqrt(b*b+.56*y*a))/(2.*a),0.); }
 `;
 const FSQ = `out vec2 uv; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); uv=p*.5+.5; gl_Position=vec4(p,DEPTH,1.); }`;
 // a warm city night: stars, thin cloud lit from below, a small moon, and the glow of the town on the horizon
@@ -198,7 +198,7 @@ class Renderer {
       dsolid: this.prog(H + VS, H + 'void main(){}'), dskin: this.prog(H + '#define SKIN\n' + VS, H + 'void main(){}'), xskin: this.prog(H + '#define SKIN\n' + VS, H + 'uniform vec4 uCol; out vec4 o; void main(){ o=uCol; }'),
       sky: this.prog(H + FSQ.replace('DEPTH', '1.'), H + '#define NL 1\n' + GLSL_LIGHT + `in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uT,uFar; void main(){ vec2 p=uv*2.-1.; vec3 d=normalize(uF+uR*p.x*uT.x+uU*p.y*uT.y); vec4 s=textureLod(uSky,vec2(atan(d.x,-d.z)/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927),0.); vec3 c=pow(s.rgb,vec3(1.6))*2.0+vec3(.50,.62,.85)*uMood.z*(.10+s.a*.9)*smoothstep(-.05,.3,d.y+.1); if(uFar.y>.001){ float az=atan(d.x,-d.z),da=az-uFar.x; da-=6.2831853*floor(da/6.2831853+.5); float rg=.075+.035*sin(az*3.1+1.)+.022*sin(az*7.7)+.010*sin(az*17.+2.); c+=vec3(.42,.50,.74)*uFar.y*exp(-da*da*3.2)*exp(-max(d.y-rg,0.)*5.5)*(.25+s.a*.9)*smoothstep(rg-.004,rg+.006,d.y); } o=vec4(tone(c),1.); }`),
       gen: this.prog(H + FSQ.replace('DEPTH', '0.'), H + SKYGEN), part: this.prog(H + PVS, H + PFS),
-      down: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec4 t=texture(uA,min(u,uQ-uPx*.5)); vec3 c=lin(t.rgb); float m=max(c.r,max(c.g,c.b)); return c*(smoothstep(.75,3.4,m)*mix(.35,1.,t.a)/(1.+m*.30)); } void main(){ vec2 u=uv*uQ; vec3 c=(T(u+uPx*vec2(-1,-1))+T(u+uPx*vec2(1,-1))+T(u+uPx*vec2(-1,1))+T(u+uPx))*.25; o=vec4(sqrt(min(c,4.)*.25),1.); }`),
+      down: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec4 t=texture(uA,min(u,uQ-uPx*.5)); vec3 c=lin(t.rgb); float m=max(c.r,max(c.g,c.b)); return c*(smoothstep(.75,3.4,m)*mix(.35,1.,t.a)/(1.+m*.30)); } void main(){ vec2 u=uv*uQ; vec3 c=(T(u+uPx*vec2(-1,-1))+T(u+uPx*vec2(1,-1))+T(u+uPx*vec2(-1,1))+T(u+uPx))*.25; o=vec4(sqrt(clamp(c,0.,4.)*.25),1.); }`),
       blur: this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec3 c=texture(uA,clamp(u,vec2(0.),uQ-.5/vec2(textureSize(uA,0)))).rgb; return c*c; } void main(){ vec2 u=uv*uQ; vec3 c=T(u)*.227+(T(u+uPx*1.385)+T(u-uPx*1.385))*.316+(T(u+uPx*3.231)+T(u-uPx*3.231))*.0703; o=vec4(sqrt(c),1.); }`),
       // the last step. The street arrives tone mapped (so its edges are smooth); it is turned back into light, corners are shaded, mist and glow are added as light, and only then does it become a picture: neutral in the dark, soft at the top, colours kept
       comp: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA,uG,uW,uO; uniform mediump sampler2D uV; uniform vec2 uQ; uniform float uVo; uniform vec4 uFx,uFl; uniform float uTime,uAO; uniform vec2 uPx;
