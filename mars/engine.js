@@ -180,7 +180,7 @@ void main(){
 #endif
 }`;
 // the street is stored tone mapped; this turns it back into light
-const UNTONE = `vec3 lin(vec3 c){ c=min(c,1.); vec3 y=c*c,a=2.51-2.43*y,b=.59*y-.03; return (b+sqrt(b*b+.56*y*a))/(2.*a); }
+const UNTONE = `vec3 lin(vec3 c){ c=min(c,1.); vec3 y=c*c,a=2.51-2.43*y,b=.59*y-.03; return max((b+sqrt(b*b+.56*y*a))/(2.*a),0.); }
 `;
 const FSQ = `out vec2 uv; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); uv=p*.5+.5; gl_Position=vec4(p,DEPTH,1.); }`;
 // a warm city night: stars, thin cloud lit from below, a small moon, and the glow of the town on the horizon
@@ -239,7 +239,7 @@ void main(){ float az=(uv.x-.5)*6.2831853, el=(.5-uv.y)*3.1415927; vec3 d=vec3(s
  vec3 G=vec3(0.62174,0.60169,0.50141), C=vec3(0.24853,0.45554,-0.85482); vec3 w=vec3(sfb(d*3.1+4.),sfb(d*3.1+19.),sfb(d*3.1+37.))-.5; float h=dot(d,G)+w.x*.16, core=max(dot(d,C),0.); float wd=mix(.105,.215,pow(core,5.));
  float body=exp(-h*h/(wd*wd)), wide=exp(-h*h/(wd*wd*6.5)); float n=sfb(d*6.+w*1.4+11.), fine=sfb(d*17.+w*3.+3.);
  // lanes of dust along the middle, frayed at the edges
- float lane=smoothstep(.50,.80,ridge(d*4.2+w*2.2+5.)*.62+ridge(d*11.+w*2.)*.34)*exp(-pow((h+.012)/(wd*.62),2.)); float glow=body*(.30+1.15*smoothstep(.28,.74,n))*(.72+.56*fine)*(.42+1.35*pow(core,3.));
+ float lane=smoothstep(.50,.80,ridge(d*4.2+w*2.2+5.)*.62+ridge(d*11.+w*2.)*.34)*exp(-pow(abs(h+.012)/(wd*.62),2.)); float glow=body*(.30+1.15*smoothstep(.28,.74,n))*(.72+.56*fine)*(.42+1.35*pow(core,3.));
  glow=pow(glow,1.6)*1.02; float hot=body*(.30+.80*pow(core,2.))+(n-.5)*.35; vec3 col=mix(vec3(.24,.40,1.),vec3(.78,.42,.86),smoothstep(.18,.55,hot)); col=mix(col,vec3(1.,.77,.72),smoothstep(.50,1.02,hot)); float grain=sfb(d*46.+w*6.); glow*=.62+.80*smoothstep(.30,.72,grain); vec3 c=col*glow*.31; c+=mix(vec3(.10,.12,.30),vec3(.30,.13,.16),smoothstep(.35,.65,sfb(d*2.3+8.)))*wide*.115*(.5+n);
  c*=1.-.95*lane; c+=vec3(.20,.06,.11)*lane*body*.06*(1.+core);
  // clouds where stars are born: rose and teal, here and there along it
@@ -272,12 +272,12 @@ class Renderer {
       dsolid: this.prog(H + VS, H + 'void main(){}'), dskin: this.prog(H + '#define SKIN\n' + VS, H + 'void main(){}'), xskin: this.prog(H + '#define SKIN\n' + VS, H + 'uniform vec4 uCol; out vec4 o; void main(){ o=uCol; }'),
       sky: this.prog(H + FSQ.replace('DEPTH', '1.'), H + '#define NL 1\n' + GLSL_LIGHT + LSKY + `in vec2 uv; out vec4 o; uniform vec3 uR,uU,uF; uniform vec2 uT,uFar; void main(){ vec2 p=uv*2.-1.; vec3 d=normalize(uF+uR*p.x*uT.x+uU*p.y*uT.y); vec3 c=lsky(d); o=vec4(min(tone(max(c,vec3(0.))),vec3(.975)),1.); }`),
       gen: this.prog(H + FSQ.replace('DEPTH', '0.'), H + SKYGEN), galgen: this.prog(H + FSQ.replace('DEPTH', '0.'), H + GALGEN), part: this.prog(H + PVS, H + PFS),
-      down: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec4 t=texture(uA,min(u,uQ-uPx*.5)); vec3 c=lin(t.rgb); float m=max(c.r,max(c.g,c.b)); return c*(smoothstep(.75,3.4,m)*mix(.35,1.,t.a)/(1.+m*.30)); } void main(){ vec2 u=uv*uQ; vec3 c=(T(u+uPx*vec2(-1,-1))+T(u+uPx*vec2(1,-1))+T(u+uPx*vec2(-1,1))+T(u+uPx))*.25; o=vec4(sqrt(min(c,4.)*.25),1.); }`),
+      down: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec4 t=texture(uA,min(u,uQ-uPx*.5)); vec3 c=lin(t.rgb); float m=max(c.r,max(c.g,c.b)); return c*(smoothstep(.75,3.4,m)*mix(.35,1.,t.a)/(1.+m*.30)); } void main(){ vec2 u=uv*uQ; vec3 c=(T(u+uPx*vec2(-1,-1))+T(u+uPx*vec2(1,-1))+T(u+uPx*vec2(-1,1))+T(u+uPx))*.25; o=vec4(sqrt(clamp(c,0.,4.)*.25),1.); }`),
       blur: this.prog(H + FSQ.replace('DEPTH', '0.'), H + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA; uniform vec2 uPx,uQ; vec3 T(vec2 u){ vec3 c=texture(uA,clamp(u,vec2(0.),uQ-.5/vec2(textureSize(uA,0)))).rgb; return c*c; } void main(){ vec2 u=uv*uQ; vec3 c=T(u)*.227+(T(u+uPx*1.385)+T(u-uPx*1.385))*.316+(T(u+uPx*3.231)+T(u-uPx*3.231))*.0703; o=vec4(sqrt(c),1.); }`),
       // the last step. The street arrives tone mapped (so its edges are smooth); it is turned back into light, corners are shaded, mist and glow are added as light, and only then does it become a picture: neutral in the dark, soft at the top, colours kept
       comp: this.prog(H + FSQ.replace('DEPTH', '0.'), H + UNTONE + `in vec2 uv; out vec4 o; uniform mediump sampler2D uA,uG,uW,uO; uniform mediump sampler2D uV; uniform vec2 uQ; uniform float uVo; uniform vec4 uFx,uFl; uniform float uTime,uAO; uniform vec2 uPx;
 float h1(vec2 p){ vec3 h3=fract(vec3(p.xyx)*.1031); h3+=dot(h3,h3.yzx+33.33); return fract((h3.x+h3.y)*h3.z); }
-vec3 film(vec3 x){ vec4 v=vec4(x,dot(x,vec3(.27,.64,.09))); vec4 t=(v*(2.51*v+.03))/(v*(2.43*v+.59)+.14); vec3 b=x*(t.w/max(v.w,1e-4)); float m=max(b.r,max(b.g,b.b)); if(m>1.) b=mix(vec3(t.w),b,(1.-t.w)/(m-t.w)); return pow(clamp(mix(t.rgb,b,.55),0.,1.),vec3(1./2.2)); }
+vec3 film(vec3 x){ vec4 v=vec4(x,dot(x,vec3(.27,.64,.09))); vec4 t=(v*(2.51*v+.03))/(v*(2.43*v+.59)+.14); vec3 b=x*(t.w/max(v.w,1e-4)); float m=max(b.r,max(b.g,b.b)); if(m>1.) b=mix(vec3(t.w),b,clamp((1.-t.w)/max(m-t.w,1e-4),0.,1.)); return pow(clamp(mix(t.rgb,b,.55),0.,1.),vec3(1./2.2)); }
 void main(){ vec2 d=uv-.5; float r2=dot(d,d); vec2 u=uv+d*r2*uFx.y*.35+vec2(sin(uv.y*18.+uTime*3.),cos(uv.x*16.+uTime*2.6))*.006*uFx.y; vec2 qm=uQ-uPx*.5; u=min(clamp(u,vec2(0.),vec2(1.))*uQ,qm);
  vec4 cg=texture(uA,u); vec3 c=cg.rgb; float ca=uFx.x*.006+uFx.y*.004; if(ca>.0002){ c.r=texture(uA,min(u+d*ca,qm)).r; c.b=texture(uA,min(u-d*ca,qm)).b; }
  { vec3 a=texture(uA,min(u+vec2(uPx.x,0.),qm)).rgb,b=texture(uA,u-vec2(uPx.x,0.)).rgb,e=texture(uA,min(u+vec2(0.,uPx.y),qm)).rgb,f=texture(uA,u-vec2(0.,uPx.y)).rgb; float mn=min(c.g,min(min(a.g,b.g),min(e.g,f.g))),mx=max(c.g,max(max(a.g,b.g),max(e.g,f.g))); float k=-.085*sqrt(clamp(min(mn,1.-mx)/max(mx,.02),0.,1.)); c=max((c+(a+b+e+f)*k)/(1.+4.*k),0.); }
