@@ -179,7 +179,7 @@ Object.assign(Elves, {
     let px = 0, pz = 0; for (const o of G.zs) { if (o === z || o.st === 0 || o.elf && (o.st === 5 || o.st === 7)) continue; const ex = z.x - o.x, ez = z.z - o.z, q = ex * ex + ez * ez, r = .62; if (q < r * r && q > 1e-6 && Math.abs(o.y - z.y) < 1.5) { const e = Math.sqrt(q), k = (r - e) * 4.5; px += ex / e * k; pz += ez / e * k; } } { const l = hypot(px, pz); if (l > 1.8) { px *= 1.8 / l; pz *= 1.8 / l; } } z.sx = damp(z.sx || 0, px, 9, dt); z.sz = damp(z.sz || 0, pz, 9, dt);
     this.shove(z, (-Math.sin(z.hd) * z.cs + z.sx) * dt, (-Math.cos(z.hd) * z.cs + z.sz) * dt, dt);
   },
-  shove(z, mx, mz, dt) { const p = { x: z.x + mx, z: z.z + mz }; World.push(p, .30, z.y); z.x = p.x; z.z = p.z; G.zFall(z, dt); },
+  shove(z, mx, mz, dt) { const p = { x: z.x + mx, z: z.z + mz }; for (const q of G.targets()) { const ex = p.x - q.x, ez = p.z - q.z, e = hypot(ex, ez); if (e < .66 && Math.abs((q.y || 0) - z.y) < 1.2) { const k = Math.min(.66 - e, 4 * dt) / (e || 1); p.x += ex * k; p.z += ez * k; } } /* it stops at you, never in you */ World.push(p, .30, z.y); z.x = p.x; z.z = p.z; G.zFall(z, dt); },
   free(z, f) { let b = null, m = 1e9; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const x = Math.floor(z.x) + i + .5, y = Math.floor(z.z) + j + .5, h = World.H(x, y, z.y), n = World.node(x, y, h); if (n < 0 || Math.abs(h - z.y) > .9 || !World.nav[n] || f && f[n] > 6e4) continue; const s = (f ? f[n] : 0) + hypot(x - z.x, y - z.z) * 14 + ((z.bump || 0) > 2 ? Math.random() * 40 : 0); if (s < m) { m = s; b = [x, y, this.now + .6]; } } z.esc = b; if (!b) z.hd = z.yaw + rnd(-2, 2); },
 
   // ---- which machine: one whose perk somebody has, that you could walk to. All of them the same one, and only so many of them
