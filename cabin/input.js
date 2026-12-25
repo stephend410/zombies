@@ -1,5 +1,5 @@
 // Controller, touch, keyboard and mouse, all feeding the same set of actions.
-const ACTS = [['fire', 'Fire'], ['aim', 'Aim'], ['jump', 'Jump'], ['slide', 'Crouch / slide'], ['melee', 'Knife'], ['use', 'Reload / use'], ['swap', 'Swap gun'], ['nade', 'Grenade'], ['gum', 'Chew pocket gum'], ['bird', 'Spare button'], ['boom', 'Special throw'], ['sprint', 'Sprint / hold breath'], ['shield', 'Shield up / down'], ['pause', 'Pause']];
+const ACTS = [['fire', 'Fire'], ['aim', 'Aim'], ['jump', 'Jump'], ['slide', 'Crouch / slide'], ['melee', 'Knife'], ['use', 'Reload / use'], ['swap', 'Swap gun'], ['nade', 'Grenade'], ['gum', 'Eat pocket cookie'], ['bird', 'Spare button'], ['boom', 'Special throw'], ['sprint', 'Sprint / hold breath'], ['shield', 'Shield up / down'], ['pause', 'Pause']];
 const PADN = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'L stick', 'R stick', 'D-pad up', 'D-pad down', 'D-pad left', 'D-pad right', 'Home'];
 // two buttons pressed together count as one: 45 is LB + RB, 67 is LT + RT
 const CHORD = { 45: [4, 5], 67: [6, 7] }, CHW = 80;

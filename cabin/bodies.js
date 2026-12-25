@@ -4,7 +4,7 @@ const BM = { dead: 15, rag: 16, stripe: 17, print: 18, pin: 19, skin: 20, cloth:
 { const p = Renderer.prototype.prog; BM.miss = []; Renderer.prototype.prog = function (v, f, ...a) {
   if (typeof f === 'string' && f.includes('else if(mt==11){')) { const sw = (x, y) => { if (typeof x === 'string' ? f.includes(x) : x.test(f)) f = f.replace(x, y); else BM.miss.push(String(x).slice(0, 40)); };
     // 25 plain cloth of the upper body, 26 sequins: both drawn as 16, but they take the colour that comes with each body (so do 17 to 19)
-    sw('int mt=vM;', 'int mt=vM; bool sq=mt==26,bn_=mt==27; float hk=1.; if(mt>24&&mt<30) mt=bn_?0:16;');
+    sw('int mt=vM;', 'int mt=vM; bool sq=mt==26,bn_=mt==27; int kn=mt>49&&mt<56?mt-49:0; float hk=1.; if(mt>24&&mt<30||mt>49&&mt<56) mt=bn_?0:16;');
     sw(/SC\[15\]=float\[15\]\(([^)]*)\)/, 'SC[25]=float[25]($1,3.6,1.25,1.25,1.25,1.25,2.6,1.4,1.4,1.4,1.4)'); sw(/LY\[15\]=int\[15\]\(([^)]*)\)/, 'LY[25]=int[25]($1,9,6,6,6,6,12,6,6,6,6)');
     sw('else if(mt==11){', `else if(mt==15){ alb*=mix(.34,1.,smoothstep(.30,.92,vA)); 
 #ifndef SKIN
@@ -16,7 +16,18 @@ const BM = { dead: 15, rag: 16, stripe: 17, print: 18, pin: 19, skin: 20, cloth:
 #ifndef SKIN
    vec4 t2=T(uv*1.7+.3,8.);
 #endif
-   if(mt==17){ float s=smoothstep(-.12,.12,sin(vO.x*74.+1.57)); alb=mix(alb,vec3(.36,.30,.17),s); } else if(mt==18){ vec2 c=vec2(atan(vO.x,-vO.z)*3.2,vO.y*17.),i=floor(c),g=fract(c)-.5; float h=hh(i),r=length(g-(vec2(hh(i+4.),hh(i+8.))-.5)*.45),an=atan(g.y,g.x); float pe=smoothstep(.02,-.02,r-.22*(.72+.28*cos(an*5.+h*6.))); alb=mix(alb,h<.5?vec3(.33,.27,.20):vec3(.17,.035,.045),pe*step(.18,h)); alb=mix(alb,vec3(.18,.11,.02),smoothstep(.06,.04,r)*step(.18,h)); } else if(mt==19){ if(vC.b<.10){ float u=abs(vQ.x)>.70?vO.z:abs(vO.x)>.37?abs(vO.x)+vO.y*.33:vO.x; alb=mix(alb,vec3(.115,.112,.105),smoothstep(.955,.985,abs(sin(u*105.)))*.60*smoothstep(1.1,.35,fwidth(u)*105.)); } else alb*=1.-.38*smoothstep(.80,.96,abs(sin(vO.x*150.))); }
+   if(kn>0&&kn<4){ float ax=abs(vO.x),cx=vO.y>1.13?.205+(1.40-vO.y)*.463:.33+(1.13-vO.y)*.333; bool am=ax>max(.186,cx-.066); // where a stitch sits: round the chest, or round the arm
+    vec2 c=vec2(am?atan(ax-cx,-vO.z)*5.7296+90.:atan(vO.x,.012-vO.z)*14.3239+90.,(vO.y-.86)/.0085); float fx=abs(fract(c.x)-.5),yy=c.y+fx*.9,q=fract(yy),fw=fwidth(vO.y)/.0085; int x=17-int(floor(c.x))%18,r=int(floor(yy)),p=0; bool rib=r<7&&!am||am&&vO.y<.955;
+    const int DR[16]=int[16](4160,4160,6336,8128,8128,3968,1792,3968,3968,8128,8128,28784,22736,116892,84116,81940); const int FL[17]=int[17](256,1344,896,16644,51494,25932,7088,34498,131071,34498,7088,25932,51494,16644,896,1344,256); const int HO[7]=int[7](913,1105,17489,58463,17489,1105,913); const int TR[10]=int[10](8208,131071,130302,63612,130302,63612,28728,63612,28728,8208);
+    if(!rib){ if(kn==1){ if(r>=29&&r<49){ p=2; if(r>=31&&r<47&&((DR[r-31]>>x)&1)==1) p=1; } else if(r==27||r==50) p=1; else if(r>=13&&r<17){ if(abs(x%6-3)==r-13) p=1; } else if(r>=53&&r<57){ if(abs(x%6-3)==r-53) p=1; } else if(r%6==1&&(x+(r%12==1?3:0))%6==0) p=1; }
+     else if(kn==2){ if(r>=30&&r<47){ if(((FL[r-30]>>x)&1)==1) p=1; } else if(r==27||r==49) p=1; else if(r>=10&&r<24) p=(r/2)%3==0?2:(r/2)%3==1?1:0; else if(r>=52&&r<58){ p=(x+r)%4<2?1:2; } else if(r>=26&&r<51&&(x+r)%9==0) p=0; else if(r>60&&r%5==0&&(x+(r%10==0?2:0))%5==0) p=1; }
+     else { if(r>=33&&r<44){ p=2; if(r>=35&&r<42&&((HO[r-35]>>x)&1)==1) p=1; } else if(r==32||r==44) p=1; else if(r>=14&&r<24){ if(((TR[r-14]>>x)&1)==1) p=1; } else if(r==11||r==27) p=2; else if(r>=48&&r%7<2) p=r%14<7?1:2; } }
+    vec3 cr=vec3(.42,.385,.325),a2=kn==1?vec3(.012,.066,.036):kn==2?vec3(.015,.085,.045):vec3(.34,.030,.024),bs=alb; vec3 pc=p==1?cr:p==2?(kn==3&&bs.r>bs.g*3.?vec3(.014,.075,.040):a2):bs; if(rib) pc=bs*(x%2==0?.62:1.05); vec3 av=r>=27&&r<50?mix(kn==2?bs:a2,cr,.36):mix(bs,cr,.14);
+    float nr=smoothstep(1.5,.55,fw); alb=mix(av,pc,nr); alb*=mix(1.,.50+.66*smoothstep(0.,.32,q)*smoothstep(1.,.70,q)-.20*smoothstep(.36,.5,fx),smoothstep(.55,.22,fw)); }
+   else if(kn==4){ float s=smoothstep(-.12,.12,sin(vO.y*118.+vO.x*6.)); alb=mix(alb,vec3(.40,.37,.32),mix(.5,s,smoothstep(.030,.012,fwidth(vO.y)))); }
+   else if(kn==5){ float s=smoothstep(.55,.75,sin((abs(vQ.x)>.66?vO.z:vO.x)*230.)); alb=mix(alb,vec3(.050,.075,.145),s*.85); }
+   else if(kn==6){ float a=sin((vO.x*.8+vO.z*.8)*112.),d=sin(vO.y*104.); vec3 k0=alb; alb*=mix(1.,.34,smoothstep(-.1,.1,a))*mix(1.,.34,smoothstep(-.1,.1,d)); alb=mix(alb,vec3(.36,.29,.10),max(smoothstep(.975,.995,abs(cos((vO.x*.8+vO.z*.8)*56.))),smoothstep(.975,.995,abs(cos(vO.y*52.))))*.55*smoothstep(.006,.002,fwidth(vO.y))); }
+   else if(mt==17){ float s=smoothstep(-.12,.12,sin(vO.x*74.+1.57)); alb=mix(alb,vec3(.36,.30,.17),s); } else if(mt==18){ vec2 c=vec2(atan(vO.x,-vO.z)*3.2,vO.y*17.),i=floor(c),g=fract(c)-.5; float h=hh(i),r=length(g-(vec2(hh(i+4.),hh(i+8.))-.5)*.45),an=atan(g.y,g.x); float pe=smoothstep(.02,-.02,r-.22*(.72+.28*cos(an*5.+h*6.))); alb=mix(alb,h<.5?vec3(.33,.27,.20):vec3(.17,.035,.045),pe*step(.18,h)); alb=mix(alb,vec3(.18,.11,.02),smoothstep(.06,.04,r)*step(.18,h)); } else if(mt==19){ if(vC.b<.10){ float u=abs(vQ.x)>.70?vO.z:abs(vO.x)>.37?abs(vO.x)+vO.y*.33:vO.x; alb=mix(alb,vec3(.115,.112,.105),smoothstep(.955,.985,abs(sin(u*105.)))*.60*smoothstep(1.1,.35,fwidth(u)*105.)); } else alb*=1.-.38*smoothstep(.80,.96,abs(sin(vO.x*150.))); }
    vec4 sk=T(vec2((abs(vQ.x)>.62?vO.z:vO.x)*1.5+.2,vO.y*.55),8.); // what runs down cloth runs straight down
    alb*=mix(.22,1.,smoothstep(.30,.95,vA)); alb*=mix(.66,1.02,smoothstep(.20,.62,t.z)); alb*=mix(1.,.62,smoothstep(.34,.72,sk.z)*.75); alb=mix(alb,vec3(.026,.020,.015)*(.6+t.z*1.4),clamp(smoothstep(.75,.0,vO.y+(sk.z-.4)*.35)*.68+smoothstep(.52,.80,sk.z*.6+t2.w*.45)*.30,0.,.80));
    float q=vG*1.2+(sk.z-.40)*.62+(t2.w-.5)*.35+(t.z-.36)*.25, st=smoothstep(.44,.53,q), rg=smoothstep(.34,.44,q)-st; alb=mix(alb,mix(vec3(.016,.0032,.0028),vec3(.043,.0040,.0034),smoothstep(.62,1.10,q)),st*.95); alb=mix(alb,alb*vec3(.46,.30,.26),rg*.75); ro=mix(.94,mix(.62,.26,smoothstep(.70,1.05,q)),st); b*=mix(.95,.7,st);
@@ -41,16 +52,21 @@ const BM = { dead: 15, rag: 16, stripe: 17, print: 18, pin: 19, skin: 20, cloth:
     // 27 burnt armour: scorched metal, and where the fire is in it, it shows through cracks and not in patches
     sw('vec3 T=abs(N.y)>.95?vec3(1,0,0)', `
 #ifdef SKIN
+  if(vT.r>.5&&!bn_&&mt!=11&&vG<.75){ vec4 f1=T(vO.xy*2.3+vO.z*1.9,8.),f2=T(vO.xy*6.5+vO.zz*vec2(5.3,-4.1),8.); float up=smoothstep(-.05,.85,normalize(vN).y),fz=smoothstep(.56,.92,up*.52+f1.w*.36+f2.z*.30-(mt==15?.06:0.)),bl=smoothstep(.50,.28,vG); float gr=.72+f2.w*.6; alb=mix(alb,vec3(.30,.365,.44)*gr,fz*smoothstep(.22,.55,f2.z+f1.z*.35)*(mt==15?.62:.72)*mix(.12,1.,bl)*mix(.25,1.,smoothstep(.10,.24,vO.y))); ro=mix(ro,.70,fz); }
   if(bn_){ vec4 k1=T(vO.xy*2.1+vO.z*1.7,10.); float c1=abs(t2.w-.5),c2=abs(T(vO.xy*2.7-vO.z*2.3+.3,8.).w-.5),hot=smoothstep(.016,.0,c1)+smoothstep(.012,.0,c2)*.7,g=max(smoothstep(.015,.16,vG),smoothstep(.02,.14,vC.r-vC.g*2.)); if(vG<.72){ hk=hot*(1.3+.4*sin(uTime*1.7+vO.y*9.+vO.x*5.))*g*.55/max(vG,.02); alb=mix(alb,vec3(.030,.025,.022)*(.5+t.z*1.4),g); } else hk=.35+hot*.75; alb*=mix(.60,1.45,smoothstep(.28,.70,k1.z)); alb=mix(alb,vec3(.115,.105,.095),smoothstep(.25,.8,k1.w)*.30*(1.-g)); ro=mix(.62,.95,smoothstep(.2,.6,t2.z)); b*=.45; }
 #endif
   vec3 T=abs(N.y)>.95?vec3(1,0,0)`);
     sw('em=vC*vG*4.2*', 'em=(mt>14?vec3(0.):vC*vG*4.2*hk)*'); if (f.includes('vec4 dt=mt==6?T(vO.xy*9.')) sw('vec4 dt=mt==6?T(vO.xy*9.', 'vec4 dt=mt==6||mt>15&&mt!=20?T(vO.xy*9.'); }
   // a body that comes with colours of its own (its fourth number is 8 and more): the first three are for its clothes, the eights count its skin
-  if (typeof v === 'string' && v.includes('vT=texelFetch(uB,ivec2(36,r),0);')) v = v.replace('vT=texelFetch(uB,ivec2(36,r),0);', 'vT=texelFetch(uB,ivec2(36,r),0); vec3 cc=vec3(1.); int sn=0; if(vT.a>7.5){ sn=int(vT.a/8.+.001); cc=vT.rgb; vT=vec4(.55,.10,.07,max(0.,vT.a-float(sn)*8.)); }').replace('gl_Position=uVP*w; }', `
+  if (typeof v === 'string' && v.includes('vT=texelFetch(uB,ivec2(36,r),0);')) v = v.replace('vT=texelFetch(uB,ivec2(36,r),0);', 'vT=texelFetch(uB,ivec2(36,r),0); vec3 cc=vec3(1.); int sn=0; bool nh=false; if(vT.a>7.5){ sn=int(vT.a/8.+.001); cc=vT.rgb; vT=vec4(.55,.10,.07,max(0.,vT.a-float(sn)*8.)); if(sn>8){ sn-=8; nh=true; } }').replace('gl_Position=uVP*w; }', `
 #ifdef SKIN
  if(sn>0){ if(vM==15) vC*=SKT[min(sn,6)-1]; else if(vM>16&&vM<20||vM>24) vC=min(vC*cc,vec3(.75)); }
 #endif
- gl_Position=uVP*w; }`).replace('void main(){', 'const vec3 SKT[6]=vec3[6](vec3(1.18),vec3(.92,.77,.65),vec3(1.06,1.16,1.10),vec3(1.26,1.06,.84),vec3(.78,.61,.50),vec3(1.12,1.05,1.20));\nvoid main(){');
+ gl_Position=uVP*w;
+#ifdef SKIN
+ if(nh&&int(aS.x+.5)==2&&int(aS.y+.5)==13) gl_Position=vec4(3.,3.,3.,1.); // his hat is gone
+#endif
+ }`).replace('void main(){', 'const vec3 SKT[6]=vec3[6](vec3(1.18),vec3(.92,.77,.65),vec3(1.06,1.16,1.10),vec3(1.26,1.06,.84),vec3(.78,.61,.50),vec3(1.12,1.05,1.20));\nvoid main(){');
   return p.call(this, v, f, ...a); }; }
 // ---- small mesh tools the sculptor is too coarse for ----
 // a tube through points with its own radii (number, or [across, along the ref]); ref = a direction across it. c: colour or f(ring) , g blood

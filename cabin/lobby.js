@@ -4,7 +4,7 @@ const Room = { num: '', err: '', busy: false, code: '',
   go() { if (this.num.length !== 5 || this.busy) return; const q = Net.hosts().find(q => q.code === this.num); if (q) { this.err = ''; Net.join(q.id); this.code = q.code; UI.open('lobby'); return; } this.busy = true; this.err = ''; let n = 0; const look = () => { if (!this.busy) return; const h = Net.hosts().find(q => q.code === this.num); if (h) { this.busy = false; Net.join(h.id); this.code = h.code; UI.open('lobby'); } else if (++n > 12) { this.busy = false; this.err = 'No room has that number. Check it with your teammate'; Snd.play('no'); } else setTimeout(look, 250); }; look(); },
   cancel() { this.busy = false; },
   digit(d) { if (this.busy) return; if (this.num.length === 5 && d !== '<') this.num = ''; this.err = ''; if (d === '<') this.num = this.num.slice(0, -1); else if (this.num.length < 5) this.num += d; Snd.play('ui'); if (this.num.length === 5 && d !== '<') this.go(); },
-  how: 'One of you hosts and reads out the room number. The other opens this same page and types it in. You share the zombies. Points, guns and gum are your own.', extra: null };
+  how: 'One of you hosts and reads out the room number. The other opens this same page and types it in. You share the zombies. Points, guns and cookies are your own.', extra: null };
 const PAD12 = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Delete', '0', 'Join'];
 addEventListener('keydown', e => { if (UI.menu !== 'code') return; const m = /^(?:Digit|Numpad)(\d)$/.exec(e.code || ''); if (m) Room.digit(m[1]); else if (e.code === 'Backspace') Room.digit('<'); });
 { const def = UI.def, menus = UI.menus, nav = UI.nav, back = UI.back, hud = UI.hud;
