@@ -76,5 +76,5 @@ const SNL = {
   }); Object.assign(Snd.MIX, { macaw: [1.15, .4, 1, .04], snoland: [1.15, .5, .4, .05], snoram: [1, .25], snoseat: [.9, .2], snopack: [1, .3, .7, .045], snohit: [.9, .2, .8, .04], snothrow: [.8, .2, .8, .05], snopop: [1.1, .4, .5, .05], snobell: [.9, .5, .3, .03], snobig: [1.1, .6, .25, .5], snofill: [1, .3], snohum: [1, .2, 1, .06], snofull: [1, .4], snoava: [1.2, .6, .25, .2] });
 }
 // ---- the pump: the wooden sleeve comes back and goes home after every shot, with the hand on it
-{ const s0 = snowParts; snowParts = function (D, o) { const pz = o.on ? 0 : SNO.pump(G.P ? G.P.fireT : 9) * .078; return s0.call(this, pz ? (q, m, t) => D(q, q === o.pt.pumpg ? M.mul(M.id(), m, M.trs(M.id(), 0, 0, pz)) : m, t) : D, o); };
+{ const s0 = snowParts; snowParts = function (D, o) { const pz = o.on ? 0 : SNO.pump(G.P ? G.P.fireT : 9) * .078; return s0.call(this, pz ? (q, m, t) => D(q, q === o.pt.pumpg ? M.mul(M.id(), m, M.trs(M.id(), 0, 0, pz, 0, 0, 0)) : m, t) : D, o); };
   const vg = View.viewGun; View.viewGun = function (...a) { const g = this.guns.macaw, P = G.P, w = P && P.guns && P.guns[P.cur]; if (!g || !g.lh || !w || w.id !== 'macaw') return vg.apply(this, a); const z = g.lh[2]; g.lh[2] = z + (P.rl > 0 ? 0 : SNO.pump(P.fireT) * .078); try { return vg.apply(this, a); } finally { g.lh[2] = z; } }; }
