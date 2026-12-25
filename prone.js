@@ -5,8 +5,9 @@ const PPL = { late: [], out: [], push() { const P = G.P, L = [P && P.prone ? 1 :
 const PRN = {
   hold: .35, low: .42, slow: .44, k: 0, h: 0, air: 0, in: 0, set: undefined, base: 1.62, n: 0,
   fresh() { this.k = this.h = this.air = this.in = this.n = 0; this.set = undefined; if (G.P) { G.P.prone = 0; G.P.prP = {}; } },
-  // may somebody lie down right now
-  ok(P) { return !P.down && !P.dead && !P.vlt && P.gnd && !(P.sl > 0) && !P.sprint && !G.over; },
+  mv: P => hypot(In.mx, In.my) > .1 || hypot(P.vx, P.vz) > .6, // moving at all: then the button slides
+  // may somebody lie down right now: only standing still
+  ok(P) { return !P.down && !P.dead && !P.vlt && P.gnd && !(P.sl > 0) && !P.sprint && !G.over && !this.mv(P); },
   go(P) { P.prone = 1; P.crouch = true; P.sprint = false; this.h = 0; this.n++; Snd.play('prdown'); if (typeof Feel !== 'undefined') Feel.rum(.28, .22, 110); },
   up(P, crouch) { P.prone = 0; P.crouch = !!crouch; this.h = 0; Snd.play('prup'); },
   // how high the eyes are: just off the floor, a little higher where the ground climbs ahead of you
@@ -15,7 +16,7 @@ const PRN = {
     const d = In.d, p = In.p; this.dt = dt; this.air = P.gnd ? 0 : this.air + dt;
     if (P.prone) {
       if (P.down || P.dead || P.vlt || P.sl > 0 || this.air > .22 || typeof ENF !== 'undefined' && ENF.held) this.up(P, 0);
-      else if (p.jump) { p.jump = 0; this.up(P, 0); } else if (p.slide) { p.slide = 0; this.up(P, 1); } else if (p.sprint || In.mode === 'keys' && d.sprint) this.up(P, 0);
+      else if (p.jump) { p.jump = 0; this.up(P, 0); } else if (p.slide) { if (this.mv(P)) { P.prone = 0; P.crouch = false; this.h = 0; } /* out of a crawl it is a slide */ else { p.slide = 0; this.up(P, 1); } } else if (p.sprint || In.mode === 'keys' && d.sprint) this.up(P, 0);
     } else { if (p.slide) this.h = this.ok(P) ? 1e-6 : 0; if (!d.slide) this.h = 0; else if (this.h > 0) { if (!this.ok(P)) this.h = 0; else if ((this.h += dt) >= this.hold) this.go(P); } }
     if (P.prone) { P.crouch = true; P.sprint = false; this.perk(P); }
   },
