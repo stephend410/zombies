@@ -55,7 +55,7 @@ BRZ.build = function (W, at, F) {
   // more of the jungle, along the walls of the steps
   { const R = seeded(77); for (const [x, z, k] of [[-41.3, -13.2, 1], [-41.2, -14.2, 2], [-41.3, -25.6, 1], [-41.0, -24.7, 0], [-22.8, -20.6, 1], [-22.9, -21.6, 2], [-22.8, -11.8, 2], [-22.9, -12.8, 0]]) this.plant(at(x, z), x, H(x, z) - .02, z, k === 1 ? 1.5 : .95, R, k); }
   // big ones over the outside of the rails you walk along, and down the fronts of the houses: x, z of the middle, the way it faces, width
-  const RL = [[3.5, 7, 0, -1, 2.6], [-35, 5.5, -1, 0, 2.0]]; // two on the whole map: the square and the Market
+  const RL = [[3.5, 7, 0, -1, 1.5], [-35, 5.5, -1, 0, 1.5]]; // two on the whole map: the square and the Market
   for (const [x, z, nx, nz, w] of RL) { const o = [x + nx * .06, HI + .90, z + nz * .06]; this.flag(at(x, z), o, nz, -nx, w, w * .7, x * 71 + z * 13 + 5000, 1, .9); if (!lo) at(x, z).rod([o[0] - nz * w / 2, o[1] + .01, o[2] + nx * w / 2], [o[0] + nz * w / 2, o[1] + .01, o[2] - nx * w / 2], .016, BRC.pole, MAT.wood, 5); }
 };
 { const b = DRS.build; DRS.build = function (W, at0) { b.call(this, W, at0); BRZ.build(W, at0, at0.fine(1)); }; }

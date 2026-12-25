@@ -6,7 +6,7 @@ if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has o
   const LIST = {
     favela: { name: 'Favela', line: 'The Block at night', get ver() { return globalThis.FAVELA_NAME || ''; }, dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
     cabin: { name: 'Silent Night', line: 'A log cabin on Christmas Eve', ver: '1.1', dir: 'cabin/', pic: 'card-cabin.jpg', c: ['#3a2210', '#0a1a30'] },
-    mars: { name: 'Mars', line: 'Wide open red ground, just run', ver: '1.0', tag: 'New', dir: 'mars/', pic: 'card-mars.jpg', c: ['#5a2616', '#2a120c'] },
+    mars: { name: 'Mars', line: 'Wide open red ground, just run', ver: '1.2', tag: 'New', dir: 'mars/', pic: 'card-mars.jpg', c: ['#5a2616', '#2a120c'] },
   };
   const id = LIST[globalThis.MAPID] ? globalThis.MAPID : 'favela', me = LIST[id], IDS = Object.keys(LIST), UP = '..' + '/', ROOT = me.dir ? UP : './';
   const box = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { if (v) sessionStorage.setItem(k, JSON.stringify(v)); else sessionStorage.removeItem(k); return true; } catch (e) { return false; } } }; // lives as long as this tab, and both maps can read it
