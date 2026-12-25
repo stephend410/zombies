@@ -11,9 +11,9 @@ const Band = {
   sleep() { if (this.mc && this.mc.state === 'running') this.mc.suspend(); },
   vol(v) { if (v === this.v || !this.mc) return; this.v = v; this.out.gain.setTargetAtTime(this.loud(v), this.mc.currentTime, .03); },
   // a sound player for a map: the same one, with a door of its own that closes when you leave
-  give(kind) { if (!this.make()) return null; const a = kind === 'mus' ? this.mc : this.fc, door = a.createGain(), P = { a, door, L: [] }, fn = {}; door.connect(a.destination); this.ports.push(P);
+  give(kind, W) { if (!this.make()) return null; const own = W && W.AudioBufferSourceNode && W.AudioBufferSourceNode.prototype; /* the map teaches its own page's sound nodes to play packed recordings (cooler.js), so what it gets from here has to be one of those */ const a = kind === 'mus' ? this.mc : this.fc, door = a.createGain(), P = { a, door, L: [] }, fn = {}; door.connect(a.destination); this.ports.push(P);
     const keep = n => { if (P.L.push(n) > 400) P.L = P.L.filter((s, i) => s.loop || i > 200); return n; }; // short sounds end by themselves, loops have to be stopped when you leave
-    return new Proxy(a, { get(t, k) { if (k === 'destination') return door; if (k === 'close') return () => Promise.resolve(); const v = t[k]; if (typeof v !== 'function') return v; return fn[k] ||= /^create(BufferSource|Oscillator|ConstantSource)$/.test(k) ? () => keep(t[k]()) : v.bind(t); }, set(t, k, v) { t[k] = v; return true; } }); },
+    return new Proxy(a, { get(t, k) { if (k === 'destination') return door; if (k === 'close') return () => Promise.resolve(); const v = t[k]; if (typeof v !== 'function') return v; return fn[k] ||= /^create(BufferSource|Oscillator|ConstantSource)$/.test(k) ? () => { const n = t[k](); if (own && k === 'createBufferSource') Object.setPrototypeOf(n, own); return keep(n); } : v.bind(t); }, set(t, k, v) { t[k] = v; return true; } }); },
   leave(s = .35) { const L = this.ports; this.ports = []; for (const { a, door } of L) try { door.gain.setTargetAtTime(0, a.currentTime, s / 3); } catch (e) { } setTimeout(() => { for (const { door, L: N } of L) { for (const n of N) try { n.stop(); } catch (e) { } try { door.disconnect(); } catch (e) { } } }, s * 1000 + 150); },
 };
 const Song = {

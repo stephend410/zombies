@@ -4,9 +4,9 @@
 const INK = '#f4ecdb', GOLD = '#f2b23a', RED = '#c9261b', DIM = 'rgba(244,236,219,.72)', FAINT = 'rgba(244,236,219,.42)', PANE = 'rgba(9,10,12,.74)', PLATE = 'rgba(255,248,232,.075)', FONT_T = '"Barlow Condensed","Arial Narrow",Arial,sans-serif', FONT_D = '"Big Shoulders Display",Impact,"Arial Narrow",sans-serif';
 // the maps, newest first. A new one goes on top: a page, a picture, a film and one line. mus, len, bar: its title tune, how many seconds the loop has (it begins .55 s into the file) and how many one bar lasts
 const MAPS = [
-  { id: 'mars', fx: .62, name: 'Mars', line: 'Wide open red ground. Keep running.', page: 'mars.html', ver: 'mars/ver.txt', acc: '#ff7d3d', dark: '#3a140a', mus: 'mars/music/menu.mp3', len: 48, bar: 3, tag: 'New', air: 'dust' },
-  { id: 'cabin', name: 'Silent Night', line: 'A log mansion on Christmas Eve.', page: 'cabin/', acc: '#8fd0ff', dark: '#0b1c33', mus: 'cabin/music/menu.mp3', len: 56, bar: 2, air: 'snow' },
-  { id: 'favela', fx: .42, name: 'Favela', line: 'The Block at night, wide awake and dead.', page: 'favela.html', acc: '#f2b23a', dark: '#20120a', mus: 'music/menu.mp3', len: 48, bar: 3, air: 'rain' },
+  { id: 'mars', fx: .62, name: 'Mars', line: 'Wide open red ground. Keep running.', page: 'mars.html', ver: 'mars/ver.txt', acc: '#ff7d3d', dark: '#3a140a', mus: '/zombies/mars/music/menu.mp3', len: 48, bar: 3, tag: 'New', air: 'dust' },
+  { id: 'cabin', name: 'Silent Night', line: 'A log mansion on Christmas Eve.', page: 'cabin/', acc: '#8fd0ff', dark: '#0b1c33', mus: '/zombies/cabin/music/menu.mp3', len: 56, bar: 2, air: 'snow' },
+  { id: 'favela', fx: .42, name: 'Favela', line: 'The Block at night, wide awake and dead.', page: 'favela.html', acc: '#f2b23a', dark: '#20120a', mus: '/zombies/music/menu.mp3', len: 48, bar: 3, air: 'rain' },
 ];
 
 const mapOf = id => MAPS.find(m => m.id === id) || MAPS[0], crewOf = id => CREW.find(c => c.id === id) || CREW[0], cleanName = s => String(s || '').replace(/[^\p{L}\p{N} ._'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12), wait = ms => new Promise(r => setTimeout(r, ms));
