@@ -1,12 +1,12 @@
-// The two maps. Each is a page of its own on this site: Favela at the site's address, Silent Night in the folder cabin/. This one file runs unchanged on both,
+// The maps. Each is a page of its own on this site: Favela at the site's address, Silent Night in the folder cabin/, Mars in mars/. This one file runs unchanged on all of them,
 // right after online.js. A page says which map it is with globalThis.MAPID ('favela' if it says nothing). It adds the map choice to the menus, keeps everybody
 // in a room on the host's map, and keeps the best round apart. The lobby server knows nothing of maps: every player's presence carries mp (the map they are on)
 // and, while the host is changing it, mv (the map the room is going to).
 if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has one map only and never sees this
   const LIST = {
-    favela: { name: 'Favela', line: 'The Block at night', get ver() { return globalThis.FAVELA_NAME || ''; }, dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
-    cabin: { name: 'Silent Night', line: 'A log cabin on Christmas Eve', ver: '1.1', dir: 'cabin/', pic: 'card-cabin.jpg', c: ['#3a2210', '#0a1a30'] },
-    mars: { name: 'Mars', line: 'Wide open red ground, just run', ver: '1.2', tag: 'New', dir: 'mars/', pic: 'card-mars.jpg', c: ['#5a2616', '#2a120c'] },
+    favela: { name: 'Favela', line: 'The Block at night', ver: '2.07', dir: '', pic: 'card-favela.jpg', c: ['#2a1a10', '#0b1626'] },
+    cabin: { name: 'Silent Night', line: 'A log cabin on Christmas Eve', ver: '1.1a', dir: 'cabin/', pic: 'card-cabin.jpg', c: ['#3a2210', '#0a1a30'] },
+    mars: { name: 'Mars', line: 'Wide open red ground, just run', ver: '1.4', tag: 'New', dir: 'mars/', pic: 'card-mars.jpg', c: ['#5a2616', '#2a120c'] },
   };
   const id = LIST[globalThis.MAPID] ? globalThis.MAPID : 'favela', me = LIST[id], IDS = Object.keys(LIST), UP = '..' + '/', ROOT = me.dir ? UP : './';
   const box = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { if (v) sessionStorage.setItem(k, JSON.stringify(v)); else sessionStorage.removeItem(k); return true; } catch (e) { return false; } } }; // lives as long as this tab, and both maps can read it
@@ -51,10 +51,12 @@ if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has o
     // ---- the pictures ----
     im: {}, img(k) { if (this.im[k] !== undefined || typeof Image === 'undefined') return this.im[k]; const i = this.im[k] = new Image(); i.src = ROOT + LIST[k].pic + (globalThis.FAVELA_V ? '?' + (Vers.F.mv || FAVELA_V) : ''); return i; },
     pic(k, x, y, w, h, dim) { const g = UI.g, u = UI.u, i = this.img(k), q = LIST[k]; g.save(); HU.cut(g, x, y, w, h, Math.min(8 * u, h * .06)); g.clip(); if (i && i.complete !== false && i.width) { const s = Math.max(w / i.width, h / i.height), W = i.width * s, H = i.height * s; g.drawImage(i, x + (w - W) / 2, y + (h - H) / 2, W, H); } else { const a = g.createLinearGradient(x, y, x, y + h); a.addColorStop(0, q.c[1]); a.addColorStop(1, q.c[0]); g.fillStyle = a; g.fillRect(x, y, w, h); } if (dim) { g.fillStyle = 'rgba(4,5,7,' + dim + ')'; g.fillRect(x, y, w, h); } g.restore(); },
+    // the numbers in the list are the ones on the pages themselves, read when somebody looks
+    vers() { if (this.lk || typeof process !== 'undefined' || typeof fetch === 'undefined') return; this.lk = 1; me.ver = globalThis.FAVELA_NAME || me.ver; for (const k of IDS) if (k !== id) fetch(this.url(k), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /FAVELA_NAME="([\w.]{1,8})"/.exec(h); if (m) LIST[k].ver = m[1]; }).catch(() => { }); },
     // once somebody looks at the maps, the other page's files are fetched quietly, so going there is quick
     async warm(to) { if (this.hot || typeof process !== 'undefined' || typeof fetch === 'undefined') return; this.hot = 1; try { const b = this.url(to), h = await (await fetch(b)).text(); for (const m of h.matchAll(/<script src="([\w.]+(?:\?\w+)?)"/g)) { if (this.bye) return; await (await fetch(b + m[1])).arrayBuffer(); } } catch (e) { } },
     cards() {
-      const U = UI, g = U.g, u = U.u, W = U.W, H = U.H, touch = In.mode === 'touch', room = Net.on, co = U.stack.some(s => s[0] === 'coop'); U.items = U.def(); U.hits = []; U.bk = null; U.sld = null; U.sel = clamp(U.sel, 0, U.items.length - 1); this.warm(IDS.find(k => k !== id));
+      const U = UI, g = U.g, u = U.u, W = U.W, H = U.H, touch = In.mode === 'touch', room = Net.on, co = U.stack.some(s => s[0] === 'coop'); U.items = U.def(); U.hits = []; U.bk = null; U.sld = null; U.sel = clamp(U.sel, 0, U.items.length - 1); this.vers(); this.warm(IDS.find(k => k !== id));
       g.fillStyle = 'rgba(5,7,9,.93)'; g.fillRect(0, 0, W, H); const L = U.sa.l + 50 * u, R = W - U.sa.r - 50 * u, T = U.sa.t + 40 * u, by = H - U.sa.b - 40 * u; U.tx('Pick a map', L, T + 8 * u, 44, INK, 'left', 1); U.tx(room ? 'Everybody in the room comes along. The room number stays the same.' : 'Your name, crew, guns and settings are the same on every map.', L, T + 46 * u, 19, GOLD, 'left', 0, R - L);
       const top = T + 82 * u, bot = by - 44 * u, n = IDS.length, gap = 28 * u, tall = H > W * 1.1, foot = 92 * u; let w = tall ? R - L : (R - L - gap * (n - 1)) / n; const hMax = tall ? (bot - top - gap * (n - 1)) / n : bot - top; w = Math.min(w, (hMax - foot) * 16 / 9); const ph = w * 9 / 16, h = ph + foot, x0 = tall ? L + (R - L - w) / 2 : L + (R - L - w * n - gap * (n - 1)) / 2, y0 = tall ? top : top + Math.max(0, (bot - top - h) * .4);
       U.items.forEach((q, i) => { const k = q.map, M = LIST[k], x = x0 + (tall ? 0 : i * (w + gap)), y = y0 + (tall ? i * (h + gap) : 0), on = i === U.sel && !touch, here = k === id, svr = !room && typeof Save !== 'undefined' ? Save.peek(co ? 'co' : 'solo', k) : 0; if (on) U.rr(x - 7 * u, y - 7 * u, w + 14 * u, h + 14 * u, 12 * u, '#e8ae2e'); U.rr(x, y, w, h, 12 * u, on ? '#e8ae2e' : TEAL); this.pic(k, x, y, w, ph, on || touch ? 0 : .18);
@@ -80,7 +82,7 @@ if (typeof Web !== 'undefined' && !Vers.F.dir) { // a frozen older version has o
     Web.presence = function (s) { s.mp = id; if (Maps.mv) s.mv = Maps.mv; else delete s.mv; return pr.call(this, s); };
     Web.on = function (m, first) {
       if (Maps.mv && (m.t === 'off' || m.t === 'out')) { this.off.add(m.i); return; } // friends setting off for the other map are not lost
-      if (m.t === 'p' && (m.i === this.meet || (Net.on && !Net.isHost && m.i === Net.hostId))) { const to = Maps.of(m.s); if (to && to !== id) { Maps.hop(to, m.s); return; } if (m.s && m.s.mv) m = { ...m, s: { ...m.s, vb: 0 } }; } // on the way here from the other page, whose build number says nothing about this one
+      if (m.t === 'p' && (m.i === this.meet || (Net.on && !Net.isHost && m.i === Net.hostId))) { const to = Maps.of(m.s); if (to && to !== id) { Maps.hop(to, m.s); return; } if (m.s && m.s.mv) m = { ...m, s: { ...m.s, vb: 0, vr: '' } }; } // on the way here from the other page, whose build number says nothing about this one
       if (m.t === 'hi' && Maps.back) { Maps.note(null); if (m.code !== Maps.back) setTimeout(() => UI.toast('The old room closed. Here is a new number'), 0); Maps.back = null; } on.call(this, m, first);
     };
     Fresh.go = l => { if (!Maps.bye) fg(l); }; if (me.dir) Vers.url = function (dir, q = '') { return dir ? UP + dir + '/' + q : vu.call(this, dir, q); }; // the old versions' folders sit beside this one
