@@ -4,7 +4,7 @@ for (const k in KSTEP) delete KSTEP[k]; // no bow challenges
 GUNS.cane = { name: 'Candy Cane', up: 'Candy Cane', cls: 'throw', kd: 'cane', mag: 1, res: 0, dmg: 0, rpm: 60, sp: 1, rec: 1, rl: 1, zoom: 1, mv: 1, s: [1, 1, 1] };
 // w: wonder weapons (about one spin in five gives one, and never more than nine spins without), g: everything else
 const MBOX = { out: ['rivet', 'hustle', 'berim'], one: .15, most: 9,
-  won: id => !!GUNS[id] && !!(GUNS[id].wonder || GUNS[id].bow || id === 'foghorn' || id === 'sussurro'),
+  won: id => !!GUNS[id] && !!(GUNS[id].wonder || GUNS[id].bow || id === 'foghorn' || id === 'sussurro' || id === 'wrapper'),
   all() { return Object.keys(GUNS).filter(k => !this.out.includes(k)); },
   has(id) { const P = G.P, k = GUNS[id].kd; return id === 'reaper' ? !!P.bird : id === 'cane' ? !!P.cane : k ? P.boomK === k && P.boomN >= 3 : P.guns.some(w => w.id === id); },
   pick() { const P = G.P, A = this.all().filter(k => !this.has(k)), W = A.filter(k => this.won(k)), O = A.filter(k => !this.won(k)); P.noW = (P.noW || 0) + 1; const w = W.length && (!O.length || P.luck || P.noW > this.most || Math.random() < this.one); if (w) P.noW = 0; return pick(w ? W : O); } };

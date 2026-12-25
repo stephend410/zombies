@@ -54,7 +54,9 @@ const DG7 = {
   // how far it stands in the ground
   low(b) { const S = b.bs, t = b.bt, D = DGF.deep, k = DGF.sink; if (S < 3) return D; if (S === 3) { const u = clamp(t / .38, 0, 1); return lerp(D, k - .55 * Math.sin(clamp((t - .2) / .5, 0, 1) * Math.PI), 1 - (1 - u) * (1 - u)); } if (S === 8) return lerp(k, D, smooth(.15, 1.2, t)); if (S === 10) return k + .12 * smooth(0, 1.4, t); return k; },
   tick(dt) {
-    const P = G.P, b = this.b; if (this.wr) { this.wr.t += dt; if (this.wr.t > 16) this.wr = null; } for (const q of this.tr) q.t += dt; if (this.tr.length && this.tr[0].t > 3.4) this.tr.shift(); if (!this.s || !b) return; this.t += dt; const me = !P.down && !P.dead && !G.over;
+    const P = G.P, b = this.b;
+    // nor in what is left of it
+    if (this.wr && this.wr.t < 11 && !P.dead) { const w = this.wr, dx = P.x - w.x, dz = P.z - w.z, d = hypot(dx, dz), R = DGF.R - .1; if (d < R && P.y < World.H(w.x, w.z) + 2) { const k = lerp(d, R, Math.min(1, dt * 8)), p = { x: w.x + (d > .05 ? dx / d : 1) * k, z: w.z + (d > .05 ? dz / d : 0) * k }; World.push(p, .36, P.y); P.x = p.x; P.z = p.z; } } if (this.wr) { this.wr.t += dt; if (this.wr.t > 16) this.wr = null; } for (const q of this.tr) q.t += dt; if (this.tr.length && this.tr[0].t > 3.4) this.tr.shift(); if (!this.s || !b) return; this.t += dt; const me = !P.down && !P.dead && !G.over;
     // the ring that runs out from where it slams: jump it
     for (const q of this.rings) { q.r += dt * 9.5; if (!q.hit && me && !(P.inv > 0)) { const d = hypot(P.x - q.x, P.z - q.z); if (d < q.r + .3 && d > q.r - dt * 9.5 - .3 && P.y < World.H(P.x, P.z) + .32) { q.hit = 1; G.hurt(DGF.dmg.ring, q.x, q.z, DGID); } } const n = Math.min(22, 6 + q.r * 1.7 | 0); for (let i = 0; i < n; i++) { const a = rnd(TAU), x = q.x + Math.cos(a) * q.r, z = q.z + Math.sin(a) * q.r; G.parts.push({ k: 2, x, y: World.H(x, z) + .1, z, s: rnd(.16, .30), gs: 1.3, c: [.62, .35, .20], a: .62, t: 0, l: rnd(.4, .7), vx: Math.cos(a) * 2.4, vy: rnd(1.2, 3.6), vz: Math.sin(a) * 2.4, g: 6 }); } } this.rings = this.rings.filter(q => q.r < 14);
     // nobody stands inside it

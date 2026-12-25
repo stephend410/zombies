@@ -1,4 +1,5 @@
 // Puts the place together while the game loads: signs, the ground, the landmarks.
+const PICS = []; // [name, width, height, paint(g, w, h, fit)]
 function buildSigns(mk) {
   const cv = mk(1024, 1024), g = cv.getContext('2d'), U = 1024 / 255, out = {}; g.fillStyle = '#1a1b1e'; g.fillRect(0, 0, 1024, 1024); let X = 1, Y = 1, RH = 0;
   const fit = (t, x, y, s, max, f, w = '800 ') => { g.font = w + s + 'px ' + f; const m = g.measureText(t).width; if (m > max) { s *= max / m; g.font = w + s + 'px ' + f; } g.fillText(t, x, y); };
@@ -13,6 +14,7 @@ function buildSigns(mk) {
   for (const id in GUNS) if (GUNS[id].cost) add('wall_' + id, 52, 11, (w, h) => { g.fillStyle = '#14171b'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9edf0'; g.textAlign = 'left'; fit(GUNS[id].name.toUpperCase(), w * .05, h * .55, h * .78, w * .60, FONT_D); g.textAlign = 'right'; g.fillStyle = '#ffb347'; fit(String(GUNS[id].cost), w * .95, h * .55, h * .78, w * .28, FONT_D); });
   add('disc', 20, 20, (w, h) => { g.fillStyle = '#15181c'; g.fillRect(0, 0, w, h); });
   add('flag', 60, 34, (w, h) => { const q = h / 13; for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#d9d8d2' : '#9e1b2b'; g.fillRect(0, i * q, w, q + 1); } g.fillStyle = '#1f2c55'; g.fillRect(0, 0, w * .4, q * 7); g.fillStyle = '#e6e6e0'; for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) { const X = w * .4 * ((c * 2 + (r % 2 ? 2 : 1)) / 12), Y = q * 7 * (r + 1) / 10; g.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU - Math.PI / 2, l = k % 2 ? q * .13 : q * .33; g.lineTo(X + Math.cos(a) * l, Y + Math.sin(a) * l); } g.fill(); } });
+  for (const [n, w, h, f] of PICS) add(n, w, h, (a, b) => f(g, a, b, fit)); // words that other files bring along
   World.signs = out; World.signY = Y + RH; return cv;
 }
 // ---- the ground: one skin over the height table, fine near you and coarse further off, then hills nobody walks on
