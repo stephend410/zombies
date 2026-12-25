@@ -1,12 +1,14 @@
+globalThis.Z_ACCT = 0;
 // ZOMBIES: the player's account. A username, a password, a name friends see, experience and levels. No email, no Google, nothing else.
 // The password never leaves this device as it was typed: it is scrambled here first (PBKDF2, 600,000 rounds), and scrambled again with its own salt on the server.
 const Acc = {
-  KEY: 'zombies_acct', base: String(globalThis.FAVELA_LOBBY || (globalThis.location ? location.origin : '')).replace(/^ws/, 'http'), me: null, tok: '', off: 0, on: [], fetch: (...a) => fetch(...a),
-  load() { try { const d = JSON.parse(localStorage.getItem(this.KEY) || 'null'); this.me = d && d.tok && d.me && typeof d.me.u === 'string' ? d.me : null; this.tok = this.me ? d.tok : ''; } catch (e) { this.me = null; this.tok = ''; } return this.me; },
+  // put.mjs with ACCT=0 closes log in: no badge, no account pages, every gum open at its first level
+  open: globalThis.Z_ACCT !== 0, KEY: 'zombies_acct', base: String(globalThis.FAVELA_LOBBY || (globalThis.location ? location.origin : '')).replace(/^ws/, 'http'), me: null, tok: '', off: 0, on: [], fetch: (...a) => fetch(...a),
+  load() { try { const d = JSON.parse(localStorage.getItem(this.KEY) || 'null'); this.me = this.open && d && d.tok && d.me && typeof d.me.u === 'string' ? d.me : null; this.tok = this.me ? d.tok : ''; } catch (e) { this.me = null; this.tok = ''; } return this.me; },
   keep() { try { if (this.me && this.tok) localStorage.setItem(this.KEY, JSON.stringify({ tok: this.tok, me: this.me })); else localStorage.removeItem(this.KEY); } catch (e) { } for (const f of this.on) try { f(); } catch (e) { } },
   take(r) { if (r.tok) this.tok = r.tok; if (r.me) this.me = r.me; this.keep(); return r; },
   // guests are level 1 for as long as they play, and nothing is kept
-  xp() { return this.me ? this.me.xp | 0 : 0; }, lv() { return LEVELS.levelOf(this.xp()); }, tiers() { return LEVELS.tiers(this.lv().n); }, gold() { return !!this.me && this.lv().n >= LEVELS.MAX; },
+  xp() { return this.me ? this.me.xp | 0 : 0; }, lv() { return LEVELS.levelOf(this.xp()); }, tiers() { return !this.open ? Object.fromEntries(Object.keys(LEVELS.GUM).map(k => [k, 1])) : LEVELS.tiers(this.lv().n); }, gold() { return !!this.me && this.lv().n >= LEVELS.MAX; },
   clean: s => String(s || '').trim().toLowerCase(),
   badUser: u => u.length < 3 ? 'Usernames need at least 3 letters or numbers' : u.length > 16 ? 'Usernames can be 16 long at most' : /^[a-z0-9_]+$/.test(u) ? '' : 'Only letters, numbers and _ in a username',
   EASY: ['password', 'passwort', '123456', '1234567', '12345678', '123456789', 'qwerty', 'qwerty123', '111111', '000000', 'abc123', 'zombies', 'letmein', 'iloveyou', 'password1'],
