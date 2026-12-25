@@ -20,7 +20,7 @@ void main(){
   vec2 w=texture(uN,vec2(x*.13+seed*3.1,v*.26-t*.42)).rg-.5; float X=x+w.x*1.15*smoothstep(0.,.7,v);
   float a=texture(uN,vec2(X*.20+seed*5.7,v*.30-t*.62)).b, b=texture(uN,vec2(X*.46-seed*2.3,v*.62-t*1.05)).a, e=texture(uN,vec2(X*.95+seed,v*1.25-t*1.6)).b; float z=clamp((a*.52+b*.31+e*.17-.5)*1.45+.5,0.,1.);
   float r=length(vec2(X*(1.12+v*2.3),(v-.10)*(v<.10?5.5:.66))); float g=1.-9.*pow(max(0.,r-z*(.22+v*1.32-v*v*.62)-.085),1.25); g=clamp(g,0.,1.)*smoothstep(1.,.80,abs(q.x))*smoothstep(1.,.86,v);
-  float T=clamp(z*g*1.55*(1.-pow(max(v,0.)*.98,3.5))*c.z,0.,1.35); float f=smoothstep(.05,.42,T); if(f<.008) discard; float root=smoothstep(.27,.02,v);
+  float T=clamp(z*g*1.55*(1.-pow(v*.98,3.5))*c.z,0.,1.35); float f=smoothstep(.05,.42,T); if(f<.008) discard; float root=smoothstep(.27,.02,v);
   T*=.86; vec3 l=vec3(1.32*T,.90*T*T*T+.06*T,.40*pow(T,6.)); l=min(l*1.12,vec3(1.,.84,.50)); l*=mix(1.,.30,root); l+=vec3(.015,.05,.24)*root*g*smoothstep(.1,.6,abs(x));
   f*=c.a*mix(1.,.6,root); o=vec4(l*f,f*(.50-.12*min(T,1.))); return; }
  if(k==1){ float r=length(q),a=pow(max(0.,1.-r),1.6)*c.a; if(a<.004) discard; o=vec4(c.rgb*a*2.4,0.); return; }
