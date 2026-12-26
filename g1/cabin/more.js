@@ -7,11 +7,13 @@ Object.assign(G, {
   },
   reseed(n) { if (this.seed === n) return; this.seed = n; const h = this.have, b = this.built; const host = Net.isHost; Net.isHost = false; this.setup(); Net.isHost = host; this.have = h; this.built = b; },
   // ---- the box ----
-  spinBox(c) { const P = this.P; c.n++; c.t = 0; c.mine = 1; c.by = ''; const all = this.boxFresh(Object.keys(GUNS).filter(k => k !== 'rivet' && k !== 'gold50' && !P.guns.some(w => w.id === k) && (k !== 'macaw' || this.built.macaw))); // Snowball Launcher goes in the box once someone has built it, with the same chance as every other gun
-    if (c.n >= c.max && !P.luck) { c.id = 'bye'; this.pay0(950); } else { c.id = pick(P.luck ? all.filter(k => GUNS[k].box) : all); { const B = all.filter(k => GUNS[k].bow); if (B.length > 3) { P.noBow = (P.noBow || 0) + 1; if (!GUNS[c.id].bow && (P.noBow > 9 || Math.random() < .06)) c.id = pick(B); if (GUNS[c.id].bow) P.noBow = 0; } } /* no bow yet: a little likelier, and never more than ten tries without one */ P.luck = 0; P.gum.luck = 0; this.boxGave(c.id); } Net.ev('spin', c.id); Snd.play('crate', c.s.x, c.s.z); Snd.play('boxtune', c.s.x, c.s.z); },
+  spinBox(c) { const P = this.P; c.n++; c.t = 0; c.mine = 1; c.by = ''; const all = this.boxFresh(Object.keys(GUNS).filter(k => k !== 'rivet' && k !== 'gold50' && !this.boxOwn(k) && (k !== 'macaw' || this.built.macaw))); // Snowball Launcher goes in the box once someone has built it, with the same chance as every other gun
+    if (c.n >= c.max && !P.luck) { c.id = 'bye'; this.pay0(950); } else { { const L = P.luck ? all.filter(k => GUNS[k].box) : all; c.id = pick(L.length ? L : all.length ? all : Object.keys(GUNS).filter(k => !GUNS[k].kd)); } { const B = all.filter(k => GUNS[k].bow); if (B.length > 3) { P.noBow = (P.noBow || 0) + 1; if (!GUNS[c.id].bow && (P.noBow > 9 || Math.random() < .06)) c.id = pick(B); if (GUNS[c.id].bow) P.noBow = 0; } } /* no bow yet: a little likelier, and never more than ten tries without one */ P.luck = 0; P.gum.luck = 0; this.boxGave(c.id); } Net.ev('spin', c.id); Snd.play('crate', c.s.x, c.s.z); Snd.play('boxtune', c.s.x, c.s.z); },
   // what the last eight spins offered you waits its turn, as long as enough else is left
   boxFresh(L) { const O = this.P.bxL || [], F = L.filter(k => !O.includes(k)); return F.length > 4 ? F : L; },
   boxGave(id) { if (id === 'bye' || !id) return; const O = this.P.bxL = this.P.bxL || []; O.push(id); if (O.length > 8) O.shift(); },
+  // a gun you hold, plain or upgraded, never comes out of the box. A map adds what waits for you somewhere else (a bow on its podium)
+  boxOwn(k) { return this.P.guns.some(w => w.id === k) || !!(this.P.kiln && this.P.kiln.id === k) || (this.boxElse ? !!this.boxElse(k) : false); },
   // someone else hit the box: the same spin, the same gun, on your screen too
   boxSeen(id, who) { const c = this.crates[0]; if (!c || c.bye || (id !== 'bye' && !GUNS[id])) return; c.n++; c.t = 0; c.mine = 0; c.id = id; c.by = who; Snd.play('crate', c.s.x, c.s.z); Snd.play('boxtune', c.s.x, c.s.z); },
   pay0(n) { const P = this.P; P.pts += n; this.pops.push({ v: n, t: 0, x: 0 }); },
