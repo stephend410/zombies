@@ -2,6 +2,9 @@
 // a place counts as open if a round thing .80 m across fits there (2.12: it was 1.2 m, and corners with one way in were shut too. Whatever looks open has to be open; nook: 1 shuts them again). What is left has soft edges all round, and everybody (you, the dead, the helpers) slides along them. Worked out from the furniture list when the game starts, so furniture can be moved freely.
 const CLR = {
   S: 8, R: .40, nook: 0, X0: -46, Z0: -5, X1: 40, Z1: 34, F: [null, null], on: 1, // squares to a metre, how much room it takes, and where it applies
+  // 2.14: a few corners where somebody fits but .80 m doesn't: there .66 is enough. [x0, z0, x1, z1, upstairs]
+  LOOSE: [[8.9, 27.6, 11, 29.7, 0], [-17, 29, -14.6, 30.9, 0], [27.2, 16.2, 29.4, 20.6, 0], [29.2, 19, 30.8, 20.6, 0], [31.2, 11.6, 32.8, 17.2, 0], [9.2, 6.6, 10.8, 8.9, 0], [-44.6, 8.4, -43.2, 11.6, 0], [11.8, 18.6, 13.4, 20.1, 0], [22.6, 30, 24.2, 32.6, 0], [-11, 16.8, -9.6, 18.2, 1], [-14.2, 5.6, -12.2, 6.9, 1], [13.5, 8.4, 14.9, 9.9, 1]],
+  tight(lv, k) { const x = this.X0 + (k % this.w + .5) / this.S, z = this.Z0 + ((k / this.w | 0) + .5) / this.S; return this.LOOSE.some(q => q[4] === lv && x > q[0] && x < q[2] && z > q[1] && z < q[3]); },
   small(o) { return o.h <= 1.15 && !o.keep && (o.t === 'c' ? o.r : Math.max(o.hx, o.hz)) <= .37; }, // anything you could kick aside stops nobody
   make(lv) {
     const S = this.S, w = this.w = (this.X1 - this.X0) * S, h = this.h = (this.Z1 - this.Z0) * S, B = new Uint8Array(w * h), W = World, X0 = this.X0, Z0 = this.Z0;
@@ -11,7 +14,7 @@ const CLR = {
     for (const r of W.rails) { if (r[5] !== undefined) continue; /* a hole in the railing, boarded or not: the boards stop you, not the soft edge */ const up = r[4] !== 'c' && r[4] > 4; if (r[4] === 'c' || up === !!lv) box(Math.min(r[0], r[2]) - .07, Math.min(r[1], r[3]) - .07, Math.max(r[0], r[2]) + .07, Math.max(r[1], r[3]) + .07); }
     const V = B.slice(); // walls and rails, before the furniture
     for (const o of lv ? UPS : W.solids) { if (this.small(o) || o.h <= .30) continue; const q = o.t === 'c' ? o.r : hypot(o.hx, o.hz); box(o.x - q - .1, o.z - q - .1, o.x + q + .1, o.z + q + .1, (x, z) => W.oD(o, x, z)[0] < .03); }
-    const D = this.far(B, w, h), C = new Uint8Array(w * h), R = this.R; for (let k = 0; k < C.length; k++) C[k] = D[k] > R ? 1 : 0; this.B ||= []; this.B[lv] = B;
+    const D = this.far(B, w, h), C = new Uint8Array(w * h), R = this.R; for (let k = 0; k < C.length; k++) C[k] = D[k] > R || D[k] > .33 && this.tight(lv ? 1 : 0, k) ? 1 : 0; this.B ||= []; this.B[lv] = B;
     // nooks with one way in go too, and what is left of their mouths is a shallow dip you roll over. A passage with two ends stays
     const Q = 1.0, Z = new Uint8Array(w * h); for (let k = 0; k < Z.length; k++) Z[k] = D[k] > Q ? 1 : 0; const O = this.far(Z, w, h), T = new Int32Array(w * h), st = [], N = [1, -1, w, -w]; let id = 0; const HS = k => { const a = W.area[W.ci(X0 + (k % w + .5) / S, Z0 + ((k / w | 0) + .5) / S)]; return a > 0 && a < 9; }; if (this.nook) for (let k = 0; k < C.length; k++) { if (!C[k] || T[k] || O[k] <= Q - R + .15 || !lv && !HS(k)) continue; id++; const L = [k], M = []; T[k] = id; for (let e = 0; e < L.length; e++) for (const n of N) { const m = L[e] + n; if (!C[m] || T[m] === id) continue; T[m] = id; if (O[m] <= Q - R + .15) M.push(m); else L.push(m); }
       // how many mouths: groups of squares, at the edge of this nook, that touch the open floor
