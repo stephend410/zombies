@@ -55,3 +55,4 @@ const LSUN = { on: 0, k: 0, told: 0, fresh() { this.k = 0; this.told = 0; if (th
 if (typeof PLIST !== 'undefined') PLIST.groups = function () { const L = [], P = G.P, add = (t, fin, rows) => L.push({ t, fin, rows, n: rows.filter(r => r[0]).length }), c = G.crates[0];
   add('Perks', 'You have them all', Object.keys(SOUPS).map(k => { const q = LP.L.find(q => q.id === k); return [!!P.soups[k], SOUPS[k].name, P.soups[k] ? 'Yours' : q ? q.land ? World.placeAt(q.x, q.z) : 'Coming down now' : 'Not landed yet']; }));
   add('On the ground', '', [[false, 'Weapon Upgrade', AREAS[0]], [false, 'Supply Box', c && c.s ? World.placeAt(c.s.x, c.s.z) : ''], [false, 'Rover escape', G.out ? 'Running now' : 'After round ' + Math.max(10, Math.ceil(G.round / 5) * 5)]]); return L; };
+G.grav = LGRAV; // a tad less than on Earth

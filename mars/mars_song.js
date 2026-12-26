@@ -2,7 +2,22 @@
 Object.assign(Mus.LEN, { menu: 48, low: 48, high: 48 });
 { const GONE = { boss: 1, boss1: 1, boss2: 1, enfin: 1, club: 1 }, need = Mus.need, t0 = Mus.tick; Mus.need = function (n) { if (!GONE[n]) need.call(this, n); };
   Mus.boss = function (l = 0) { this.bigL = l < 0 ? 0 : 1; }; Mus.enf = function () { }; Mus.clubAt = () => null;
-  Mus.tick = function (dt) { const b = G.bossMus; if (b) G.bossMus = 0; const on = G.mode !== 'menu' && !G.over; if (!on) this.bigL = 0; try { if (LSong.on) this.duck = Math.max(this.duck || 0, .3); t0.call(this, dt); } finally { if (b) G.bossMus = b; } this.big = damp(this.big || 0, on && (b || this.bigL || G.zs.some(z => z.b)) ? 1 : 0, 1, dt); if (this.big > .02) this.hot = Math.max(this.hot, .95 * this.big); LSong.tick(dt); }; }
+  Mus.tick = function (dt) { const b = G.bossMus; if (b) G.bossMus = 0; const on = G.mode !== 'menu' && !G.over; if (!on) this.bigL = 0; try { if (LSong.on) this.duck = Math.max(this.duck || 0, .3); this.bs = Drive.r; /* the round music steps aside for the boss */ t0.call(this, dt); } finally { if (b) G.bossMus = b; } this.big = damp(this.big || 0, on && (b || this.bigL || G.zs.some(z => z.b)) ? 1 : 0, 1, dt); if (this.big > .02) this.hot = Math.max(this.hot, .95 * this.big); LSong.tick(dt); Drive.tick(dt, on, on && typeof DG7 !== 'undefined' && DG7.s === 1 ? 1 : 0); }; }
+// The two layers that make it intense. peak: a dirty bass, double drums and a choir that come in on top of the round music, on the same bar, when they are all over you or you are nearly dead. rage: the boss has a piece of his own, faster, and everything else makes room for it
+const Drive = { buf: {}, ld: {}, src: {}, g: {}, LEN: { peak: 48, rage: 64 * 60 / 140 }, t0: 0, p: 0, r: 0,
+  async fetch(n) { if (this.ld[n] || !Mus.ac) return; this.ld[n] = 1; try { const r = await fetch(musAt(n)); if (!r.ok) throw Error(r.status); const b = await r.arrayBuffer(); this.buf[n] = await new Promise((ok, no) => { const p = Mus.ac.decodeAudioData(b, ok, no); p && p.catch && p.catch(no); }); } catch (e) { this.err = n + ': ' + String(e && e.message || e); } },
+  play(n, off) { const a = Mus.ac, s = a.createBufferSource(), g = a.createGain(), t = a.currentTime + .03; s.buffer = this.buf[n]; s.loop = true; s.loopStart = .55; s.loopEnd = .55 + this.LEN[n]; g.gain.value = 0; s.connect(g); g.connect(Mus.out); s.start(t, .55 + (off ? Math.max(0, t - this.t0) % this.LEN[n] : 0)); this.src[n] = s; this.g[n] = g; },
+  stop(n) { if (this.src[n]) try { this.src[n].stop(); } catch (e) { } this.src[n] = null; },
+  // how bad it is, 0 to 1: how many are close, more so in later rounds, and your own last bit of health
+  heat() { const P = G.P; if (!P || P.down || P.dead) return 0; let n = 0; for (const z of G.zs) if (!z.dead && z.st !== 6) n += z.b ? 5 * clamp(1.6 - hypot(z.x - P.x, z.z - P.z) / 30, 0, 1) : clamp(1.5 - hypot(z.x - P.x, z.z - P.z) / 14, 0, 1); return clamp((n - 2.5) / (G.round > 9 ? 4 : 5.5) + (P.hp < 55 && n > 1 ? .5 : 0), 0, 1); },
+  tick(dt, on, boss) {
+    if (!Mus.live) return; if (!on) { this.p = this.r = 0; } const h = on && !boss ? this.heat() : 0; this.p = damp(this.p, h, h > this.p ? 1.1 : .22, dt); this.r = damp(this.r, boss, boss ? 1.6 : .8, dt); if (on && G.round > 0) this.fetch('peak'); if (boss) this.fetch('rage');
+    const v = (Mus.duck > 0 ? LSong.on ? .12 : .4 : 1) * (G.mode === 'pause' ? .4 : 1), W = { peak: smooth(.25, .85, this.p) * .72 * v, rage: this.r * .92 * v };
+    if (this.buf.peak && !this.src.peak && W.peak > .01 && Mus.src.low) this.play('peak', 1); if (this.buf.rage && !this.src.rage && boss) this.play('rage');
+    for (const n of ['peak', 'rage']) if (this.src[n]) { const g = this.g[n].gain; g.value = damp(g.value, W[n], 2.4, dt); if (g.value < .003 && W[n] < .003) this.stop(n); }
+    if (!boss && this.r < .01 && !this.src.rage && this.buf.rage) { this.buf.rage = null; this.ld.rage = 0; } // nobody needs it any more
+  } };
+{ const l0 = Mus.loop; Mus.loop = function (n, off, when) { if (n === 'low') Drive.t0 = when || this.ac.currentTime; return l0.call(this, n, off, when); }; } // the bar everything is counted from
 // The song. It is only fetched when somebody has a sniper in hand, so nobody waits for it at the start
 const LSong = { on: 0, t: 0, LEN: 88.7, buf: null, src: null, g: null,
   async fetch() { if (this.buf || this.ld || !Mus.ac) return; this.ld = 1; try { const r = await fetch(musAt('sun')); if (!r.ok) throw Error(r.status); const b = await r.arrayBuffer(); this.buf = await new Promise((ok, no) => { const p = Mus.ac.decodeAudioData(b, ok, no); p && p.catch && p.catch(no); }); } catch (e) { this.err = String(e && e.message || e); this.ld = 0; } },
