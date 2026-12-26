@@ -12,7 +12,7 @@ const COOL = {
   // how many pictures a second this moment is worth. 0: as before
   want() { if (UI.ios() || G.mode !== 'menu' && !this.cold()) return 60; const s = (this.now() - this.act) / 1000; if (s < 4) return 60; if (this.cold()) return s < 20 ? 30 : 20; return Net.on || document.hasFocus && document.hasFocus() || s < 20 ? 30 : 20; },
   // the screen's own speed: the quickest quarter of the last forty turns, so a slow stretch doesn't fool it
-  rate(t) { const g = t - this.t; this.t = t; if (!(g > 2 && g < 60)) return; const L = this.gaps; L.push(g); if (L.length < 40) return; L.sort((a, b) => a - b); this.hz = 1000 / L[10]; L.length = 0; },
+  rate(t) { const g = t - this.t; this.t = t; if (!(g > 2 && g < 60)) return; const L = this.gaps; L.push(g); if (L.length < 40) return; L.sort((a, b) => a - b); this.hz = 1000 / L[10]; PAD.screen(this.hz); L.length = 0; },
   every(w) { return Math.max(1, Math.floor(this.hz / w + .1)); }, // whole steps only, so the pace stays even: 120 -> 60, 144 -> 72, 75 and 90 stay
   // ---- sound in half the room ---------------------------------------------------------------------------------
   // a long recording as whole numbers. The piece that is about to play is unpacked on the spot, and pieces used often are kept
