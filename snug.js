@@ -47,7 +47,7 @@ SNUG.nan = L => { let n = 0; for (const m of L) { const p = m.p, I = m.i, o = []
     [-22.52, -9.82, -22, -6.12, -1, 4.1], [-22.62, -9.9, -22, -6.04, 4.08, 4.42], [-22.45, -11.36, -22, -9.24, 4.42, 4.64], [-22.45, -19.76, -22, -17.64, 4.8, 5.02], // what sticks out of the house along the Mosaic Steps
     [-32.92, -29.8, -32.2, -29.08, 4.9, 6.4], ...[[-30.9, -32.7], [-27.2, -32.6]].map(([x, z]) => [x - .42, z - .42, x + .42, z + .42, 8.3, 9.6]), ...[[-36.46, -24.85], [-37.59, -23.98], [-38.32, -26.22], [-25.35, -24.9]].map(([x, z]) => [x - .24, z - .24, x + .24, z + .24, 8.3, 9.35]), // the gold cat's stand by the hall's doors, his two chairs on the balcony, the chairs at the card table and the money
     [-22.32, -36.2, -21.56, -35.83, 4.9, 8.5], [-22.32, -36, -21.56, -31, 8.4, 14.2], [-31.1, -31.1, -30.72, -29.86, 8.3, 12, .2], [-27.28, -31.1, -26.9, -29.86, 8.3, 12, .2], // frames: the hall's side door, the way out to the balcony
-    [-24.1, -29, -23.96, -24, 4.9, 8.4, .2], [-12.8, -15.05, -7.1, -14.95, 4.9, 8.4, .2], // the sides of the stairs, down low where the rail let you step through its bars
+    [-24.1, -29, -23.96, -24, 4.9, 8.4, .2], [-11.8, -15.05, -7.1, -14.95, 4.9, 8.4, .2], // the sides of the stairs, down low where the rail let you step through its bars
     ...BH.DO.flatMap(([a, b]) => [[a, -21.4, a + .34, -21.05, 8.3, 12.3, .14], [b - .34, -21.4, b, -21.05, 8.3, 12.3, .14]]), // the curtains in the terrace arches
     [-21, -25.95, -20.6, -24.2, 5.4, 7.5, .2], // the gun on the wall of the covered way
     [-21, -8.7, -20.0, -8, 4.9, 13.5]]; // the corner behind the plants, where you got wedged

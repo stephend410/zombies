@@ -1,7 +1,7 @@
 // Brazil: the flag over terraces and rails, green and yellow lines across the streets, a flag painted on the road, a football corner, and the great kapok tree in the middle of the Mosaic Steps with the jungle that came with it.
 // The flag is drawn by the main shader from its own rules (engine.js, brf), so it is sharp from any distance and always reads the right way round, from both sides.
 const BRC = { grn: [.035, .30, .10], yel: [.62, .44, .035], blu: [.03, .08, .34], wht: [.52, .51, .47], pole: [.30, .21, .13], bark: [.215, .175, .130], barkD: [.105, .085, .064], moss: [.095, .235, .050], lf: [[.045, .150, .040], [.060, .190, .045], [.085, .225, .050], [.035, .115, .040], [.120, .240, .055]], vine: [.075, .120, .040] };
-const BRZ = { T: [-32, -16], R: 1.95, n: 0, gl: .10, lines: [], flags: 0,
+const BRZ = { T: [-32, -12.4], R: 1.95, n: 0, gl: .10, lines: [], flags: 0,
   // o: the left top corner's middle; (ux, uz) points to the right for somebody looking at its front; w wide, h high. hang 0 = painted or nailed flat, 1 = free at the bottom
   flag(m, o, ux, uz, w, h, seed, hang = 1, wave = 1, dirt = .16) {
     const lo = Mesh.low, nu = lo ? 2 : w < 1 ? 5 : w > 2.1 ? 14 : 10, nv = lo ? 1 : w < 1 ? 3 : w > 2.1 ? 8 : 6, R = seeded(seed | 0), p1 = R() * 9, p2 = R() * 9, f1 = 5 + R() * 3, ph = 20 + R() * 180 | 0, V = [], g = (u, v) => { const x = (u - .5) * w, k = (.35 + .65 * v) * wave * w * .035; return [x * (1 - .035 * v * wave), v * h + (hang ? .035 * h * 4 * Math.abs(((u * 3) % 1) - .5) * (1 - v) * wave * .5 : 0), .03 + k * (1 + Math.sin(u * f1 + p1 + v * .8) * .8 + Math.sin(u * f1 * 2.1 + p2 - v * 1.7) * .4)]; };
