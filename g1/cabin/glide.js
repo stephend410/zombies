@@ -1,0 +1,6 @@
+World.kick = o => (o.h <= 1.1 && (o.t === 'c' ? o.r : o.t === 's' ? 9 : Math.max(o.hx, o.hz)) <= .30 && !o.keep);
+const trem = n => { const t = performance.now() / 1000; return Math.sin(t * 71 + n * 2.1) * .62 + Math.sin(t * 113 + n * 4.7) * .38; };
+// ================================ the box's light ================================
+// the light over the present belongs in the sky: it starts above the roof, or above the trees outside, never in a room. [x, z, how high it starts]
+const BOXSKY = [[-7.45, 25.75, 13.4], [20.2, 24.95, 15.6], [13, 45, 9], [36.6, 45, 9], [12.7, 4.1, 11.5], [-16.4, -26, 10], [28.6, -34, 10]];
+View.boxBeam = function (x, y, z, t) { const top = BOXSKY.find(q => hypot(q[0] - x, q[1] - z) < 1); y = top ? top[2] : y + 12; const R = this.R, e = this.cam.eye, d = hypot(x - e[0], z - e[2]), w = clamp(d * .0062, .10, .62), k = (.92 + .08 * Math.sin(t * 1.7)) * smooth(1.5, 9, d) + .25; /* thin layers, each one starting a little higher: it fades in from below with no hard end and no steps */ for (let i = 0; i < 12; i++) { const o = i * i * .17 + i * .5, h = 140 - o, q = Math.min(1, k) / 12, m = y + o + h / 2; R.part(x, m, z, w * 4.2, 1, .58, .15, .46 * q, 0, h, 0, 1); R.part(x, m, z, w, 1, .86, .50, .80 * q, 0, h, 0, 1); } };
