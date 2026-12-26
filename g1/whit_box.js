@@ -27,7 +27,7 @@ const BX = {
     const n = G.prompt, k = n && n.k === 'crate' && n.take && !this.no0 && !P.sprint, D = In.d.slide && k; if (D) { this.h += dt; if (this.h >= BXK.hold) { this.h = 0; this.nq = 1; this.leave(1); if (P.crouch) P.crouch = false; } } else this.h = 0; if (G.host) this.host(); },
   // what stands in front of you says
   sub(n) { const k = UI.key('slide'), no = 'Hold ' + (k || 'the slide button') + ' to say no', s = n.sub || G.swapSub(this.id); return (s ? s + '. ' : '') + no; },
-  near_(n) { const c = this.c(); if (!n || n.k !== 'crate' || !this.up()) return n; const own = this.who === this.me(), g = GUNS[c.id].name; if (this.ask) return { ...n, txt: 'Taking ' + g, sub: '', take: 0, done: 1 }; if (own || this.free) return { ...n, c, txt: 'Take ' + g, sub: this.no0 ? own ? 'You said no. Still yours if you are quick' : 'You passed. Still there if you want it' : this.sub(own ? n : { sub: '' }), take: 1, done: 0, cost: 0 }; return { ...n, txt: g, sub: this.nm(this.who) + ' gets first pick', done: 1, take: 0 }; },
+  near_(n) { const c = this.c(); if (!n || n.k !== 'crate' || !this.up()) return n; const own = this.who === this.me(), g = GUNS[c.id].name; if (this.ask) return { ...n, txt: 'Taking ' + g, sub: '', take: 0, done: 1 }; if (own || this.free) return { ...n, c, txt: 'Hold to take ' + g, sub: this.no0 ? own ? 'You said no. Still yours if you are quick' : 'You passed. Still there if you want it' : this.sub(own ? n : { sub: '' }), take: 1, done: 0, cost: 0 }; return { ...n, txt: g, sub: this.nm(this.who) + ' gets first pick', done: 1, take: 0 }; },
 };
 { const s0 = G.start, t0 = G.tick, n0 = G.near, a0 = G.act, b0 = G.spinBox, e0 = G.boxSeen, sp = G.spend, hd = Net.handle, pu = Net.push, rc = Net.recv; let spent = 0;
   Object.assign(G, {

@@ -29,6 +29,8 @@ const RCH = {
       const dx = P.x - z.x, dz = P.z - z.z, d = hypot(dx, dz), e = Math.abs(angd(z.yaw, Math.atan2(-dx, -dz)));
       if (z.st === 2) { if (z.rcA && z.hitd) { z.rcA = 0; const r = z.b ? 1.75 : z.crawl ? 1.15 : 1.35, had = d < r + (P.top ? .75 : .5) && Math.abs(P.y - z.y) < (P.top ? 2 : 1.3) && e < 1.75; if (!had && e < 1.2 && this.hit(z, P)) G.strike(P, z); } continue; }
       // nearer than ever before? Then he is still coming
+      // On another level it is his path that counts: a stair can lead him away from you before it leads him to you
+      if (Math.abs(P.y - z.y) > .7 && z.pd < 6e4) { if (!(z.rcQ > 0) || z.pd < z.rcP - 1 || z.pd > z.rcP + 60) { z.rcQ = 1e-6; z.rcP = z.pd; } else z.rcQ += dt; if (z.rcQ < clamp(2 / (z.spd || 1), .8, 2.4)) { z.rcT = 0; z.rcG = null; continue; } } else z.rcQ = 0;
       if (!(z.rcT > 0) || d < z.rcD - .12) { z.rcT = 1e-6; z.rcD = d; } else z.rcT += dt; if (z.rcT < .55) continue; if (!(z.rcS > G.t) || z.rcS - G.t > 1) { z.rcS = G.t + .16 + Math.random() * .06; z.rcV = this.air(z.x, this.eye(z), z.z, P); } const see = z.rcV;
       // his path ends at the edge of the square the thing stands on. The last steps he takes by feel, right up against it
       if (z.rcG) { const G2 = z.rcG, l = hypot(G2[0] - z.x, G2[1] - z.z); if (l < .4 || (z.rcL -= dt) < 0) { z.rcG = null; z.rcT = 1.2; } else { z.gx = (G2[0] - z.x) / l; z.gz = (G2[1] - z.z) / l; z.th = .2; continue; } } else if (see && d > 1.2) { z.gx = dx / d; z.gz = dz / d; z.th = .2; }

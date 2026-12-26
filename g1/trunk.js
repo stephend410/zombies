@@ -103,8 +103,8 @@ function tkMeshes(R) {
     tkCost() { const w = this.P.guns.find(w => w.id === 'patrol'); return w ? (w.up ? TKC.ammo2 : TKC.ammo) : TKC.cost; },
     near() {
       let n = n0.call(this); const P = this.P; if (n && n.k === 'kiln' && n.sub && P.guns[P.cur].id === 'patrol') n = { ...n, sub: n.sub.replace('bigger magazine', 'faster reload') }; if ((n && (n.k === 'revive' || n.k === 'board')) || P.down || P.dead) return n; const d = TK.d(P); if (d > 1.7) return n; const a = TK.off(); if (a > .75 || (n && a > .35)) return n;
-      if (!TK.open) return d < 1.35 ? { k: 'tk', txt: 'Dented trunk', sub: 'Hit it with your knife', done: 1 } : n; if (TK.t < .5) return n; const w = P.guns.find(w => w.id === 'patrol');
-      return { k: 'tk', txt: w ? 'Ammo for ' + this.nameOf(w) : GUNS.patrol.name, sub: w ? '' : 'A strong six-shot revolver', cost: this.tkCost(), act: () => this.tkBuy() };
+      if (!TK.open) return d < 1.35 ? { k: 'tk', txt: 'Dented trunk', sub: 'Hit it with your knife', done: 1 } : n; if (TK.t < .5) return n; const w = P.guns.find(w => w.id === 'patrol'); if (!w && a > .45) return n;
+      return { k: 'tk', swap: w ? 0 : 1, txt: w ? 'Ammo for ' + this.nameOf(w) : GUNS.patrol.name, sub: w ? '' : 'A strong six-shot revolver', cost: this.tkCost(), act: () => this.tkBuy() };
     },
     tkBuy() { const P = this.P, w = P.guns.find(w => w.id === 'patrol'); if (w) { w.res = this.resOf(w); w.mag = this.magOf(w); Snd.play('mag2'); } else { this.give('patrol'); this.msg = { a: GUNS.patrol.name, b: 'Six shots. Make them count', t: 2.6 }; } },
     magOf(w) { return w.id === 'patrol' ? 6 : mg0.call(this, w); }, // six holes, whatever the level: upgrades hit harder and reload faster
