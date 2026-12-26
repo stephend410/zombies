@@ -1,0 +1,20 @@
+// The guns of this train: fifteen one-handed ones, and nothing else hangs on a wall or turns up in a box here.
+// the Tombmaker sits in one hand like all the others
+{ const f0 = View.hn.fitP; View.hn.fitP = (g, ms, id) => { if (id === 'rivet') { g.id2 = 'tomb'; delete g.lh; } return f0(g, ms, id); }; }
+const TRAINGUNS = ['rivet', ...TG.ids];
+const onlyOurs = () => { for (const k of Object.keys(GUNS)) if (!TRAINGUNS.includes(k) && !GUNS[k].kd) Object.defineProperty(GUNS, k, { value: GUNS[k], enumerable: false, configurable: true, writable: true }); }; onlyOurs(); { const s0 = G.start; G.start = function (...a) { onlyOurs(); s0.apply(this, a); }; } // some of core's come in late
+for (const id of Object.keys(BWC)) delete BWC[id]; // no bows on this train
+SPOTS.push({ k: 'wall', id: 'nail', x: -3.3, z: -1 - WL - .06, f: 'n' }, { k: 'wall', id: 'bone', x: -TWD + .06, z: 28, f: 'e' });
+{ const s = { k: 'wall', id: 'judge', x: 28.93, z: .3, f: 'w' }; SPOTS.push(s); TSP.push([s, s.x, s.z]); }
+// a board of old planks with brass hooks, the name burnt into a plate under it
+makeRack = function (id) { const m = new Mesh(), W = [.50, .36, .20], B = TG.C.brass, h = [0, .5, .2, .8]; for (let i = 0; i < 4; i++) m.box(0, .34 - i * .215, .045, 1.42 + (h[i] - .4) * .06, .205, .035, W.map(v => v * (.8 + h[i] * .4)), MAT.wood, .008); for (const x of [-.56, .56]) { m.box(x, .02, .018, .09, .92, .028, W.map(v => v * .7), MAT.wood, .006); for (const y of [.34, .125, -.09, -.305]) m.ball(x, y, .002, .012, B, MAT.metal, 8); }
+  for (const x of [-.20, .18]) { m.lathe(x, -.05, .026, [[0, -.012], [.026, -.010], [.030, 0], [.020, .006]], 14, B, MAT.metal, 'z'); m.rod([x, -.05, .02], [x, -.055, -.085], .009, B, MAT.metal, 8); m.rod([x, -.055, -.085], [x, -.020, -.098], .009, B, MAT.metal, 8); }
+  /* a pale hide tacked up behind the gun: dark iron on it reads from across the car */ m.box(0, .02, .020, 1.12, .60, .012, [.66, .50, .30], MAT.cloth, .005, .03); for (const x of [-.52, .52]) for (const y of [-.24, .28]) m.ball(x, y, .012, .017, B, MAT.metal, 8);
+  signBoard(m, 'wall_' + id, 0, -.60, .02, 0, 1.30, .275, .35, false); for (const s of [-1, 1]) { m.lathe(s * .60, .56, .0, [[.012, 0], [.030, .01], [.034, .05], [.022, .07]], 12, B, MAT.metal, 'y'); m.ball(s * .60, .665, 0, .042, [1, .74, .38], 0, 12, 1); } m.box(0, .50, .03, 1.30, .05, .05, W, MAT.wood, .01); return m; };
+// on the wall they hang half as big again: a pistol is a small thing to see from across a car
+{ const l0 = View.load, s0 = View.scene, b0 = View.boxScene; View.boxScene = function (...a) { for (const k in this.wallO) this.guns[k] = this.wallO[k]; return b0.apply(this, a); }; View.load = function* (R, mk) { yield* l0.call(this, R, mk); this.wallG = {}; for (const w of SPOTS) if (w.k === 'wall') { const lo = SMI.low; let g; SMI.low = 1; try { g = makeGun(w.id); } finally { SMI.low = lo; } const a = new Mesh(), Q = [g.m, g.mag, g.slide]; for (const k in g.parts || {}) if (k !== 'shell' && !Q.includes(g.parts[k])) Q.push(g.parts[k]); for (const q of Q) if (q && q.p) a.add(q, M.trs(M.id(), 0, 0, 0, 0, 0, 0, 1.9)); this.wallG[w.id] = R.mesh(a); } yield 'Hanging up the iron'; };
+  View.scene = function (dt) { const o = {}; if (this.wallG) for (const k in this.wallG) { o[k] = this.guns[k]; this.guns[k] = Object.assign(Object.create(o[k]), { all: this.wallG[k] }); } this.wallO = o; return s0.call(this, dt); }; }
+WG.odds = 0; // the fruit stand did not come West
+{ const v0 = View.viewGun, H = View.pistol.holds, HIP = {}; for (const id of TRAINGUNS) if (H[id]) { HIP[id] = H[id].hip; H[id].side ||= [H[id].hip[0] - .020, H[id].hip[1] - .030, H[id].hip[2] + .055, H[id].hip[3] + .02, H[id].hip[4] + .02, H[id].hip[5] + .21]; }
+  // one hand on the rail: the gun sits lower, closer and a little rolled in. It gets there softly
+  View.viewGun = function (dt, P, w, ...a) { const h = w && H[w.id], k = this.sideK = damp(this.sideK || 0, P.hang ? 1 : 0, 9, dt || .016); if (h && HIP[w.id]) h.hip = k < .01 ? HIP[w.id] : HIP[w.id].map((v, i) => lerp(v, h.side[i], k)); return v0.call(this, dt, P, w, ...a); }; }

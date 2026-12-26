@@ -1,0 +1,19 @@
+// what this map tells the core about itself (core/mapkit.js says what each word means)
+globalThis.MAPSET = {
+  id: 'train', start: { x: 0, z: 9, y: 4.9, d: 1.2 }, net: [-36, -88, 120, 190, 0], ownDoors: 1, van: [0, -400], bar: [3.55, -1.74], door: 'Open the car', gum: 'Gum Bar', gumLight: [.9, .55, .22], noMusic: ['club'], noKeys: ['gum', 'shield'], boxLight: [6, .34, .28, .20],
+  load: { n: 16, x: [0, 100], y: [0, 60], big: 3, slow: [3.5, 4, 7] }, logo: { w: 3.0, line: 2.1, end: 3.2, x: .34, pass: [600, 34] },
+  hud: { left: [], round: (...a) => TRHUD.round(...a), pause: (...a) => TRHUD.pause(...a) },
+  // its own words, by what the core calls them
+  box: 'Strong Box',
+  words: {
+    'FAVELA': 'WANTED', 'Favela': 'Wanted', 'Mystery Box': 'Strong Box', 'The box is moving': 'The strong box is moving on', 'Your next Mystery Box has something special': 'Your next Strong Box has something special',
+    '#1d4a91': '#5a1a10', '#f0b73c': '#f0c15c', '#e8ae2e': '#e2a33a', '#e8ae2e #1': '#e2a33a', '#1f2a33': '#33241a', '2.01': '1.0', 'favela_load': 'favela_load_train',
+    'Pump shotgun for tight alleys': 'Pump shotgun for narrow cars', 'Waking the neighbours': 'Waking the passengers', 'Visitor\u2019s pass': 'One way ticket', 'Sunrise, if you see it': 'Wherever it stops',
+    'It is somewhere else on the Block': 'It is somewhere else on the train', 'Off the Block after round ': 'Off the train after round ', 'Off the Block alive after round ': 'Off the train alive after round ', 'King of the Block': 'King of the Rails',
+    'Original score. It builds as the street fills up': 'Original score. One tune, a band for every place', 'The whole Block is awake. So are the dead.': 'Wrong train. Too late.',
+    'Pick the gun you start with, then fit its sights and parts. Your set-ups also go on guns you buy off the walls or win from the box.': 'Pick the gun you start with, then fit its sights and parts. Your set-ups also go on guns you buy off the walls or win from the box.',
+    'Mixing paint': 'Oiling the wheels', 'Stacking houses': 'Laying the track', 'Filling the tanks': 'Shovelling coal', 'Suiting up': 'Putting on spurs', 'Hanging the lights': 'Lighting the lamps', 'Boarding the windows': 'Coupling the cars', 'Lighting the torch': 'Loading the Tombmaker', 'Plugging in the machines': 'Tuning the piano',
+    'All 3 shield parts. Build it at the shield bench in O Ninho': 'All three parts. Build it on the bench in the saloon car', 'Tap Shield to bring it up front': 'Tap Shield to bring it up front', 'Mystery Bar': 'The bar', 'Mystery Bar: closed for you': 'The bar is closed for you', 'Mystery Bar: free drink': 'The bar: a free one', 'The Mystery Bar gives you one of these': 'The bar in the saloon car gives you one of these', 'The Mystery Bar in Club Jararaca gives you one at random. 3 drinks a round: free, 2,500, 5,000.': 'The bar in the saloon car gives you one at random. 3 a round: free, 2,500, 5,000. The lucky machine in Hard Luck has others.', 'One of your 5. The Mystery Bar pours 3 a round: free, 2,500, 5,000.': 'One of your 5. The bar in the saloon car pours 3 a round: free, 2,500, 5,000.', 'Carnival': 'Payday', 'Your own grenades and rockets hurt you up close, unless you have Blast Proof.': 'Your own blasts sting up close, unless you have Blast Proof.', 'For a few seconds after you fire The Macaw or call the White Reaper, that bird brings you power-ups.': 'A spin of the wheel is 1,500 points. It never gives you one you already have.', 'Every machine needs the power. Going down loses them all.': 'The piano sells one, the wheel in the sleeper the rest. Going down loses them all.',
+    'Setting up the bar': 'Wiping the bar', 'Seat belts': 'Hold on to your hat', 'Blood Moon': 'Red Sundown', 'Street Parade': 'Cattle Drive', 'Last Samba': 'Last Waltz',
+  },
+};

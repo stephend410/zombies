@@ -1,0 +1,30 @@
+// Things to fool around with: bottles that burst, a piano anybody can play, a whistle to pull, friends to shove off the roof.
+Object.assign(BOTL, { M: [], dirty: new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]),
+  mk(R, g) { const m = new Mesh(); for (const b of this.L) if (b.g === g && b.on) TA.bottle(m, b.x, b.y, b.z, b.c, b.h, b.k); const o = this.M[g]; if (o) R.free(o); this.M[g] = m.nv ? R.mesh(m) : null; },
+  draw(R) { const e = View.cam.eye; if (this.dirty.size) { const g = [...this.dirty][0]; this.dirty.delete(g); this.mk(R, g); } if (e[2] < -40 || e[2] > 22) return; for (const m of this.M) if (m) R.draw(m, M.id(), { noshadow: 1 });
+    // glasses that slide along the bar as the car leans, each in its own time, and stop when the train stops
+    if (!this.gl) { const m = new Mesh(); TA.tumbler(m, 0, 0, 0, .5); this.gl = R.mesh(m); this.sl = [-13.2, -11.4, -9.0, -7.5].map((z, i) => ({ z, q: 0, v: 0, i })); }
+    const t = R.time, dt = clamp(t - (this.lt ?? t), 0, .05); this.lt = t; for (const g of this.sl) { const lean = Math.sin(t * .42 + g.i * .35) * .55 * (Train.v / 22) - g.q * .55, pull = Math.abs(lean) > .16 || Math.abs(g.v) > .02 ? lean * 1.5 : 0; g.v = (g.v + pull * dt) * Math.exp(-1.6 * dt); g.q += g.v * dt; R.draw(this.gl, M.trs(M.id(), -3.52, FL + 1.112, g.z + g.q, g.i * 2 + g.q * 1.5, 0, 0), { noshadow: 1 }); } },
+  // the first bottle the bullet meets before it meets the wall
+  ray(e, D, far = 40) { if (e[2] < -48 || e[2] > 30) return -1; let bi = -1, bt = far; this.L.forEach((b, i) => { if (!b.on) return; const x = b.x - e[0], y = b.y + b.h * .45 - e[1], z = b.z - e[2], t = x * D[0] + y * D[1] + z * D[2]; if (t < .3 || t > bt) return; const dx = x - D[0] * t, dy = y - D[1] * t, dz = z - D[2] * t; if (dx * dx + dz * dz < .0064 && Math.abs(dy) < b.h * .55) { bt = t; bi = i; } }); return bi; },
+  pop(L, mine) { let n = 0; for (const i of L) { const b = this.L[i]; if (!b || !b.on) continue; b.on = 0; this.dirty.add(b.g); if (n++ < 6) WST.play('smash_' + (Math.random() * 2 | 0), b.x, b.z, .55 / n, { r: rnd(1.15, 1.5), d: (n - 1) * .04, wet: .15 }); const w = b.y + b.h * .5; for (let k = 0; k < 9; k++) G.parts.push({ k: 1, x: b.x, y: w, z: b.z, s: rnd(.008, .018), c: b.c.map(v => v * 1.1 + .12), a: 1, t: 0, l: rnd(.35, .8), vx: rnd(.4, 3), vy: rnd(-.5, 2.6), vz: rnd(-1.6, 1.6), g: 9, st: .012 }); for (let k = 0; k < 4; k++) G.parts.push({ k: 2, x: b.x + .05, y: w, z: b.z, s: .05, gs: .5, c: b.c.map(v => v * .55 + .05), a: .4, t: 0, l: rnd(.25, .5), vx: rnd(.2, 1), vy: rnd(-.2, .6), vz: rnd(-.5, .5), g: 3 }); } if (mine && n) Net.ev('btl', L); },
+  fill() { this.L.forEach(b => { if (!b.on) { b.on = 1; this.dirty.add(b.g); } }); },
+});
+const FUN = { tune: [0, 2, 1, 3, 0, 2, 3, 1], SC: [1, 1.26, 1.498, 2, 1.682, 1.498, 1.26, 1.122], k: 0, t: 0, whT: -9,
+  key(i, x, z, v) { const c = this.tune[(i >> 1) % 8]; WST.play('key_' + c, x, z, .75 * v, { wet: .14, j: 0 }); G.later(.12, () => WST.play('key_' + c, x, z, .34 * v, { r: this.SC[i % 8] * 1.5, wet: .14, j: 0 })); HONK.flash = Math.max(HONK.flash || 0, .5); },
+  toot(me) { if (G.t - this.whT < 3) return; this.whT = G.t; Trip.cordT = 1; WST.whistle(1, 'whi_short'); if (me) Net.ev('ttoot', 1); },
+};
+{ const b0 = G.bullet, bm = G.boom, st = G.start, nr = G.near, sb = G.stab, h0 = Net.handle, lv = Train.leave, sc = View.weather; const saloonOpen = () => !LOCKED.has(2);
+  Object.assign(G, {
+    start(...a) { BOTL.fill(); FUN.whT = -9; return st.apply(this, a); },
+    bullet(e, D, ...a) { const r = b0.call(this, e, D, ...a); if (saloonOpen() || e[2] > -19 && e[2] < -1 && Math.abs(e[0]) < TWD) { const i = BOTL.ray(e, D); if (i >= 0) BOTL.pop([i], 1); } return r; },
+    boom(x, y, z, r, d, mine, ...a) { bm.call(this, x, y, z, r, d, mine, ...a); if (mine) { const L = []; BOTL.L.forEach((b, i) => { if (b.on && hypot(b.x - x, b.z - z) < r && Math.abs(b.y - y) < 2.4) L.push(i); }); if (L.length) BOTL.pop(L.slice(0, 60), 1); } },
+    near() { const n = nr.call(this), P = this.P; if (n && n.k === 'soup' && n.s && n.s.id === 'jolt' && n.done && P.soups.jolt) return { k: 'keys', s: n.s, txt: 'Play the piano', sub: 'You have the Tonic already. This one is free', act: () => { if (this.t - FUN.t < .16) return; FUN.k = this.t - FUN.t > 2.5 ? 0 : FUN.k + 1; FUN.t = this.t; FUN.key(FUN.k, HONK.X, HONK.Z, 1); Net.ev('pkey', FUN.k); } }; if (!n && !inTown() && P && !P.down && !P.dead && P.y < FL + 1 && P.y > .5 && facing(...CAB.cord, 2.1)) return { k: 'cord', txt: 'Blow the whistle', sub: 'Because you can', act: () => FUN.toot(1) }; return n; },
+    // a shove for a friend who stands too near the edge, when there is no zombie to hit
+    stab() { const P = this.P, D = this.dir(P.yaw, 0); if (!this.zs.some(z => hypot(z.x - P.x, z.z - P.z) < 2.6 && Math.abs(z.y - P.y) < 1.5)) { let b = null, m = 2.1; for (const q of Net.others()) { if (q.down || q.dead || Math.abs(q.y - P.y) > 1) continue; const x = q.x - P.x, z = q.z - P.z, d = hypot(x, z); if (d < m && (x * D[0] + z * D[2]) / (d || 1) > .6) { m = d; b = q; } } if (b) { Net.ev('shove', [String(b.id), +D[0].toFixed(2), +D[2].toFixed(2)]); Snd.play('bash'); return; } } return sb.call(this); },
+  });
+  Net.handle = function (q, k, d) { if (k === 'btl') { if (this.playing && Array.isArray(d) && d.length < 80) BOTL.pop(d.map(v => v | 0), 0); return; } if (k === 'pkey') { if (this.playing) FUN.key(clamp(d | 0, 0, 1e6), HONK.X, HONK.Z, 1); return; } if (k === 'ttoot') { if (this.playing) FUN.toot(0); return; }
+    if (k === 'shove') { const P = G.P; if (this.playing && Array.isArray(d) && d[0] === String(Net.me) && P && !P.down && !P.dead && !P.hang && G.t - (P.shT ?? -9) > 1.2 && Number.isFinite(d[1]) && Number.isFinite(d[2])) { const l = hypot(d[1], d[2]) || 1; P.shT = G.t; P.vx += d[1] / l * 7.5; P.vz += d[2] / l * 7.5; P.vy = 2.6; P.gnd = false; G.shake = .4; Snd.play('bash'); } return; } h0.call(this, q, k, d); };
+  Train.leave = function (...a) { BOTL.fill(); return lv.apply(this, a); }; // the barman in Hard Luck sells more
+  View.weather = function (dt, t) { const r = sc.call(this, dt, t); BOTL.draw(this.R); return r; };
+}
