@@ -1,0 +1,2 @@
+// What a spin of the Supply Box gives on Mars: any weapon from any map (MBOX in mars_box.js). Loaded before whit_box.js, so its rules for sharing a box with friends sit on top of this one.
+G.spinBox = function (c) { const P = this.P; c.n++; c.t = 0; c.mine = 1; c.by = ''; if (c.n >= c.max && !P.luck) { c.id = 'bye'; this.pay0(950); } else { c.id = MBOX.pick(); this.boxGave(c.id); P.luck = 0; P.gum.luck = 0; } Net.ev('spin', c.id); Snd.play('crate', c.s.x, c.s.z); Snd.play('boxtune', c.s.x, c.s.z); };
