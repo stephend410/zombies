@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search)</script>
+<meta charset="utf-8">
+<title>Zombies</title>
+<meta name="description" content="A co-op zombies game for up to 4 players. Four maps. Plays in the browser with a controller, touch or a keyboard.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zombies">
+<meta property="og:title" content="Zombies">
+<meta property="og:description" content="Up to 4 players. Four maps. How long can you last?">
+<meta property="og:url" content="https://stephend410.github.io/zombies/">
+<meta property="og:image" content="https://stephend410.github.io/zombies/og.jpg?600213">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zombies coming at you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zombies">
+<meta name="twitter:description" content="Up to 4 players. Four maps. How long can you last?">
+<meta name="twitter:image" content="https://stephend410.github.io/zombies/og.jpg?600213">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zombies">
+<link rel="apple-touch-icon" href="z/icon.png?600213"><link rel="icon" href="z/icon.png?600213">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Big+Shoulders+Display:wght@800&display=swap">
+<link rel="preload" as="image" href="z/bg-train.jpg"><link rel="preload" as="fetch" href="train/music/menu.mp3" crossorigin>
+<style>
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%;background:#050608;color:#f4ecdb;font:600 18px/1.4 "Barlow Condensed","Arial Narrow",Arial,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bg,#bg .sc,#bg video{position:absolute;inset:0;width:100%;height:100%}#bg{position:fixed;overflow:hidden}#bg .sc{background:#050608 50% 50%/cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.03)}#bg .sc.on{opacity:1}#bg video{object-fit:cover;opacity:0;transition:opacity .6s}
+#ui{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;outline:none}
+#f{margin:0}#f input{position:fixed;opacity:0;font-size:16px;border:0;padding:0 16px;background:transparent;color:transparent;-webkit-user-select:text;user-select:text;z-index:2}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#050608;transition:opacity .4s;z-index:3}
+noscript{position:fixed;inset:0;display:grid;place-content:center}
+</style>
+</head>
+<body id="body">
+<div id="bg" aria-hidden="true"></div>
+<canvas id="ui" tabindex="0" aria-label="Zombies"></canvas>
+<form id="f" autocomplete="on"></form>
+<noscript>Zombies needs JavaScript. Turn it on and reload.</noscript>
+<script>globalThis.Z_V="600213";globalThis.Z_UP="../"</script>
+<script src="config.js?600213"></script><script src="z/versions.js?600213"></script><script src="z/base.js?600213"></script><script src="z/paint.js?600213"></script><script src="z/levels.js?600213"></script><script src="z/pop.js?600213"></script><script src="z/account.js?600213"></script><script src="z/band.js?600213"></script><script src="z/front.js?600213"></script><script src="z/news.js?600213"></script><script src="z/screens.js?600213"></script>
+<script>Front.boot()</script>
+</body>
+</html>
