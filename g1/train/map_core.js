@@ -1,6 +1,6 @@
 // what this map tells the core about itself (core/mapkit.js says what each word means)
 globalThis.MAPSET = {
-  id: 'train', start: { x: 0, z: 9, y: 4.9, d: 1.2 }, net: [-36, -88, 120, 190, 0], ownDoors: 1, van: [0, -400], bar: [3.55, -1.74], door: 'Open the car', gum: 'Gum Bar', gumLight: [.9, .55, .22], noMusic: ['club'], noKeys: ['gum', 'shield'], boxLight: [6, .34, .28, .20],
+  id: 'train', start: { x: 0, z: -9, y: 4.9, d: 1.2 }, net: [-36, -88, 120, 190, 0], ownDoors: 1, van: [0, -400], bar: [3.55, -1.74], door: 'Open the car', gum: 'Gum Bar', gumLight: [.9, .55, .22], noMusic: ['club'], noKeys: ['gum', 'shield'], boxLight: [6, .34, .28, .20],
   load: { n: 16, x: [0, 100], y: [0, 60], big: 3, slow: [3.5, 4, 7] }, logo: { w: 3.0, line: 2.1, end: 3.2, x: .34, pass: [600, 34] },
   hud: { left: [], round: (...a) => TRHUD.round(...a), pause: (...a) => TRHUD.pause(...a) },
   // its own words, by what the core calls them

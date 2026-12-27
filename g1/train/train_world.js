@@ -13,7 +13,7 @@ const CARS = [
   { a: 0, z0: -50, z1: -47, cab: 1 }, { a: 1, z0: -44, z1: -22, open: 1, w: TWD + 1 }, { a: 2, z0: -19, z1: -1 }, { a: 3, z0: 2, z1: 16 }, { a: 4, z0: 19, z1: 37 }, { a: 5, z0: 40, z1: 52 },
 ];
 const HW = z => z > -44 && z < -22 ? TWD + 1 : TWD; // half the inside width at this place along the train: the open car is two metres wider
-const TZ0 = -50, TZ1 = 55, NOSE = -68; // from the cab to the end of the back porch, and the tip of the engine
+const TZ0 = -50, TZ1 = 55, NOSE = -70, TEND = { x: 3.3, z: -38, y: 4.05, top: 6.0 }; // from the cab to the end of the back porch, and the tip of the engine
 const GAPS = [[-47, -44], [-22, -19, -TWD, -TWD + 4], [-1, 2, -2, 2], [16, 19, -2, 2], [37, 40, -2, 2], [52, 55]]; // open porches between the cars, and from where to where boards lie across at roof height
 // stairs from the floor to the roof: x0..x1, foot at z=a, top at z=b
 const STAIRS = [[-TWD, -TWD + 3, -29, -22], [TWD - 3, TWD, 4, 11], [TWD - 3, TWD, 50, 43]];
@@ -39,13 +39,13 @@ const SPOTS = [
 // ---- everything solid is an upright box: [x0,x1,y0,y1,z0,z1] ----
 const TBX = [], bxx = (x0, x1, y0, y1, z0, z1, k = '') => TBX.push({ x0, x1, y0, y1, z0, z1, k });
 { let W = TWD;
-  // the engine as it looks: a board low along both sides, the tanks, the barrel between them, and on it two domes, a bell, the funnel and the lamp
-  bxx(-4, 4, 0, 1.5, NOSE + 1, -50, 'engine'); bxx(-3.6, 3.6, 1.4, 3.3, -60.4, -50, 'engine'); bxx(-1.6, 1.6, 1.4, 3.3, -66.4, -60.4, 'engine'); bxx(-.9, .9, 3.2, 4.0, -66.4, -50, 'engine'); for (const [z, a, b, y0, y1] of [[-59, .62, .62, 3.9, 5.4], [-54.6, .70, .70, 3.9, 5.7], [-61.6, .46, .16, 3.9, 5.2], [-64.2, .60, .60, 3.9, 7.6], [-66.1, .60, .40, 3.9, 5.8]]) bxx(-a, a, y0, y1, z - b, z + b, 'engine'); bxx(-W - WL, W + WL, FL, RF, -50.02, -49.92, 'side');
+  // the engine as it looks: a board low along both sides, the barrel between them, and on it two domes, a bell, the funnel and the lamp; the raised middle of the cab's roof
+  bxx(-4.95, 4.95, 0, 2.0, -68.2, -61.6, 'engine'); bxx(-4.95, 4.95, 0, 3.4, -61.6, -50, 'engine'); bxx(-2.3, 2.3, 1.9, 6.2, -65.2, -50, 'engine'); bxx(-2.55, 2.55, RF - .1, 6.4, -50.1, -47.2, 'engine'); bxx(-3.4, 3.4, 0, 1.0, -70.2, -68.2, 'engine'); for (const [z, a, y0, y1] of [[-58.6, .8, 6, 7.4], [-53.4, .95, 6, 7.9], [-60.9, .5, 6, 7.1], [-63.3, .85, 6, 8.2], [-63.3, 1.6, 8.2, 9.5], [-65.1, .8, 6, 8]]) bxx(-a, a, y0, y1, z - a, z + a, 'engine'); bxx(-W - WL, W + WL, FL, RF, -50.02, -49.92, 'side');
   for (const c of CARS) { W = c.w || TWD;
     bxx(-W - WL, W + WL, .25, FL, c.z0, c.z1, 'deck'); if (c.cab) { bxx(-W - WL, W + WL, CEIL, RF, c.z0, c.z1, 'roof'); for (const s of [-1, 1]) bxx(s > 0 ? W : -W - WL, s > 0 ? W + WL : -W, FL, FL + 1, c.z0, c.z0 + 1.4, 'side'); continue; }
-    for (const s of [-1, 1]) { const x0 = s > 0 ? W : -W - WL, x1 = s > 0 ? W + WL : -W; if (c.open) { for (let z = c.z0; z < c.z1; z += 4) bxx(x0, x1, FL, FL + 1, z, Math.min(z + 2.4, c.z1), 'low'); continue; } // the flat car: low sides with openings
+    for (const s of [-1, 1]) { const x0 = s > 0 ? W : -W - WL, x1 = s > 0 ? W + WL : -W; if (c.open) { bxx(s > 0 ? TEND.x : -W - WL - .05, s > 0 ? W + WL + .05 : -TEND.x, FL, TEND.top, c.z0, TEND.z, 'side'); for (let z = c.z0; z < c.z1; z += 4) if (Math.min(z + 2.4, c.z1) > TEND.z) bxx(x0, x1, FL, FL + 1, Math.max(z, TEND.z), Math.min(z + 2.4, c.z1), 'low'); continue; } // the flat car: low sides with openings
       let z = c.z0; for (const w of WIN.filter(q => q.s === s && q.z0 >= c.z0 && q.z1 <= c.z1)) { bxx(x0, x1, FL, CEIL, z, w.z0, 'side'); bxx(x0, x1, FL, SILL, w.z0, w.z1, 'sill'); bxx(x0, x1, HEAD, CEIL, w.z0, w.z1, 'side'); z = w.z1; } bxx(x0, x1, FL, CEIL, z, c.z1, 'side'); }
-    if (c.open) { for (const z of [c.z0, c.z1 - WL]) for (const s of [-1, 1]) bxx(s > 0 ? 2 : -W, s > 0 ? W : -2, FL, FL + 1, z, z + WL, 'low'); continue; }
+    if (c.open) { for (const z of [c.z1 - WL]) for (const s of [-1, 1]) bxx(s > 0 ? 2 : -W, s > 0 ? W : -2, FL, FL + 1, z, z + WL, 'low'); continue; }
     for (const z of [c.z0, c.z1 - WL]) { for (const s of [-1, 1]) bxx(s > 0 ? 2 : -W, s > 0 ? W : -2, FL, CEIL, z, z + WL, 'end'); bxx(-2, 2, HEAD, CEIL, z, z + WL, 'end'); } // a doorway four metres wide
     const h = HATCH.find(q => q[2] >= c.z0 && q[3] <= c.z1), R = (x0, x1, z0, z1) => { if (x1 > x0 && z1 > z0) bxx(x0, x1, CEIL, RF, z0, z1, 'roof'); }; if (h) { const X = [-W - WL, W + WL], l = h[0] > 0; R(X[0], X[1], c.z0, h[2]); R(X[0], X[1], h[3], c.z1); R(l ? X[0] : h[1], l ? h[0] : X[1], h[2], h[3]); } else R(-W - WL, W + WL, c.z0, c.z1);
   }
@@ -72,11 +72,11 @@ const World = {
   H(x, z, y) { if (z < TZ0 && y !== undefined && this.onEng(x, z)) { const h = this.engY(x, z); return y + .62 >= h ? h : 0; } if (y === undefined) y = x > -1.7 && x < 1.7 && z > 26.8 && z < 29.2 ? RF : FL; if (x > TOWN.x0 && x < TOWN.st && this.town) { const h = this.plat(x, z, y); if (h > 0) return h; } if (!this.onTrain(x, z)) return 0; const u = y + .62, s = this.stair(x, z); if (u > RF && this.roofAt(x, z)) return RF; if (s > 0 && s <= u) return s; return u >= FL ? FL : 0; },
   H0() { return 0; }, steps() { return false; }, ceil(x, z, y) { if (!this.onTrain(x, z)) return 99; if (y > RF - .7) return 99; return this.roofAt(x, z) ? GAPS.some(g => z > g[0] && z < g[1]) ? RF - .2 : CEIL : 99; }, inWin() { return false; }, hqY() { return 99; },
   // a square of the table: the lower one, or the roof's
-  // on the engine: how high your feet stand there. Round over the barrel, flat on the tanks, low on the boards up front, and two iron steps up to the roof of the cab. They come up after you there too
-  eng: new Uint8Array(GX * GZ), onEng(x, z) { return z < TZ0 && z > -66.5 && Math.abs(x) <= (z > -60.4 ? 3.6 : 4); },
-  engY(x, z) { const a = Math.abs(x); if (a >= 1.58) return z > -60.4 ? 3.4 : 1.53 + 1.87 * clamp((z + 62.4) / 2, 0, 1); /* and iron steps from the low boards up to the tanks */ const y = Math.max(z > -60.4 ? 3.4 : 3.3, 2.55 + Math.sqrt(3.24 - a * a)); return y + Math.max(0, RF - y) * clamp((z + 51.5) / 1.1, 0, 1); },
+  // on the engine: how high your feet stand there. Boards along both sides of the barrel, down to the deck round the front, and iron steps up to the roof of the cab. They come up after you there too
+  eng: new Uint8Array(GX * GZ), onEng(x, z) { const a = Math.abs(x); return z < TZ0 && z > -68 && a <= 4.95 && (a > 2.3 || z < -65.2); },
+  engY(x, z) { return z < -61.6 ? 2.05 + 1.45 * clamp((z + 63.2) / 1.6, 0, 1) : 3.5 + (RF - 3.5) * clamp((z + 51.7) / 1.6, 0, 1); },
   node(x, z, y) {
-    if (y !== undefined && z < TZ0 && z >= NOSE && Math.abs(x) < 4.2) { const X = clamp(x, -3.5, 3.5), Z = clamp(z, -66.4, TZ0 - .01); if (y > this.engY(X, Z) - .8) { let k = this.ci(X, Z); if (this.eng[k] && this.nh(k + this.N) > y + .9) k = this.ci(Math.sign(x) * 2.5, Z); /* beside the barrel, down on the boards */ if (this.eng[k]) return k + this.N; } }
+    if (y !== undefined && z < TZ0 && z >= -68.6 && Math.abs(x) < 5.4) { const Z = clamp(z, -67.4, TZ0 - .01), X = Z > -66 && Math.abs(x) < 3.5 ? (Math.sign(x) || 1) * 3.5 : clamp(x, -4.5, 4.5); if (y > this.engY(X, Z) - .8) { const k = this.ci(X, Z); if (this.eng[k]) return k + this.N; } }
     if (x > -TWD - 4 && x < (this.town ? TOWN.x0 : TWD + 4) && z > TZ0 - 14 && z < TZ1 + 12) { const Q = HW(z), X = clamp(x, -Q + .5, Q - .5), Z = clamp(z, TZ0 + .5, TZ1 - .5), k = this.ci(X, Z); return y !== undefined && y > (x === X ? RF - .7 : RF - 1.7) && this.deck[k] ? k + this.N : k; }
     return this.ci(x, z); },
   nh(n) { return n >= this.N ? this.eng[n - this.N] ? this.engY((n - this.N) % GX + OX + .5, (((n - this.N) / GX) | 0) + OZ + .5) : RF : this.gh[n]; },
@@ -130,7 +130,7 @@ const World = {
   sn(s) { return this.node(s.x, s.z, s.up ? RF : undefined); },
   // where the dead get on. They climb over the edge of the roof and the open car from both sides, haul themselves in at the windows and over the porches, or drop onto the roof. by: how
   board() { const S = (x, z, up, by, a) => { const k = this.ci(x, z); if (this.nav[k + (up ? this.N : 0)]) this.spawns.push({ x, z, a: a ?? this.area[k], up, by, dx: Math.sign(x) || 1, dz: 0 }); };
-    for (const z of [-52.5, -55.5, -58.5, -61.5, -63.5]) for (const s of [-1, 1]) S(s * 3.5, z, 1, 1, 6); for (const z of [-62.5, -65.5]) for (const s of [-1, 1]) S(s * 1.5, z, 1, 1, 6); for (let z = -17.5; z < 52; z += 3) for (const s of [-1, 1]) if (!GAPS.some(g => z > g[0] - .4 && z < g[1] + .4)) S(s * 4.45, z, 1, 1, 6); for (let z = -15; z < 50; z += 7) S(z % 2 ? 1.5 : -1.5, z, 1, 3, 6);
+    for (const z of [-52.5, -55.5, -58.5, -60.5, -63.5, -66.5]) for (const s of [-1, 1]) S(s * 4.45, z, 1, 1, 6); for (let z = -17.5; z < 52; z += 3) for (const s of [-1, 1]) if (!GAPS.some(g => z > g[0] - .4 && z < g[1] + .4)) S(s * 4.45, z, 1, 1, 6); for (let z = -15; z < 50; z += 7) S(z % 2 ? 1.5 : -1.5, z, 1, 3, 6);
     for (let z = -41; z < -22; z += 4) for (const s of [-1, 1]) S(s * 5.45, z + .7, 0, 1); for (const g of GAPS) if (g[1] !== -44) for (const s of [-1, 1]) S(s * 4.45, (g[0] + g[1]) / 2, 0, 1, 6);
     for (const w of WIN) S(w.s * 4.0, (w.z0 + w.z1) / 2, 0, 2); },
   init() {

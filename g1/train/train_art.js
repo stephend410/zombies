@@ -39,7 +39,7 @@ function carShell(c, st, L) {
     // wainscot, rail, skirting
     const np = Math.round(len / 1.0); for (let k = 0; k < np; k++) TA.panel(I, s > 0 ? 3 : 2, s * W, z0 + WL + (len - 2 * WL) * k / np, z0 + WL + (len - 2 * WL) * (k + 1) / np, FL + .10, SILL - .07, st.wain); I.box(s * (W - .03), FL + .06, zc, .07, .13, len - .3, mul(st.wain, .7), MAT.wood, .015); const wz = WIN.filter(q => q.s === s && q.z0 >= z0 && q.z1 <= z1); let q = z0 + WL; for (const w of [...wz, { z0: z1 - WL }]) { if (w.z0 - q > .1) { I.box(s * (W - .045), SILL - .02, (q + w.z0) / 2, .09, .07, w.z0 - q, st.wain, MAT.wood, .02); I.box(s * (W - .012), SILL + .035, (q + w.z0) / 2, .03, .02, w.z0 - q, TC_.brass, MAT.metal); } q = w.z1; }
     // outside: a stripe of gold under the windows, a name board over them
-    X.box(s * (OW + .035), (HEAD + .22 + CEIL + .12) / 2, zc, .05, CEIL - HEAD - .10, len, st.out2, 50, .01); if (st.name) TA.sign(X, st.name, s > 0 ? 2 : 3, s * (OW + .064), (HEAD + .22 + CEIL + .12) / 2, zc, 6.4, .42);
+    X.box(s * (OW + .035), (HEAD + .22 + CEIL + .12) / 2 - .05, zc, .05, CEIL - HEAD - .0, len, st.out2, 50, .01); if (st.name) TA.sign(X, st.name, s > 0 ? 2 : 3, s * (OW + .066), (HEAD + .22 + CEIL + .12) / 2 - .10, zc, 6.4, .38);
     // the cove between wall and ceiling
     const nc = 8, P = []; for (let j = 0; j <= nc; j++) for (const zz of [z0 + WL, z1 - WL]) { const a = j / nc * Math.PI / 2; P.push([s * (W - 1.35 * (1 - Math.cos(a))), 4.14 + .455 * Math.sin(a), zz]); } gridMesh(I, P, 1, nc, st.ceil, 0, s < 0); I.box(s * (W - .05), 4.13, zc, .12, .09, len - .3, st.wain, MAT.wood, .03); I.box(s * (W - .06), 4.20, zc, .10, .03, len - .3, TC_.gold, MAT.metal, .01);
     // eaves

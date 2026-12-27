@@ -1,5 +1,5 @@
 // The shield: a coffin lid with iron straps and a carry handle, chains hanging off it. How it works is the shared code's; this is how it looks, where the bench stands and where the three parts lie.
-Object.assign(PARTS, { sh1: { name: 'Coffin lid', set: 'shield', at: [[3.6, -41.2, FL], [-4.3, -36.5, FL], [4.6, -26.2, FL]] }, sh2: { name: 'Iron straps', set: 'shield', at: [[4.2, 12.4, FL], [-4.1, 3.6, FL], [1.2, 14.6, FL]] }, sh3: { name: 'Chains', set: 'shield', at: [[-3.4, 23.5, RF], [3.4, 33.5, RF], [-3.2, 46.5, RF]] } });
+Object.assign(PARTS, { sh1: { name: 'Coffin lid', set: 'shield', at: [[2.0, -41.2, FL], [-4.3, -36.0, FL], [4.6, -26.2, FL]] }, sh2: { name: 'Iron straps', set: 'shield', at: [[4.2, 12.4, FL], [-4.1, 3.6, FL], [1.2, 14.6, FL]] }, sh3: { name: 'Chains', set: 'shield', at: [[-3.4, 23.5, RF], [3.4, 33.5, RF], [-3.2, 46.5, RF]] } });
 { const i = MAP.noKeys.indexOf('shield'); if (i >= 0) MAP.noKeys.splice(i, 1); }
 const SHLD = { bench: { k: 'shbench', x: TWD - .50, z: -10, f: 'w' },
   hw: y => y > .30 ? lerp(.30, .165, (y - .30) / .26) : lerp(.185, .30, (y + .56) / .86), // half the width of the lid at this height

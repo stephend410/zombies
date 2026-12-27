@@ -16,7 +16,7 @@ const WST = { buf: null, base: 0, was: {}, lp: {}, n: {}, IX: {"st_car_0":[0.25,
   ear(x, y, z) { const l = Snd.lis, dx = x - l.x, dz = z - l.z, P = G.P, d = Math.hypot(dx, dz, y - (P ? P.y + 1.6 : 1.6)), c = Math.cos(l.yaw), s = Math.sin(l.yaw); return [d, (dx * c - dz * s) / (d + 2)]; },
 };
 // what lies under a boot: car the hollow floor of a carriage, bar the saloon's boards that talk back, plank the walk along the roof and the porches, tin the roof itself, dirt the town and the desert
-const underfoot = (x, z, y) => { if (x > 55) return 'dirt'; const a = Math.abs(x), t = a < side(z) + .2 && z > TZ0 && z < TZ1; if (t && y > RF - .3) return a < .95 ? 'plank' : 'tin'; if (t && y > FL - .4) { const c = CARS.findIndex(c => z >= c.z0 && z <= c.z1); return c < 0 ? 'plank' : z > -21 && z < 0 ? 'bar' : 'car'; } return y > .35 && World.town ? 'plank' : 'dirt'; };
+const underfoot = (x, z, y) => { if (x > 55) return 'dirt'; const a = Math.abs(x), t = a < side(z) + .2 && z > TZ0 && z < TZ1; if (z < TZ0 && y > 1.5 && World.onEng(x, z)) return 'tin'; if (t && y > RF - .3) return a < .95 ? 'plank' : 'tin'; if (t && y > FL - .4) { const c = CARS.findIndex(c => z >= c.z0 && z <= c.z1); return c < 0 ? 'plank' : z > -21 && z < 0 ? 'bar' : 'car'; } return y > .35 && World.town ? 'plank' : 'dirt'; };
 { const p0 = Feel.play, l0 = Feel.list, KIND = { walk: [.40, .13], run: [.52, .17], land: [.62, .22], soft: [.17, .035], drop: [.80, .26], slide: [.5, .2] }, LV = { car: 1, bar: .95, plank: .9, tin: .8, dirt: .85 };
   Feel.list = function () { return l0.call(this).filter(q => /^(thud|crunch|breath)$/.test(q[0])); };
   // boots with spurs, always. Every step comes down when the picture says so; this only says what it sounds like

@@ -14,7 +14,7 @@ const OUT = { T: new Map(), t: 0, me: 0, any: 0, cap: 60, keep: 43, lost: CATCH.
     riseFx(...a) { if (OUT.mute) return; return rf0.apply(this, a); },
     maxFor(r, n, t) { return mx0.call(this, r, n, t) + this.zs.filter(z => z.od).length; },
     // whoever goes down out there is pulled up onto the last porch, where a friend can reach them
-    leftBehind() { const P = this.P; if (P.down) { P.x = 0; P.z = TZ1 - 1.4; P.y = FL; P.vx = P.vy = P.vz = 0; P.hang = P.leap = null; P.carry = 1; return; } OUT.log.horse++; return lb0.call(this); },
+    leftBehind() { const P = this.P; if (P.down) { P.x = 0; P.z = JUNK.end() - 1.4; P.y = FL; P.vx = P.vy = P.vz = 0; P.hang = P.leap = null; P.carry = 1; return; } OUT.log.horse++; return lb0.call(this); },
     ground(dt) { const P = this.P, on = OUT.is(P) && !P.ride && OUT.clear(P.z); CATCH.lost = P.down ? 2 : on ? OUT.me > OUT.cap ? -80 : OUT.keep : OUT.lost; return gr0.call(this, dt); },
     playerTick(dt) { const r = pt0.call(this, dt), P = this.P, on = !P.ride && !P.hang && !P.leap && OUT.is(P) && !World.town && !Train.st; if (!on) { if (OUT.me) { OUT.me = Math.max(0, OUT.me - dt * 3); if (OUT.me < .01) OUT.me = 0; } OUT.on = 0; return r; }
       if (!OUT.on) { OUT.on = 1; OUT.log.out++; if (OUT.me < .3 && !(this.t - (OUT.sv ?? -99) < 12)) { OUT.sv = this.t; P.inv = Math.max(P.inv || 0, 1.6); } } const w = OUT.me; OUT.me += dt; if (w < .5 && OUT.me >= .5 && OUT.clear(P.z)) { this.msg = { a: 'Get back on the train', b: 'It slows down for you. They don\u2019t', t: 3.4 }; WST.play('whi_short', 0, NOSE + 12, .8, { r: .9 }); } if (w < 14 && OUT.me >= 14) this.msg = { a: 'Run for the train', b: 'More of them come every second', t: 3 }; return r; },
