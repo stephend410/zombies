@@ -1,0 +1,9 @@
+// You hear how far a gun has come. Every upgraded gun keeps its own voice and gets a second one under it, one for each level, tuned to the gun itself:
+// I a harder punch and a ring of metal, II the air tears and hums, III the ground drops away and something far off answers. Fast guns get a shorter, softer one, so it never turns into mud.
+const TIER = { key(id) { let h = 5; for (const c of id) h = (h * 33 + c.charCodeAt(0)) >>> 0; return 98 * Math.pow(2, [0, 2, 3, 5, 7, 8, 10, 12][h % 8] / 12); }, last: 0,
+  say(w, g, x, z) { const u = clamp(w.up | 0, 0, 3); if (!u || g.quiet && u < 2 || g.bow) return; const t = this.now ? this.now() : 0; Snd.play('tier', x, z, { u, f: this.key(w.id), q: clamp(60 / (g.rpm || 300) / .2, .28, 1), v: g.quiet ? .45 : 1 }); void t; } };
+Object.assign(FX, { tier(s, t, at, p) { if (!p || !p.u) return; const { u, f, q, v } = p, L = .55 + .45 * q, o = at((.34 + .05 * u) * v * (.62 + .38 * q), .10 + .12 * u * q);
+  s.tone(o, t, .15 * L, 150 - u * 14, 1, 'sine', 42 - u * 5); s.noise(o, t, .012, 5200, .7, 'highpass'); s.tone(o, t + .004, .20 * L, f * 8.02, .10, 'triangle', f * 7.7);
+  if (u > 1) { s.noise(o, t + .006, .26 * L, 700, .55, 'bandpass', 3600, 1.6); s.tone(o, t, .24 * L, f * 4, .13, 'sawtooth', f * 1.5); s.tone(o, t + .01, .28 * L, f * 6.01, .09, 'triangle', f * 5.2); }
+  if (u > 2) { s.tone(o, t, .42 * L, 92, .95, 'sine', 24); s.tone(o, t + .02, .55 * L, f * 3, .15, 'triangle', f * 1.49, .02); s.tone(o, t + .02, .55 * L, f * 4.49, .11, 'triangle', f * 2.24, .02); s.noise(o, t + .05, .60 * L, 1500, .30, 'lowpass', 120); if (q > .5) s.noise(o, t + .09, .35, 6500, .10, 'bandpass', 1800, 3); } } });
+{ const f0 = G.fire; G.fire = function (w, g, ...a) { const n = this.stats.shots, r = f0.call(this, w, g, ...a); if (w && w.up > 0 && this.stats.shots !== n) TIER.say(w, g, null, null); return r; }; }
