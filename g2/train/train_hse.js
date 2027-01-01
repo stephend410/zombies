@@ -1,0 +1,2 @@
+// The houses of Hard Luck you can go into. a, b: where they stand along the line, d: their doorways, id and cost: those that are locked
+const HSE = [{ n: 'mule', hc: 6.3, a: -10, b: 6, d: [[-3.3, -.7], [2.3, 4.3]] }, { n: 'sheriff', id: 10, a: -26, b: -14, cost: 1250, name: 'the sheriff\u2019s office', d: [[-22.4, -20.2], [-17.6, -15.6]] }, { n: 'bank', id: 11, a: 28, b: 40, cost: 1500, name: 'the bank', d: [[30.0, 32.0], [35.4, 37.6]] }];
