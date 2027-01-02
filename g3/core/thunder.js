@@ -1,0 +1,26 @@
+// Lightning that looks like lightning: a crooked white-hot channel that forks on its way, strikes two or three times down the same path within a blink, and lights up what is around it. Every bolt in the game comes through here: the jump from one to the next, the strike out of the sky, the Power Line Bow, the gums and the storm macaw.
+const BLT = {
+  L: [], max: 30, room: 1100, // room: how many little streaks all of them together may take in one picture
+  // a crooked line from a to b: cut in half again and again, each new middle pushed off to the side, half as far every time
+  path(a, b, k) { let p = [a, b], l = hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), J = l * k; const n = clamp(Math.ceil(Math.log2(l / .30 + 1)), 2, 6); for (let i = 0; i < n; i++) { const q = [p[0]]; for (let j = 1; j < p.length; j++) { const u = p[j - 1], v = p[j]; q.push([(u[0] + v[0]) / 2 + rnd(-J, J), (u[1] + v[1]) / 2 + rnd(-J, J) * .6, (u[2] + v[2]) / 2 + rnd(-J, J)], v); } p = q; J *= .60; } return p; },
+  add(a, b, o = {}) {
+    if (this.L.length >= this.max) this.L.shift(); const l = hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), w = o.w || 1, k = o.k ?? .11, P = [{ p: this.path(a, b, k), w }], n = o.br ?? clamp(l * .55 | 0, 0, 5);
+    // the forks: they leave the channel, lean the way it goes and die in the air
+    for (let i = 0; i < n; i++) { const m = P[0].p, j = 1 + (l > 12 ? .25 + .7 * Math.random() : Math.random()) * (m.length - 2) | 0, c = m[j], e = m[Math.min(m.length - 1, j + 2)], f = l * rnd(.12, .32) * (1.15 - j / m.length), d = hypot(e[0] - c[0], e[1] - c[1], e[2] - c[2]) || 1, s = rnd(.55, 1.0), v = [0, 1, 2].map(q => (e[q] - c[q]) / d + rnd(-s, s) * (q === 1 ? .6 : 1)), g = [0, 1, 2].map(q => c[q] + v[q] * f); P.push({ p: this.path(c, g, .15), w: w * rnd(.40, .70), f: 1 }); }
+    const hits = [[0, 1]]; if (l > 1.6 || w > 1) hits.push([rnd(.055, .085), rnd(.6, .9)]); if (w > 1.3) hits.push([rnd(.13, .17), rnd(.6, .95)], [rnd(.22, .26), rnd(.35, .6)]); this.L.push({ P, t: 0, l: o.l || .24, h: hits, c: o.c || [.42, .62, 1], a: o.a ?? 1 }); return P[0].p;
+  },
+  // how bright it is right now: full at each strike, gone almost as fast, a faint thread in between
+  glow(b) { let g = 0; for (const [t, k] of b.h) if (b.t >= t) g = Math.max(g, k * Math.exp(-(b.t - t) * 21)); return Math.max(g, .20 * (1 - b.t / b.l)) * b.a; },
+  tick(dt) { let n = 0; for (const b of this.L) { b.t += dt; if (b.t < b.l) this.L[n++] = b; } this.L.length = n; },
+  draw(R) { let left = Cfg.quality === 'Smooth' ? this.room * .55 : this.room; for (let i = this.L.length - 1; i >= 0 && left > 0; i--) { const b = this.L[i], g = this.glow(b), c = b.c; for (const { p, w, f } of b.P) { const n = p.length - 1, last = b.t > .05 && f ? .45 : 1; for (let j = 0; j < n; j++) { const u = p[j], v = p[j + 1], x = (u[0] + v[0]) / 2, y = (u[1] + v[1]) / 2, z = (u[2] + v[2]) / 2, dx = v[0] - u[0], dy = v[1] - u[1], dz = v[2] - u[2], th = f ? 1 - j / n * .75 : 1;
+    R.part(x, y, z, .013 * w * th * (.7 + g * .6), 1, 1, 1, Math.min(1, g * 1.6) * last, dx * 1.04, dy * 1.04, dz * 1.04, 1); R.part(x, y, z, .046 * w * th, c[0], c[1], c[2], Math.min(1, g * .75) * last, dx, dy, dz, 1); left -= 2;
+    if (!f && j % 4 === 0) { const e = p[Math.min(n, j + 4)]; R.part((u[0] + e[0]) / 2, (u[1] + e[1]) / 2, (u[2] + e[2]) / 2, .20 * w, c[0] * .8, c[1] * .8, c[2], g * .20, e[0] - u[0], e[1] - u[1], e[2] - u[2], 1); left--; } } } } },
+  // where it lands: a burst of sparks and a flash on the ground
+  spark(p, c, n, k = 1) { for (let i = 0; i < n; i++) { const a = rnd(TAU), v = rnd(1.5, 5) * k; G.parts.push({ k: 1, x: p[0], y: p[1], z: p[2], s: .011, c: [.85, .9, 1], a: 1, t: 0, l: rnd(.18, .45), vx: Math.cos(a) * v, vy: rnd(.5, 4) * k, vz: Math.sin(a) * v, g: 11, st: .03 }); } },
+};
+{ // the one that jumps: one light per strike, not one per jump. A strike from above comes out of the clouds, not out of the air over their heads
+  const LC = LVA.sky.c; LV.arc = function (a, b, c, w = 1) { const top = a[1] - b[1] > 5; if (top) { const t = rnd(TAU); BLT.add([b[0] + Math.cos(t) * 5, b[1] + 26, b[2] + Math.sin(t) * 5], b, { w: w * 1.1, c: LC, l: .42, br: 8, k: .095 }); BLT.spark(b, c, 14, 1.1); } else { BLT.add(a, b, { w: w * .95, c: c || LC, l: .26, k: .12 }); BLT.spark(b, c, 5, .7); } G.lights.push({ x: b[0], y: b[1] + .6, z: b[2], r: top ? 13 : 5.5, c: top ? [2.2, 2.3, 4.6] : [.9, .95, 2.1], t: 0, l: top ? .22 : .12 }); };
+  G.bolt = function (x, y, z, X, Y, Z) { const l = hypot(X - x, Y - y, Z - z); BLT.add([x, y, z], [X, Y, Z], { w: l > 1.5 ? .8 : .5, c: [.34, .72, 1], l: l > 1.5 ? .20 : .13, k: .15, br: l > 1.5 ? 2 : l > .8 ? 1 : 0 }); if (l > 1.5) BLT.spark([X, Y, Z], 0, 3, .6); };
+  if (typeof SM !== 'undefined') SM.bolt = function (x, y, z, X, Y, Z, l = .22, w = 1) { const far = hypot(X - x, Y - y, Z - z) > 12; BLT.add([x, y, z], [X, Y, Z], { w: w * (far ? 1.7 : 1), c: [.26, .50, 1], l: Math.max(l, .2), k: far ? .085 : .12, br: far ? 7 : undefined }); };
+  const st = G.start, q0 = View.quest; View.quest = function (...a) { q0.apply(this, a); if (BLT.L.length) BLT.draw(this.R); }; G.start = function (...a) { BLT.L.length = 0; return st.apply(this, a); }; const up = G.tick; G.tick = function (dt, ...a) { BLT.tick(dt); return up.call(this, dt, ...a); };
+}
