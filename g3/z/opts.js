@@ -1,0 +1,23 @@
+// ZOMBIES: settings that are the same on the front page and in every map: keys, mouse, picture, shake, motion blur. One list, drawn by whoever asks for it.
+const OPT = globalThis.OPT = {
+  // ---- keys. Cfg.keys holds only the ones you changed: { action: code } ----
+  ACTS: [['f', 'Forward'], ['b', 'Back'], ['l', 'Left'], ['r', 'Right'], ...ACTS.filter(a => a[0] !== 'pause')], KEY0: { ...In.KEY }, want: null,
+  codes(a, K = In.KEY) { return Object.keys(K).filter(c => K[c] === a); },
+  apply() { const K = { ...this.KEY0 }, M = Cfg.keys && typeof Cfg.keys === 'object' && !Array.isArray(Cfg.keys) ? Cfg.keys : {}; for (const a in M) if (this.ACTS.some(q => q[0] === a) && typeof M[a] === 'string') for (const c in K) if (K[c] === a) delete K[c]; for (const a in M) if (this.ACTS.some(q => q[0] === a) && typeof M[a] === 'string') K[M[a]] = a; K.Escape = 'pause'; for (const c in In.KEY) delete In.KEY[c]; Object.assign(In.KEY, K); },
+  // a key that was busy with something else: the two change places, so nothing is ever left without a key
+  bind(a, c) { const o = In.KEY[c], old = this.codes(a)[0]; if (o === a) return; const M = Cfg.keys = { ...(Cfg.keys || {}) }; if (o) { const left = this.codes(o).filter(q => q !== c); if (left.length) M[o] = left[0]; else if (old) M[o] = old; else delete M[o]; } M[a] = c; this.apply(); saveCfg(); },
+  nice(c) { return !c ? 'None' : c === 'Space' ? 'Space' : /^Key.$/.test(c) ? c[3] : /^Digit.$/.test(c) ? c[5] : /^Numpad./.test(c) ? 'Num ' + c.slice(6) : { ShiftLeft: 'Shift', ShiftRight: 'Right Shift', ControlLeft: 'Ctrl', ControlRight: 'Right Ctrl', AltLeft: 'Alt', AltRight: 'Right Alt', MetaLeft: 'Cmd', MetaRight: 'Right Cmd', ArrowUp: '\u2191', ArrowDown: '\u2193', ArrowLeft: '\u2190', ArrowRight: '\u2192', Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backslash: '\\', CapsLock: 'Caps' }[c] || c; },
+  key(a) { const L = this.codes(a); if (!L.length) return a === 'fire' ? 'Click' : ''; if (a === 'use' && L.includes('KeyF') && !(Cfg.keys && Cfg.keys.use)) return 'F'; return this.nice(L[0]); },
+  keys() { const say = UI.toast.bind(UI); if (this.want && Date.now() - this.wt > 9000) this.want = null; return [{ k: 'k0', t: 'Put every key back', sub: 'The mouse always fires and aims, whatever you set here', f: () => { Cfg.keys = {}; this.want = null; this.apply(); saveCfg(); say('Every key is back where it was'); } }, ...this.ACTS.map(([a, n]) => ({ k: 'k_' + a, t: n, v: this.want === a ? 'Press a key' : this.codes(a).map(c => this.nice(c)).join(' or ') || (a === 'fire' ? 'Left click' : 'None'), f: () => { if (In.mode === 'touch') { say('Plug in a keyboard first'); return; } this.want = a; this.wt = Date.now(); } }))]; },
+  // ---- the rest ----
+  mk() { return Math.pow(3, clamp(+Cfg.msens || 0, -10, 10) / 10); },
+  PIC: [['Auto', 'Auto'], ['Smooth', 'Low'], ['Medium', 'Medium'], ['Sharp', 'High']], BLUR: ['Off', 'Low', 'High'],
+  redo() { if (typeof Main !== 'undefined' && Main.quality && typeof View !== 'undefined' && View.R) Main.quality(); },
+  list() { const C = Cfg, m = clamp(Math.round(+C.msens || 0), -10, 10), set = n => { C.msens = clamp(Math.round(n), -10, 10); }, sh = clamp(C.shake === undefined || C.shake === null ? 10 : Math.round(+C.shake) || 0, 0, 10), ss = n => { C.shake = clamp(Math.round(n), 0, 10); }, p = Math.max(0, this.PIC.findIndex(q => q[0] === C.quality)), b = clamp(C.blur | 0, 0, 2); return {
+    mouse: { k: 'msens', t: 'Mouse sensitivity', sub: 'Only the mouse', v: m ? (m > 0 ? '+' : '\u2212') + Math.abs(m) : 'Normal', bar: (m + 10) / 20, slide: z => set(z * 20 - 10), lr: d => set(m + d), f: () => set(0) },
+    shake: { k: 'shake', t: 'Camera shake', sub: 'From guns and blasts', v: sh ? sh * 10 + '%' : 'Off', bar: sh / 10, slide: z => ss(z * 10), lr: d => ss(sh + d) },
+    pic: { k: 'quality', t: 'Graphics', sub: ['Finds the best picture your device can keep smooth', 'For older computers and iPads', 'A good picture without the costly extras', 'Everything on. For strong computers'][p], v: this.PIC[p][1], lr: d => { C.quality = this.PIC[(p + d + 4) % 4][0]; this.redo(); } },
+    blur: { k: 'blur', t: 'Motion blur', v: this.BLUR[b], on: !!b, lr: d => { C.blur = (b + d + 3) % 3; } } }; },
+};
+OPT.apply();
+if (typeof addEventListener === 'function') addEventListener('keydown', e => { const a = OPT.want; if (!a) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; /* still the press that chose the line */ OPT.want = null; In.keys = {}; if (e.code === 'Escape' || e.code === 'Enter' || !e.code) { Snd.play('back'); return; } OPT.bind(a, e.code); Snd.play('ok'); }, true);
