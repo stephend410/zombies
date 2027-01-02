@@ -1,0 +1,17 @@
+// The Bonesaw in two hands: the left one holds the box that sticks out of its side while you stand, walk, run, aim and shoot, and lets go whenever it has something else to do. Nothing waits for it: no shot, no reload, no grab. Load it after gun_weight.js.
+const TWOH = { id: 'bone', k: 0, r: 0, oth: 0, mine: -9, busy: 0, fit: null, at: [-.066, -.0085, .004], dir: [.30, .34, -.89], palm: [.10, .93, .36],
+  // the left hand is free for the gun: not hanging on, not in the air on the way to the train, not throwing, drinking, buying, helping somebody up, at the forge or fighting with the knife
+  free(P) { return !(P.hang || P.leap || P.vlt || P.thr > 0 || P.down || P.dead || P.kiln || P.pkb || P.shU || P.ml > 0 || P.nadeT > 0 || P.sw > 0 || P.rv > 0 || P.use > 0 || P.tc || G.kn || this.busy > 0 || G.mode !== 'play'); } };
+{ const HN = View.hn, PA = View.pistol, TL = HN.tool, X = (a, b) => M.mul(M.id(), a, b), lerpM = (a, b, t) => { const o = new Float32Array(16); for (let i = 0; i < 16; i++) o[i] = a[i] + (b[i] - a[i]) * t; for (const c of [0, 4, 8]) { const l = hypot(o[c], o[c + 1], o[c + 2]) || 1; o[c] /= l; o[c + 1] /= l; o[c + 2] /= l; } return o; };
+  // the grip is worked out once, on the real box, so the fingers close round it
+  const b0 = GUN27[TWOH.id]; GUN27[TWOH.id] = T => { const g = b0(T); if (SMI.low) return g; try { const [mx, mz] = BNSAW.mg, a = TWOH.at, s = HVY.G.bone.s, F = PA.grip([g.mag], 1, [(mx + a[0]) * s, (BNSAW.y + a[1]) * s, (mz + a[2]) * s], TWOH.dir, TWOH.palm); TWOH.fit = F; const H = TWOH.H = X(F.m, M.inv(M.id(), HN.fit.FISTL)); g.mG = [[H[12], H[13], H[14]], Math.atan2(H[8], H[10]), Math.asin(clamp(-H[9], -1, 1)), Math.atan2(H[1], H[5])]; } catch (e) { console.warn('two hands', e); return g; }
+    const h0 = g.wheelH; g.wheelH = function (k, o) { if (k === 'rest' && TWOH.H) return [TWOH.r > .99 ? TWOH.H : lerpM(o.pouch, TWOH.H, TWOH.r), 0]; return h0 ? h0.call(this, k, o) : null; }; return g; };
+  const f0 = HN.fitP; HN.fitP = (g, ms, id) => { const h = f0(g, ms, id); if (id === TWOH.id && TWOH.fit) h.L = { C: HN.fit.FISTL, q: TWOH.fit.q }; return h; };
+  // whoever else draws a left hand this frame has it
+  const a0 = PA.arm; PA.arm = function (R, dv, s, ...z) { if (s === 1 && !TWOH.me) TWOH.oth = 1; return a0.call(this, R, dv, s, ...z); };
+  const e0 = PA.ease; PA.ease = (W, cam, now, go) => e0(W, cam, now, go || now - TWOH.mine < .35);
+  const c0 = G.act; G.act = function (...a) { TWOH.busy = .40; return c0.apply(this, a); };
+  const v0 = View.viewGun; View.viewGun = function (dt, P, w, ...a) { TWOH.oth = 0; const r = v0.call(this, dt, P, w, ...a), q = TWOH, h = dt > 0 ? Math.min(dt, .05) : 0; q.busy = Math.max(0, q.busy - h); if (!w || w.id !== q.id || !q.fit || P.dead || typeof HU !== 'undefined' && HU.intro) { q.k = q.r = 0; return r; }
+    const ok = q.free(P); q.r = clamp(q.r + (ok ? h / .20 : -h / .16), 0, 1); if (q.oth) { q.k = ok ? 1 : 0; return r; } if (P.kiln || G.mode === 'pause' && (UI.menu === 'bench' || UI.menu === 'pick')) { q.k = 0; return r; }
+    q.k = clamp(q.k + (ok ? h / .20 : -h / .16), 0, 1); if (q.k <= 0) return r; const F = PA.F, W = X(this.gm, q.fit.m), u = 1 - smooth(0, 1, q.k), o = [-.10 * u, -.46 * u, .10 * u]; for (let i = 0; i < 3; i++) W[12 + i] += F[i] * o[0] + F[4 + i] * o[1] + F[8 + i] * o[2];
+    const p0 = HN.pa; HN.pa = F; q.me = 1; try { TL.put(this.R, this.R.drawView, 1, W, q.fit.q, F); } finally { HN.pa = p0; q.me = 0; } q.mine = this.R.time; return r; }; }
